@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!--start-->
 
+### Fixed
+
+- Fixed the missing points of the curve sensors after selecting another curve. ([Issue #114][issue-114])
+
+[issue-114]: https://github.com/superbox-dev/keba_keenergy/issues/114
+
 ## [1.12.2] - 2026-11-17
 
 ### Added

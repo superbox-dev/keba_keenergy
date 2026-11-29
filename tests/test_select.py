@@ -5,16 +5,19 @@
 from __future__ import annotations
 
 import re
+from http import HTTPStatus
 from typing import TYPE_CHECKING
 
 import pytest
 from homeassistant.components.select import ATTR_OPTIONS
 from homeassistant.const import STATE_UNKNOWN
 from homeassistant.const import Platform
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.exceptions import ServiceValidationError
 from keba_keenergy_api.enums import HeatingCircuitOperatingMode
 from pytest_homeassistant.common import snapshot_platform
 
+from custom_components.keba_keenergy.const import ATTR_POINTS
 from tests import copy_values
 from tests import get_option_translations
 from tests import get_platform_states
@@ -25,8 +28,10 @@ from tests import select_option
 from tests.const import CURVE_RENAMED_VALUES
 from tests.const import NOW
 from tests.const import PASSIVE_COOLING_VALUES
+from tests.test_select_data import CURVE_POINTS
 from tests.test_select_data import CURVE_SELECTS
 from tests.test_select_data import HEATING_CURVE_ENTITY_ID
+from tests.test_select_data import HEATING_CURVE_SENSOR_ENTITY_ID
 from tests.test_select_data import SECOND_HEAT_PUMP_PASSIVE_COOLING_VALUES
 from tests.test_select_data import TWO_HEAT_PUMPS_VALUES
 from tests.test_select_data import WITHOUT_COOLING_VALUES
@@ -262,3 +267,53 @@ async def test_heating_curve_options_after_update(
     state = get_state(hass, HEATING_CURVE_ENTITY_ID)
 
     assert "HC1" not in state.attributes[ATTR_OPTIONS]
+
+
+@pytest.mark.parametrize(
+    ("option", "expected_requests"),
+    [
+        # The names and the points of the curve.
+        ("HC FBH", 2),
+        # The curve of the second heating circuit, its points are known.
+        ("HC7", 0),
+    ],
+    ids=["curve_not_in_use", "curve_in_use"],
+)
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+async def test_heating_curve_select_points(
+    hass: HomeAssistant,
+    fake_api: FakeKebaKeEnergyAPI,
+    option: str,
+    expected_requests: int,
+) -> None:
+    """Test that the heating curve sensor shows the points of the selected curve at once, read only if unknown."""
+    fake_api.load_device("multiple_devices")
+    await fake_api.setup_integration()
+    setup_requests: int = len(fake_api.curve_requests())
+
+    await select_option(hass, HEATING_CURVE_ENTITY_ID, option)
+
+    state: State = get_state(hass, HEATING_CURVE_SENSOR_ENTITY_ID)
+
+    assert state.state == option
+    assert state.attributes[ATTR_POINTS] == CURVE_POINTS
+    assert len(fake_api.curve_requests()) - setup_requests == expected_requests
+
+
+@pytest.mark.usefixtures("entity_registry_enabled_by_default")
+async def test_heating_curve_select_points_with_communication_error(
+    hass: HomeAssistant,
+    fake_api: FakeKebaKeEnergyAPI,
+) -> None:
+    """Test that a communication error while reading the points of the selected curve raises a translated error."""
+    fake_api.load_device("multiple_devices")
+    await fake_api.setup_integration()
+    fake_api.curve_error = HTTPStatus.BAD_REQUEST
+
+    with pytest.raises(HomeAssistantError) as error:
+        await select_option(hass, HEATING_CURVE_ENTITY_ID, "HC FBH")
+
+    assert error.value.translation_key == "communication_error"
+    assert fake_api.write_requests() == [
+        '[{"name": "APPL.CtrlAppl.sParam.heatCircuit[0].param.linTab.fileName", "value": "HC FBH"}]'
+    ]

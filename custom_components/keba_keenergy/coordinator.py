@@ -543,6 +543,16 @@ class KebaKeEnergyDataUpdateCoordinator(DataUpdateCoordinator[CoordinatorData]):
         self.curve_tables = {**self.curve_tables, name: CurveTable(name=name, points=tuple(points))}
         self.async_update_listeners()
 
+    async def async_read_curve_table_points(self, name: str, /) -> None:
+        """Read the points of a heating or cooling curve that the sensors do not know yet."""
+        if name in self.curve_tables:
+            return
+
+        curve_tables: dict[str, CurveTable] = await _api_call_for_user(self._api.get_curve_tables([name]))
+        # The sensors of the curve show the points of a newly selected curve before the next update.
+        self.curve_tables = {**self.curve_tables, **curve_tables}
+        self.async_update_listeners()
+
     async def async_set_away_date_range(self, *, start_timestamp: float, end_timestamp: float) -> None:
         """Set the away date range of all heating circuits, if it changed."""
         away_start_date: list[int] = [int(start_timestamp)] * self.device_count(SectionPrefix.HEATING_CIRCUIT)

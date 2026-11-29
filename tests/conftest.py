@@ -499,6 +499,14 @@ class FakeKebaKeEnergyAPI:
             if method == "POST" and url.path == "/alarm"
         ]
 
+    def curve_requests(self) -> list[str]:
+        """Return the bodies of all reads of the names or points of the curves, in order."""
+        return [
+            str(data)
+            for method, url, data, _ in self.aioclient_mock.mock_calls
+            if method == "POST" and url.query.get("action") != "set" and ".linTabPool[" in str(data)
+        ]
+
     def write_requests(self) -> list[str]:
         """Return the bodies of all write requests, in order."""
         return [

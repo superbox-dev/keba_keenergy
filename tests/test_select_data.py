@@ -6,6 +6,9 @@
 from typing import Final
 
 HEATING_CURVE_ENTITY_ID: Final[str] = "select.keba_keenergy_12345678_heat_circuit_heating_curve_1"
+HEATING_CURVE_SENSOR_ENTITY_ID: Final[str] = "sensor.keba_keenergy_12345678_heat_circuit_heating_curve_1"
+# The points of every curve of `tests/fixtures/common/curve_points.json`.
+CURVE_POINTS: Final[list[dict[str, float]]] = [{"outdoor": -15.0, "flow": 20.0}] * 7
 # The options of these selects are the names of the heating curves on the Web HMI, so they are not translated.
 CURVE_SELECTS: Final[tuple[str, ...]] = (
     "select.keba_keenergy_12345678_heat_circuit_cooling_curve_2",
