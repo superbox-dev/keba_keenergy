@@ -146,6 +146,10 @@ class KebaKeEnergyDataUpdateCoordinator(DataUpdateCoordinator[CoordinatorData]):
         self.device_model: str = ""
         self.device_name: str = ""
         self.device_hmi_sw_version: str = ""
+        self.device_sw_version: str | None = None
+        self.device_order_number: int = 0
+        self.device_revision_number: int = 0
+        self.device_variant_number: int = 0
         self.device_serial_number: str = ""
 
         # The configuration of the control unit, read once on setup.
@@ -192,6 +196,19 @@ class KebaKeEnergyDataUpdateCoordinator(DataUpdateCoordinator[CoordinatorData]):
         return [str(reading.value) for reading in self.data[SectionPrefix.HEAT_PUMP].get("name", [])]
 
     @property
+    def sw_version(self) -> str:
+        """Return the software version of the control unit with the version of the Web HMI."""
+        if self.device_sw_version is None:
+            return f"Web HMI {self.device_hmi_sw_version}"
+
+        return f"{self.device_sw_version} (Web HMI {self.device_hmi_sw_version})"
+
+    @property
+    def hw_version(self) -> str:
+        """Return the hardware revision of the control unit."""
+        return str(self.device_revision_number)
+
+    @property
     def heat_pump_states(self) -> set[HeatPumpState]:
         """Return the states of all heat pumps."""
         return {
@@ -214,6 +231,10 @@ class KebaKeEnergyDataUpdateCoordinator(DataUpdateCoordinator[CoordinatorData]):
         self.device_serial_number = str(device_info["serNo"])
         self.device_name = system_info["name"]
         self.device_hmi_sw_version = hmi_info["name"].replace("KeEnergy.WebHmi_", "")
+        self.device_sw_version = system_info.get("version")
+        self.device_order_number = device_info["orderNo"]
+        self.device_revision_number = device_info["revNo"]
+        self.device_variant_number = device_info["variantNo"]
         self.device_counts = await self._api.get_device_counts()
 
         try:

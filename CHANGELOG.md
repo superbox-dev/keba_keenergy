@@ -13,11 +13,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added translations for Czech, Danish, Dutch, French, Italian, Latvian, Polish, Romanian, Slovenian and
   Spanish. ([Issue #106][issue-106])
+- Added the software version, hardware variant, last update and pending alarms to the diagnostics.
+  ([Issue #75][issue-75])
+
+### Changed
+
+- Showed the software version and hardware revision of the control unit on its device.
+  ([Issue #75][issue-75])
 
 ### Fixed
 
 - Fixed the missing points of the curve sensors after selecting another curve. ([Issue #114][issue-114])
 
+[issue-75]: https://github.com/superbox-dev/keba_keenergy/issues/75
 [issue-114]: https://github.com/superbox-dev/keba_keenergy/issues/114
 
 ## [1.12.2] - 2026-11-17

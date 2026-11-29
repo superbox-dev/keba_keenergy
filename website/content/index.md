@@ -394,10 +394,9 @@ entities keep working, a warning in the log names the value, please report it.
 
 If the problem persists, [enable debug logging][debug-logs], reproduce the problem and open an
 [issue](https://github.com/superbox-dev/keba_keenergy/issues/new/choose) with the log, the
-[diagnostics][debug-logs] (**Download diagnostics** in the menu of the integration entry, the host, the credentials
-and the serial number are removed), the Web HMI software version
-(**Service** → **Systeminformationen** → **Software**) and the device hardware name
-(**Service** → **Systeminformationen** → **Gerät**).
+[diagnostics][debug-logs] (**Download diagnostics** in the menu of the integration entry). The diagnostics contain
+the software versions, the hardware variant, the last update and the pending alarms, the host, the credentials and
+the serial number are removed.
 
 [debug-logs]: https://www.home-assistant.io/docs/configuration/troubleshooting/#debug-logs-and-diagnostics
 

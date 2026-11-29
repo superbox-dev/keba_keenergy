@@ -140,6 +140,23 @@ async def test_devices(
     } == {device.id for device in devices.values()}
 
 
+async def test_devices_without_sw_version(
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeKebaKeEnergyAPI,
+    device_registry: dr.DeviceRegistry,
+) -> None:
+    """Test the software version of a control unit that only returns the version of the Web HMI."""
+    fake_api.load_device("multiple_devices")
+    del fake_api.system["version"]
+    await fake_api.setup_integration()
+
+    control_unit: dr.DeviceEntry | None = device_registry.async_get_device_by_identifier(
+        (DOMAIN, "12345678_keba_keenergy"), mock_config_entry.entry_id
+    )
+    assert control_unit is not None
+    assert control_unit.sw_version == "Web HMI 2.2.0.0"
+
+
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")
 async def test_remove_stale_devices(
     hass: HomeAssistant,

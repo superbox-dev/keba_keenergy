@@ -263,6 +263,7 @@ TO_REDACT: Final[frozenset[str]] = frozenset(
         CONF_HOST,
         CONF_PASSWORD,
         CONF_USERNAME,
+        "serNo",
         "serial_number",
         "title",
         "unique_id",
