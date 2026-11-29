@@ -1,0 +1,1064 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Dispozitivul a fost configurat deja",
+      "already_in_progress": "Configurarea este deja în curs. Finalizați configurarea existentă înainte de a începe din nou.",
+      "reauth_successful": "Re-autentificarea s-a realizat cu succes",
+      "reconfigure_successful": "Reconfigurarea a reușit",
+      "wrong_account": "Datele de autentificare furnizate nu corespund acestui dispozitiv {name}"
+    },
+    "error": {
+      "cannot_connect": "A eșuat conectarea",
+      "invalid_auth": "Autentificare nevalidă",
+      "unknown": "Eroare neașteptată"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "auth": {
+        "data": {
+          "password": "Parolă",
+          "username": "Nume de utilizator"
+        },
+        "data_description": {
+          "password": "Parola pentru autentificarea la dispozitivul {name}.",
+          "username": "Numele de utilizator pentru autentificarea la dispozitivul {name}."
+        },
+        "description": "Introduceți numele de utilizator și parola."
+      },
+      "discovery_confirm": {
+        "description": "Doriți să adăugați {name} ({host}) în Home Assistant?",
+        "title": "{name} descoperit"
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Parolă",
+          "username": "Nume de utilizator"
+        },
+        "data_description": {
+          "password": "Parola pentru autentificarea la dispozitivul {name}.",
+          "username": "Numele de utilizator pentru autentificarea la dispozitivul {name}."
+        },
+        "description": "Introduceți din nou numele de utilizator și parola."
+      },
+      "user": {
+        "data": {
+          "host": "Gazdă",
+          "ssl": "Folosește un certificat SSL"
+        },
+        "data_description": {
+          "host": "Numele gazdei sau adresa IP a dispozitivului {name}.",
+          "ssl": "Activați dacă Web HMI este accesibil doar prin `https://`."
+        },
+        "description": "Configurați dispozitivul {name}."
+      }
+    }
+  },
+  "device": {
+    "buffer_tank": {
+      "name": "Rezervor tampon{device_number}"
+    },
+    "control_unit": {
+      "name": "Unitate de comandă"
+    },
+    "dhw_tank": {
+      "name": "Boiler de apă caldă{device_number}"
+    },
+    "external_heat_source": {
+      "name": "Sursă externă de căldură{device_number}"
+    },
+    "heat_pump": {
+      "name": "Pompă de căldură{device_number}"
+    },
+    "heating_circuit": {
+      "name": "Circuit de încălzire{device_number}"
+    },
+    "passive_cooling": {
+      "name": "Răcire pasivă{device_number}"
+    },
+    "photovoltaics": {
+      "name": "Fotovoltaic{device_number}"
+    },
+    "solar_circuit": {
+      "name": "Circuit solar{device_number}"
+    },
+    "switch_valve": {
+      "name": "Vană de comutare{device_number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "buffer_tank_cool_request": {
+        "name": "Cerere de răcire"
+      },
+      "buffer_tank_heat_request": {
+        "name": "Cerere de încălzire{counter}"
+      },
+      "dhw_tank_circulation_pump_state": {
+        "name": "Pompă de recirculare"
+      },
+      "dhw_tank_heat_request": {
+        "name": "Cerere de încălzire{counter}"
+      },
+      "dhw_tank_hot_water_flow": {
+        "name": "Debit apă proaspătă"
+      },
+      "external_heat_source_consuming_excess_energy": {
+        "name": "Surplus PV"
+      },
+      "external_heat_source_heat_request": {
+        "name": "Cerere de încălzire{counter}"
+      },
+      "heat_pump_compressor_failure": {
+        "name": "Compresor"
+      },
+      "heat_pump_consuming_excess_energy": {
+        "name": "Surplus PV"
+      },
+      "heat_pump_request": {
+        "name": "Cerere{counter}"
+      },
+      "heat_pump_source_actuator_failure": {
+        "name": "Actuator sursă"
+      },
+      "heat_pump_source_failure": {
+        "name": "Sursă"
+      },
+      "heat_pump_source_pressure_failure": {
+        "name": "Presiune sursă"
+      },
+      "heat_pump_three_phase_failure": {
+        "name": "Trifazat"
+      },
+      "heat_pump_vfd_failure": {
+        "name": "Convertizor de frecvență"
+      },
+      "heating_circuit_pump_state": {
+        "name": "Pompă"
+      },
+      "photovoltaics_excess_energy": {
+        "name": "Surplus PV"
+      },
+      "solar_circuit_heat_request": {
+        "name": "Cerere de încălzire{counter}"
+      },
+      "system_remote_maintenance_connected": {
+        "name": "Conexiune de mentenanță la distanță"
+      },
+      "system_remote_maintenance_server_reachable": {
+        "name": "Server de mentenanță la distanță"
+      }
+    },
+    "climate": {
+      "heating_circuit": {
+        "state": {
+          "heat": "Pornit"
+        },
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "away": "Plecat",
+              "boost": "Petrecere",
+              "comfort": "Zi",
+              "home": "Program",
+              "sleep": "Noapte"
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "alarm": {
+        "name": "Alarmă",
+        "state_attributes": {
+          "event_type": {
+            "name": "Tip de eveniment",
+            "state": {
+              "cleared": "Rezolvată",
+              "raised": "Declanșată"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "buffer_tank_excess_energy_target_temperature": {
+        "name": "Temperatură țintă (surplus PV)"
+      },
+      "buffer_tank_excess_energy_target_temperature_hysteresis": {
+        "name": "Histerezis temperatură țintă (surplus PV)"
+      },
+      "buffer_tank_outdoor_temperature_excess_energy_limit": {
+        "name": "Limită temperatură exterioară (surplus PV)"
+      },
+      "buffer_tank_standby_temperature": {
+        "name": "Temperatură de susținere"
+      },
+      "dhw_tank_excess_energy_target_temperature": {
+        "name": "Temperatură țintă (surplus PV)"
+      },
+      "dhw_tank_excess_energy_target_temperature_hysteresis": {
+        "name": "Histerezis temperatură țintă (surplus PV)"
+      },
+      "dhw_tank_standby_temperature": {
+        "name": "Temperatură de susținere"
+      },
+      "dhw_tank_target_temperature": {
+        "name": "Temperatură țintă{counter}"
+      },
+      "external_heat_source_min_runtime_excess_energy": {
+        "name": "Durată minimă de funcționare (surplus PV)"
+      },
+      "heat_pump_compressor_night_speed": {
+        "name": "Limitare putere compresor (noapte)"
+      },
+      "heating_circuit_cooling_curve_offset": {
+        "name": "Decalaj curbă de răcire"
+      },
+      "heating_circuit_cooling_curve_slope": {
+        "name": "Pantă curbă de răcire"
+      },
+      "heating_circuit_cooling_limit_day": {
+        "name": "Limită de răcire (normal)"
+      },
+      "heating_circuit_cooling_limit_night": {
+        "name": "Limită de răcire (redus)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_day": {
+        "name": "Limită de răcire (surplus PV, normal)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_night": {
+        "name": "Limită de răcire (surplus PV, redus)"
+      },
+      "heating_circuit_excess_energy_heating_limit_day": {
+        "name": "Limită de încălzire (surplus PV, normal)"
+      },
+      "heating_circuit_excess_energy_heating_limit_night": {
+        "name": "Limită de încălzire (surplus PV, redus)"
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature": {
+        "name": "Temperatură țintă a camerei la răcire (surplus PV)"
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature_hysteresis": {
+        "name": "Histerezis temperatură țintă a camerei la răcire (surplus PV)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature": {
+        "name": "Temperatură țintă a camerei (surplus PV)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature_hysteresis": {
+        "name": "Histerezis temperatură țintă a camerei (surplus PV)"
+      },
+      "heating_circuit_heating_curve_offset": {
+        "name": "Decalaj curbă de încălzire"
+      },
+      "heating_circuit_heating_curve_slope": {
+        "name": "Pantă curbă de încălzire"
+      },
+      "heating_circuit_heating_limit_day": {
+        "name": "Limită de încălzire (normal)"
+      },
+      "heating_circuit_heating_limit_night": {
+        "name": "Limită de încălzire (redus)"
+      },
+      "heating_circuit_target_room_cooling_temperature_day": {
+        "name": "Temperatură țintă a camerei la răcire (normal)"
+      },
+      "heating_circuit_target_room_cooling_temperature_night": {
+        "name": "Temperatură țintă a camerei la răcire (redus)"
+      },
+      "heating_circuit_target_room_temperature_away": {
+        "name": "Temperatură țintă a camerei (plecat)"
+      },
+      "heating_circuit_target_room_temperature_day": {
+        "name": "Temperatură țintă a camerei (normal)"
+      },
+      "heating_circuit_target_room_temperature_night": {
+        "name": "Temperatură țintă a camerei (redus)"
+      },
+      "heating_circuit_target_room_temperature_offset": {
+        "name": "Decalaj temperatură cameră"
+      },
+      "solar_circuit_target_temperature": {
+        "name": "Temperatură țintă{counter}"
+      }
+    },
+    "select": {
+      "buffer_tank_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "heat_up": "Încălzire rapidă",
+          "off": "Oprit",
+          "on": "Pornit"
+        }
+      },
+      "dhw_tank_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "auto": "Program",
+          "heat_up": "Încălzire rapidă",
+          "off": "Oprit",
+          "on": "Pornit"
+        }
+      },
+      "external_heat_source_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "flue": "Coș de fum",
+          "off": "Oprit",
+          "on": "Pornit"
+        }
+      },
+      "heating_circuit_cooling_curve": {
+        "name": "Curbă de răcire"
+      },
+      "heating_circuit_heating_curve": {
+        "name": "Curbă de încălzire"
+      },
+      "heating_circuit_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "auto": "Auto",
+          "day": "Zi",
+          "holiday": "Plecat",
+          "night": "Noapte",
+          "off": "Oprit",
+          "party": "Petrecere"
+        }
+      },
+      "solar_circuit_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "off": "Oprit",
+          "on": "Pornit"
+        }
+      },
+      "system_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "auto": "Automat",
+          "auto_cool": "Răcire",
+          "auto_heat": "Încălzire",
+          "setup": "Configurare",
+          "standby": "Standby",
+          "summer": "Doar apă caldă"
+        }
+      }
+    },
+    "sensor": {
+      "buffer_tank_current_bottom_temperature": {
+        "name": "Temperatură jos"
+      },
+      "buffer_tank_current_top_temperature": {
+        "name": "Temperatură sus"
+      },
+      "buffer_tank_excess_energy_mode": {
+        "name": "Stare surplus PV",
+        "state": {
+          "cooling": "Răcire",
+          "heating": "Încălzire",
+          "off": "Oprit"
+        }
+      },
+      "buffer_tank_excess_energy_target_temperature": {
+        "name": "Temperatură țintă (surplus PV)"
+      },
+      "buffer_tank_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "heat_up": "Încălzire rapidă",
+          "off": "Oprit",
+          "on": "Pornit"
+        }
+      },
+      "buffer_tank_standby_temperature": {
+        "name": "Temperatură de susținere"
+      },
+      "buffer_tank_target_temperature": {
+        "name": "Temperatură țintă{counter}"
+      },
+      "dhw_tank_circulation_return_temperature": {
+        "name": "Temperatură retur recirculare"
+      },
+      "dhw_tank_current_temperature": {
+        "name": "Temperatură sus"
+      },
+      "dhw_tank_excess_energy_mode": {
+        "name": "Stare surplus PV",
+        "state": {
+          "cooling": "Răcire",
+          "heating": "Încălzire",
+          "off": "Oprit"
+        }
+      },
+      "dhw_tank_excess_energy_target_temperature": {
+        "name": "Temperatură țintă (surplus PV)"
+      },
+      "dhw_tank_fresh_water_module_temperature": {
+        "name": "Temperatură apă proaspătă"
+      },
+      "dhw_tank_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "auto": "Program",
+          "heat_up": "Încălzire rapidă",
+          "off": "Oprit",
+          "on": "Pornit"
+        }
+      },
+      "dhw_tank_standby_temperature": {
+        "name": "Temperatură de susținere"
+      },
+      "dhw_tank_target_temperature": {
+        "name": "Temperatură țintă{counter}"
+      },
+      "external_heat_source_activation_counter": {
+        "name": "Număr de porniri"
+      },
+      "external_heat_source_excess_energy_activation_counter": {
+        "name": "Număr de porniri (surplus PV)"
+      },
+      "external_heat_source_excess_energy_max_runtime": {
+        "name": "Durată maximă de funcționare (surplus PV)"
+      },
+      "external_heat_source_excess_energy_operating_time": {
+        "name": "Ore de funcționare (surplus PV)"
+      },
+      "external_heat_source_max_runtime": {
+        "name": "Durată maximă de funcționare"
+      },
+      "external_heat_source_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "flue": "Coș de fum",
+          "off": "Oprit",
+          "on": "Pornit"
+        }
+      },
+      "external_heat_source_operating_time": {
+        "name": "Ore de funcționare"
+      },
+      "external_heat_source_target_temperature": {
+        "name": "Temperatură țintă{counter}"
+      },
+      "heat_pump_activation_counter": {
+        "name": "Număr de porniri"
+      },
+      "heat_pump_circulation_pump_speed": {
+        "name": "Turație pompă de recirculare"
+      },
+      "heat_pump_compressor": {
+        "name": "Turație compresor"
+      },
+      "heat_pump_compressor_input_temperature": {
+        "name": "Temperatură intrare compresor"
+      },
+      "heat_pump_compressor_output_temperature": {
+        "name": "Temperatură ieșire compresor"
+      },
+      "heat_pump_compressor_power": {
+        "name": "Putere electrică"
+      },
+      "heat_pump_condenser_temperature": {
+        "name": "Temperatură de condensare"
+      },
+      "heat_pump_cooling_energy": {
+        "name": "Energie de răcire"
+      },
+      "heat_pump_cooling_energy_consumption": {
+        "name": "Energie electrică răcire"
+      },
+      "heat_pump_cooling_excess_energy_consumption": {
+        "name": "Energie electrică răcire (surplus PV)"
+      },
+      "heat_pump_cooling_spf": {
+        "name": "SPF răcire"
+      },
+      "heat_pump_cop": {
+        "name": "Coeficient de performanță"
+      },
+      "heat_pump_current_overheating": {
+        "name": "Supraîncălzire"
+      },
+      "heat_pump_excess_energy_activation_counter": {
+        "name": "Număr de porniri (surplus PV)"
+      },
+      "heat_pump_excess_energy_consumption": {
+        "name": "Energie electrică totală (surplus PV)"
+      },
+      "heat_pump_excess_energy_max_runtime": {
+        "name": "Durată maximă de funcționare (surplus PV)"
+      },
+      "heat_pump_excess_energy_operating_time": {
+        "name": "Ore de funcționare (surplus PV)"
+      },
+      "heat_pump_expansion_valve_position": {
+        "name": "Poziție ventil de expansiune"
+      },
+      "heat_pump_flow_temperature": {
+        "name": "Temperatură tur"
+      },
+      "heat_pump_heating_energy": {
+        "name": "Energie termică încălzire"
+      },
+      "heat_pump_heating_energy_consumption": {
+        "name": "Energie electrică încălzire"
+      },
+      "heat_pump_heating_excess_energy_consumption": {
+        "name": "Energie electrică încălzire (surplus PV)"
+      },
+      "heat_pump_heating_power": {
+        "name": "Putere încălzire"
+      },
+      "heat_pump_heating_spf": {
+        "name": "SPF încălzire"
+      },
+      "heat_pump_high_pressure": {
+        "name": "Presiune înaltă"
+      },
+      "heat_pump_hot_water_energy": {
+        "name": "Energie termică apă caldă"
+      },
+      "heat_pump_hot_water_energy_consumption": {
+        "name": "Energie electrică apă caldă"
+      },
+      "heat_pump_hot_water_excess_energy_consumption": {
+        "name": "Energie electrică apă caldă (surplus PV)"
+      },
+      "heat_pump_hot_water_power": {
+        "name": "Putere apă caldă"
+      },
+      "heat_pump_hot_water_spf": {
+        "name": "SPF apă caldă"
+      },
+      "heat_pump_low_pressure": {
+        "name": "Presiune joasă"
+      },
+      "heat_pump_max_runtime": {
+        "name": "Durată maximă de funcționare"
+      },
+      "heat_pump_operating_time": {
+        "name": "Ore de funcționare"
+      },
+      "heat_pump_return_flow_temperature": {
+        "name": "Temperatură retur"
+      },
+      "heat_pump_source_input_temperature": {
+        "name": "Temperatură intrare sursă"
+      },
+      "heat_pump_source_output_temperature": {
+        "name": "Temperatură ieșire sursă"
+      },
+      "heat_pump_source_pump_speed": {
+        "name": "Turație ventilator/pompă sursă"
+      },
+      "heat_pump_state": {
+        "name": "Stare",
+        "state": {
+          "auto_cool": "Răcire",
+          "auto_heat": "Încălzire",
+          "defrost": "Dezghețare",
+          "error": "Eroare",
+          "flow": "Prefuncționare",
+          "inflow": "Postfuncționare",
+          "pump_down": "Pump down",
+          "shutdown": "Oprire",
+          "source_flush": "Spălare sursă",
+          "standby": "Standby"
+        }
+      },
+      "heat_pump_substate": {
+        "name": "Substare",
+        "state": {
+          "bivalent_lock": "Blocare bivalentă",
+          "compressor_delay": "Întârziere compresor",
+          "compressor_post_run": "Postfuncționare compresor",
+          "compressor_stop": "Oprire compresor",
+          "counterflow_valve": "Vană contracurent",
+          "defrost": "Dezghețare",
+          "defrost_end": "Sfârșit dezghețare",
+          "defrost_initialization": "Inițializare dezghețare",
+          "defrost_monitoring": "Monitorizare dezghețare",
+          "defrost_pre_flow": "Prefuncționare dezghețare",
+          "defrost_venting": "Ventilator dezghețare",
+          "drip": "Scurgere",
+          "electric_defrost": "Dezghețare electrică",
+          "flushing": "Spălare",
+          "locked": "Blocat",
+          "lubrication_pulse": "Impuls de lubrifiere",
+          "mixer_open": "Amestecător deschis",
+          "none": "-",
+          "oil_preheating": "Preîncălzire ulei",
+          "open": "Deschidere",
+          "preheat_flow": "Prefuncționare încălzire rapidă",
+          "pressure_equalization": "Egalizare presiune",
+          "pump_post_run": "Postfuncționare pompă",
+          "pump_pre_run": "Prefuncționare pompă",
+          "random_delay": "Întârziere aleatorie",
+          "reduced_speed": "Turație redusă",
+          "return_flow_off": "Retur oprit",
+          "snow_detection": "Detectare zăpadă",
+          "switch_heating_cooling": "Comutare încălzire/răcire",
+          "wait_for_compressor": "Așteptare compresor",
+          "zone_valve": "Vană de zonă"
+        }
+      },
+      "heat_pump_target_overheating": {
+        "name": "Supraîncălzire țintă"
+      },
+      "heat_pump_total_energy_consumption": {
+        "name": "Energie electrică totală"
+      },
+      "heat_pump_total_spf": {
+        "name": "SPF total"
+      },
+      "heat_pump_total_thermal_energy": {
+        "name": "Energie termică totală"
+      },
+      "heat_pump_vaporizer_temperature": {
+        "name": "Temperatură de evaporare"
+      },
+      "heating_circuit_cool_request": {
+        "name": "Cerere de răcire",
+        "state": {
+          "flow_off": "Oprit (temperatură retur)",
+          "inflow_off": "Oprit (temperatură tur)",
+          "off": "Oprit",
+          "on": "Pornit",
+          "outdoor_off": "Oprit (temperatură exterioară)",
+          "room_off": "Oprit (temperatură cameră)",
+          "temporary_off": "Oprit (prioritate)"
+        }
+      },
+      "heating_circuit_cooling_curve": {
+        "name": "Curbă de răcire"
+      },
+      "heating_circuit_cooling_limit_day": {
+        "name": "Limită de răcire (normal)"
+      },
+      "heating_circuit_cooling_limit_night": {
+        "name": "Limită de răcire (redus)"
+      },
+      "heating_circuit_dew_point": {
+        "name": "Punct de rouă"
+      },
+      "heating_circuit_excess_energy_cooling_limit_day": {
+        "name": "Limită de răcire (surplus PV, normal)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_night": {
+        "name": "Limită de răcire (surplus PV, redus)"
+      },
+      "heating_circuit_excess_energy_heating_limit_day": {
+        "name": "Limită de încălzire (surplus PV, normal)"
+      },
+      "heating_circuit_excess_energy_heating_limit_night": {
+        "name": "Limită de încălzire (surplus PV, redus)"
+      },
+      "heating_circuit_excess_energy_mode": {
+        "name": "Stare surplus PV",
+        "state": {
+          "cooling": "Răcire",
+          "heating": "Încălzire",
+          "off": "Oprit"
+        }
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature": {
+        "name": "Temperatură țintă a camerei la răcire (surplus PV)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature": {
+        "name": "Temperatură țintă a camerei (surplus PV)"
+      },
+      "heating_circuit_flow_temperature_setpoint": {
+        "name": "Temperatură tur țintă"
+      },
+      "heating_circuit_heat_request": {
+        "name": "Cerere de încălzire",
+        "state": {
+          "flow_off": "Oprit (temperatură retur)",
+          "inflow_off": "Oprit (temperatură tur)",
+          "off": "Oprit",
+          "on": "Pornit",
+          "outdoor_off": "Oprit (temperatură exterioară)",
+          "room_off": "Oprit (temperatură cameră)",
+          "temporary_off": "Oprit (prioritate)"
+        }
+      },
+      "heating_circuit_heating_curve": {
+        "name": "Curbă de încălzire"
+      },
+      "heating_circuit_heating_limit_day": {
+        "name": "Limită de încălzire (normal)"
+      },
+      "heating_circuit_heating_limit_night": {
+        "name": "Limită de încălzire (redus)"
+      },
+      "heating_circuit_mixer_flow_temperature": {
+        "name": "Temperatură tur (amestecător)"
+      },
+      "heating_circuit_mixer_position": {
+        "name": "Amestecător",
+        "state": {
+          "closed": "Închis",
+          "off": "Oprit",
+          "open": "Deschis"
+        }
+      },
+      "heating_circuit_mixer_return_flow_temperature": {
+        "name": "Temperatură retur (amestecător)"
+      },
+      "heating_circuit_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "auto": "Auto",
+          "day": "Zi",
+          "external": "Extern",
+          "holiday": "Plecat",
+          "night": "Noapte",
+          "off": "Oprit",
+          "party": "Petrecere",
+          "room_control": "Control cameră"
+        }
+      },
+      "heating_circuit_pump_speed": {
+        "name": "Turație pompă"
+      },
+      "heating_circuit_return_flow_temperature": {
+        "name": "Temperatură retur"
+      },
+      "heating_circuit_room_humidity": {
+        "name": "Umiditate cameră"
+      },
+      "heating_circuit_room_temperature": {
+        "name": "Temperatură cameră"
+      },
+      "heating_circuit_selected_target_room_temperature": {
+        "name": "Temperatură țintă a camerei (selectată)"
+      },
+      "heating_circuit_target_room_cooling_temperature_day": {
+        "name": "Temperatură țintă a camerei la răcire (normal)"
+      },
+      "heating_circuit_target_room_cooling_temperature_night": {
+        "name": "Temperatură țintă a camerei la răcire (redus)"
+      },
+      "heating_circuit_target_room_temperature": {
+        "name": "Temperatură țintă a camerei"
+      },
+      "heating_circuit_target_room_temperature_away": {
+        "name": "Temperatură țintă a camerei (plecat)"
+      },
+      "heating_circuit_target_room_temperature_day": {
+        "name": "Temperatură țintă a camerei (normal)"
+      },
+      "heating_circuit_target_room_temperature_night": {
+        "name": "Temperatură țintă a camerei (redus)"
+      },
+      "heating_circuit_target_room_temperature_offset": {
+        "name": "Decalaj temperatură cameră"
+      },
+      "passive_cooling_circulation_pump_speed": {
+        "name": "Turație pompă de recirculare"
+      },
+      "passive_cooling_mixer_flow_temperature": {
+        "name": "Temperatură tur (amestecător)"
+      },
+      "passive_cooling_mixer_position": {
+        "name": "Amestecător",
+        "state": {
+          "closed": "Închis",
+          "off": "Oprit",
+          "open": "Deschis"
+        }
+      },
+      "passive_cooling_mixer_target_temperature": {
+        "name": "Temperatură țintă (amestecător)"
+      },
+      "passive_cooling_temperature": {
+        "name": "Temperatură"
+      },
+      "passive_cooling_valve_position": {
+        "name": "Poziție vană de comutare",
+        "state": {
+          "closed": "Poziția 2",
+          "neutral": "Neutru",
+          "open": "Poziția 1"
+        }
+      },
+      "pending_alarms": {
+        "name": "Alarme active",
+        "state_attributes": {
+          "alarms": {
+            "name": "Alarme"
+          }
+        }
+      },
+      "photovoltaics_daily_energy": {
+        "name": "Energie excedentară (azi)"
+      },
+      "photovoltaics_excess_power": {
+        "name": "Putere excedentară"
+      },
+      "photovoltaics_total_energy": {
+        "name": "Energie excedentară"
+      },
+      "solar_circuit_actual_power": {
+        "name": "Putere"
+      },
+      "solar_circuit_consumer_temperature": {
+        "name": "Temperatură consumator{counter}"
+      },
+      "solar_circuit_daily_energy": {
+        "name": "Energie termică (azi)"
+      },
+      "solar_circuit_energy": {
+        "name": "Energie termică"
+      },
+      "solar_circuit_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "off": "Oprit",
+          "on": "Pornit"
+        }
+      },
+      "solar_circuit_pump_1": {
+        "name": "Turație pompă 1"
+      },
+      "solar_circuit_pump_2": {
+        "name": "Turație pompă 2"
+      },
+      "solar_circuit_source_temperature": {
+        "name": "Temperatură colector"
+      },
+      "solar_circuit_target_temperature": {
+        "name": "Temperatură țintă{counter}"
+      },
+      "switch_valve_position": {
+        "name": "Poziție",
+        "state": {
+          "closed": "Poziția 2",
+          "neutral": "Neutru",
+          "open": "Poziția 1"
+        }
+      },
+      "system_control_cpu_usage": {
+        "name": "Utilizare CPU control"
+      },
+      "system_cpu_usage": {
+        "name": "Utilizare CPU"
+      },
+      "system_flash_erase_counter": {
+        "name": "Contor ștergeri memorie flash"
+      },
+      "system_free_ram": {
+        "name": "RAM liber"
+      },
+      "system_operating_mode": {
+        "name": "Mod de funcționare",
+        "state": {
+          "auto": "Automat",
+          "auto_cool": "Răcire",
+          "auto_heat": "Încălzire",
+          "setup": "Configurare",
+          "standby": "Standby",
+          "summer": "Doar apă caldă"
+        }
+      },
+      "system_outdoor_temperature": {
+        "name": "Temperatură exterioară"
+      },
+      "system_ram_usage": {
+        "name": "Memorie temporară utilizată"
+      },
+      "system_webserver_cpu_usage": {
+        "name": "Utilizare CPU WebServer"
+      },
+      "system_webview_cpu_usage": {
+        "name": "Utilizare CPU WebView"
+      },
+      "weekly_write_count": {
+        "name": "Scrieri săptămâna aceasta",
+        "state_attributes": {
+          "writes": {
+            "name": "Scrieri per valoare"
+          }
+        }
+      }
+    },
+    "switch": {
+      "buffer_tank_use_excess_energy": {
+        "name": "Folosește surplus PV"
+      },
+      "dhw_tank_use_excess_energy": {
+        "name": "Folosește surplus PV"
+      },
+      "external_heat_source_use_excess_energy": {
+        "name": "Folosește surplus PV"
+      },
+      "heat_pump_compressor_use_night_speed": {
+        "name": "Folosește limitare putere compresor (noapte)"
+      },
+      "heating_circuit_use_cooling_curve": {
+        "name": "Folosește tabel curbă de răcire"
+      },
+      "heating_circuit_use_excess_energy": {
+        "name": "Folosește surplus PV"
+      },
+      "heating_circuit_use_heating_curve": {
+        "name": "Folosește tabel curbă de încălzire"
+      },
+      "solar_circuit_priority_1_before_2": {
+        "name": "Prioritate 1 înainte de 2"
+      },
+      "system_modbus_active": {
+        "name": "Server Modbus"
+      },
+      "system_remote_maintenance_active": {
+        "name": "Mentenanță la distanță"
+      }
+    },
+    "water_heater": {
+      "buffer_tank": {
+        "state": {
+          "heat_pump": "Pornit",
+          "off": "Oprit",
+          "performance": "Încălzire rapidă"
+        }
+      },
+      "dhw_tank": {
+        "state": {
+          "eco": "Program",
+          "heat_pump": "Pornit",
+          "off": "Oprit",
+          "performance": "Încălzire rapidă"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "authentication_error": {
+      "message": "Autentificarea a eșuat. Verificați datele de autentificare."
+    },
+    "cannot_find_curve": {
+      "message": "Curba „{curve}” nu a fost găsită."
+    },
+    "communication_error": {
+      "message": "A apărut o eroare la comunicarea cu API-ul: {error}"
+    },
+    "duplicate_outdoor_temperature_values": {
+      "message": "Au fost găsite valori duplicate ale temperaturii exterioare."
+    },
+    "end_date_smaller_than_start_date": {
+      "message": "Data de sfârșit nu poate fi înainte de data de început."
+    },
+    "invalid_config_entry": {
+      "message": "Integrare nevalidă furnizată. S-a primit {config_entry_id}."
+    },
+    "invalid_time_zone": {
+      "message": "Unitatea de comandă are un fus orar nevalid: {time_zone}."
+    },
+    "unloaded_config_entry": {
+      "message": "Integrare nevalidă furnizată. {config_entry_id} nu este încărcată."
+    }
+  },
+  "issues": {
+    "alarm": {
+      "description": "Alarma {number} este activă pe {name} din {time}:\n\n> {long_text}\n\nTextul alarmei provine de la unitatea de comandă. Această problemă dispare imediat ce alarma nu mai este activă.",
+      "title": "{name}: {short_text}"
+    },
+    "alarm_acknowledgeable": {
+      "description": "Alarma {number} este activă pe {name} din {time}:\n\n> {long_text}\n\nTextul alarmei provine de la unitatea de comandă. Această problemă dispare imediat ce alarma nu mai este activă.\n\nConfirmați alarma pe unitatea de comandă (afișaj sau Web HMI).",
+      "title": "{name}: {short_text}"
+    },
+    "frequent_flash_writes": {
+      "description": "Săptămâna aceasta au fost efectuate peste {limit} scrieri pe {name}.\n\nScrierile foarte frecvente (de exemplu, din automatizări) pot reduce durata de viață a memoriei flash a dispozitivului. Senzorul „Scrieri săptămâna aceasta” arată ce valori au fost scrise și de câte ori.",
+      "title": "Scrieri frecvente detectate"
+    }
+  },
+  "options": {
+    "abort": {
+      "options_not_ready": "Integrarea nu este complet încărcată"
+    },
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Interval de interogare"
+        },
+        "data_description": {
+          "scan_interval": "Timp între două actualizări"
+        },
+        "sections": {
+          "display": {
+            "data": {
+              "mixer_position_percent": "Poziția amestecătorului în procente"
+            },
+            "data_description": {
+              "mixer_position_percent": "Afișează poziția amestecătorului în procente în loc de deschis, oprit sau închis"
+            },
+            "name": "Afișare"
+          },
+          "update_multipliers": {
+            "data": {
+              "scan_interval_tick_buffer_tank": "Rezervor tampon",
+              "scan_interval_tick_external_heat_source": "Sursă externă de căldură",
+              "scan_interval_tick_heat_circuit": "Circuit de încălzire",
+              "scan_interval_tick_heat_pump": "Pompă de căldură",
+              "scan_interval_tick_hot_water_tank": "Boiler de apă caldă",
+              "scan_interval_tick_photovoltaics": "Fotovoltaic",
+              "scan_interval_tick_solar_circuit": "Circuit solar",
+              "scan_interval_tick_switch_valve": "Vană de comutare",
+              "scan_interval_tick_system": "Unitate de comandă"
+            },
+            "data_description": {
+              "scan_interval_tick_buffer_tank": "Actualizează valorile rezervoarelor tampon doar la fiecare al n-lea interval de interogare",
+              "scan_interval_tick_external_heat_source": "Actualizează valorile surselor externe de căldură doar la fiecare al n-lea interval de interogare",
+              "scan_interval_tick_heat_circuit": "Actualizează valorile circuitelor de încălzire doar la fiecare al n-lea interval de interogare",
+              "scan_interval_tick_heat_pump": "Actualizează valorile pompelor de căldură doar la fiecare al n-lea interval de interogare",
+              "scan_interval_tick_hot_water_tank": "Actualizează valorile boilerelor de apă caldă doar la fiecare al n-lea interval de interogare",
+              "scan_interval_tick_photovoltaics": "Actualizează valorile instalației fotovoltaice doar la fiecare al n-lea interval de interogare",
+              "scan_interval_tick_solar_circuit": "Actualizează valorile circuitelor solare doar la fiecare al n-lea interval de interogare",
+              "scan_interval_tick_switch_valve": "Actualizează valorile vanelor de comutare doar la fiecare al n-lea interval de interogare",
+              "scan_interval_tick_system": "Actualizează valorile unității de comandă doar la fiecare al n-lea interval de interogare"
+            },
+            "description": "Actualizează valorile unui tip de dispozitiv doar la fiecare al n-lea interval de interogare",
+            "name": "Multiplicatori de actualizare"
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "set_away_date_range": {
+      "description": "Setează data de început și de sfârșit a perioadei de absență.",
+      "fields": {
+        "config_entry": {
+          "description": "Integrarea folosită pentru această acțiune.",
+          "name": "Integrare"
+        },
+        "end_date": {
+          "description": "Data la care se termină perioada de absență.",
+          "name": "Data de sfârșit"
+        },
+        "start_date": {
+          "description": "Data la care începe perioada de absență.",
+          "name": "Data de început"
+        }
+      },
+      "name": "Setează perioada de absență"
+    },
+    "set_heating_curve_points": {
+      "description": "Setează punctele unei curbe de încălzire sau de răcire.",
+      "fields": {
+        "config_entry": {
+          "description": "Integrarea folosită pentru această acțiune.",
+          "name": "Integrare"
+        },
+        "heating_curve": {
+          "description": "de ex. HC 1, HC 2, HC FBH, HC HK",
+          "name": "Curbă"
+        },
+        "points": {
+          "description": "Lista punctelor curbei, fiecare cu o temperatură exterioară și temperatura tur corespunzătoare.",
+          "name": "Puncte"
+        }
+      },
+      "name": "Setează punctele curbei"
+    }
+  }
+}

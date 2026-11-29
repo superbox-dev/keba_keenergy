@@ -1,0 +1,1064 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Ierīce jau ir konfigurēta",
+      "already_in_progress": "Konfigurēšana jau notiek. Pabeidziet esošo konfigurēšanu, pirms sākat no jauna.",
+      "reauth_successful": "Atkārtota autentifikācija veiksmīga",
+      "reconfigure_successful": "Pārkonfigurēšana bija veiksmīga",
+      "wrong_account": "Norādītie pieteikšanās dati neatbilst šai {name} ierīcei"
+    },
+    "error": {
+      "cannot_connect": "Pieslēguma kļūda",
+      "invalid_auth": "Nederīga autentifikācija",
+      "unknown": "Neparedzēta kļūda"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "auth": {
+        "data": {
+          "password": "Parole",
+          "username": "Lietotājvārds"
+        },
+        "data_description": {
+          "password": "Parole, lai pieteiktos jūsu {name} ierīcē.",
+          "username": "Lietotājvārds, lai pieteiktos jūsu {name} ierīcē."
+        },
+        "description": "Ievadiet lietotājvārdu un paroli."
+      },
+      "discovery_confirm": {
+        "description": "Vai vēlaties pievienot {name} ({host}) Home Assistant?",
+        "title": "Atrasta ierīce {name}"
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Parole",
+          "username": "Lietotājvārds"
+        },
+        "data_description": {
+          "password": "Parole, lai pieteiktos jūsu {name} ierīcē.",
+          "username": "Lietotājvārds, lai pieteiktos jūsu {name} ierīcē."
+        },
+        "description": "Atkārtoti ievadiet lietotājvārdu un paroli."
+      },
+      "user": {
+        "data": {
+          "host": "Saimniekdators",
+          "ssl": "Izmanto SSL sertifikātu"
+        },
+        "data_description": {
+          "host": "Jūsu {name} ierīces saimniekdatora nosaukums vai IP adrese.",
+          "ssl": "Ieslēdziet, ja Web HMI ir pieejams tikai caur `https://`."
+        },
+        "description": "Konfigurējiet savu {name} ierīci."
+      }
+    }
+  },
+  "device": {
+    "buffer_tank": {
+      "name": "Bufertvertne{device_number}"
+    },
+    "control_unit": {
+      "name": "Vadības bloks"
+    },
+    "dhw_tank": {
+      "name": "Karstā ūdens tvertne{device_number}"
+    },
+    "external_heat_source": {
+      "name": "Ārējais siltuma avots{device_number}"
+    },
+    "heat_pump": {
+      "name": "Siltumsūknis{device_number}"
+    },
+    "heating_circuit": {
+      "name": "Apkures loks{device_number}"
+    },
+    "passive_cooling": {
+      "name": "Pasīvā dzesēšana{device_number}"
+    },
+    "photovoltaics": {
+      "name": "Fotoelementi{device_number}"
+    },
+    "solar_circuit": {
+      "name": "Saules loks{device_number}"
+    },
+    "switch_valve": {
+      "name": "Pārslēgšanas vārsts{device_number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "buffer_tank_cool_request": {
+        "name": "Dzesēšanas pieprasījums"
+      },
+      "buffer_tank_heat_request": {
+        "name": "Apkures pieprasījums{counter}"
+      },
+      "dhw_tank_circulation_pump_state": {
+        "name": "Cirkulācijas sūknis"
+      },
+      "dhw_tank_heat_request": {
+        "name": "Apkures pieprasījums{counter}"
+      },
+      "dhw_tank_hot_water_flow": {
+        "name": "Svaigā ūdens plūsma"
+      },
+      "external_heat_source_consuming_excess_energy": {
+        "name": "PV pārpalikums"
+      },
+      "external_heat_source_heat_request": {
+        "name": "Apkures pieprasījums{counter}"
+      },
+      "heat_pump_compressor_failure": {
+        "name": "Kompresors"
+      },
+      "heat_pump_consuming_excess_energy": {
+        "name": "PV pārpalikums"
+      },
+      "heat_pump_request": {
+        "name": "Pieprasījums{counter}"
+      },
+      "heat_pump_source_actuator_failure": {
+        "name": "Avota izpildmehānisms"
+      },
+      "heat_pump_source_failure": {
+        "name": "Avots"
+      },
+      "heat_pump_source_pressure_failure": {
+        "name": "Avota spiediens"
+      },
+      "heat_pump_three_phase_failure": {
+        "name": "Trīsfāžu"
+      },
+      "heat_pump_vfd_failure": {
+        "name": "Frekvences pārveidotājs"
+      },
+      "heating_circuit_pump_state": {
+        "name": "Sūknis"
+      },
+      "photovoltaics_excess_energy": {
+        "name": "PV pārpalikums"
+      },
+      "solar_circuit_heat_request": {
+        "name": "Apkures pieprasījums{counter}"
+      },
+      "system_remote_maintenance_connected": {
+        "name": "Attālinātās apkopes savienojums"
+      },
+      "system_remote_maintenance_server_reachable": {
+        "name": "Attālinātās apkopes serveris"
+      }
+    },
+    "climate": {
+      "heating_circuit": {
+        "state": {
+          "heat": "Ieslēgts"
+        },
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "away": "Prombūtne",
+              "boost": "Ballīte",
+              "comfort": "Diena",
+              "home": "Grafiks",
+              "sleep": "Nakts"
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "alarm": {
+        "name": "Trauksme",
+        "state_attributes": {
+          "event_type": {
+            "name": "Notikuma veids",
+            "state": {
+              "cleared": "Novērsta",
+              "raised": "Aktivizēta"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "buffer_tank_excess_energy_target_temperature": {
+        "name": "Mērķa temperatūra (PV pārpalikums)"
+      },
+      "buffer_tank_excess_energy_target_temperature_hysteresis": {
+        "name": "Mērķa temperatūras histerēze (PV pārpalikums)"
+      },
+      "buffer_tank_outdoor_temperature_excess_energy_limit": {
+        "name": "Āra temperatūras robeža (PV pārpalikums)"
+      },
+      "buffer_tank_standby_temperature": {
+        "name": "Atbalsta temperatūra"
+      },
+      "dhw_tank_excess_energy_target_temperature": {
+        "name": "Mērķa temperatūra (PV pārpalikums)"
+      },
+      "dhw_tank_excess_energy_target_temperature_hysteresis": {
+        "name": "Mērķa temperatūras histerēze (PV pārpalikums)"
+      },
+      "dhw_tank_standby_temperature": {
+        "name": "Atbalsta temperatūra"
+      },
+      "dhw_tank_target_temperature": {
+        "name": "Mērķa temperatūra{counter}"
+      },
+      "external_heat_source_min_runtime_excess_energy": {
+        "name": "Minimālais darbības laiks (PV pārpalikums)"
+      },
+      "heat_pump_compressor_night_speed": {
+        "name": "Kompresora jaudas ierobežojums (nakts)"
+      },
+      "heating_circuit_cooling_curve_offset": {
+        "name": "Dzesēšanas līknes nobīde"
+      },
+      "heating_circuit_cooling_curve_slope": {
+        "name": "Dzesēšanas līknes slīpums"
+      },
+      "heating_circuit_cooling_limit_day": {
+        "name": "Dzesēšanas robeža (normāls)"
+      },
+      "heating_circuit_cooling_limit_night": {
+        "name": "Dzesēšanas robeža (pazemināts)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_day": {
+        "name": "Dzesēšanas robeža (PV pārpalikums, normāls)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_night": {
+        "name": "Dzesēšanas robeža (PV pārpalikums, pazemināts)"
+      },
+      "heating_circuit_excess_energy_heating_limit_day": {
+        "name": "Apkures robeža (PV pārpalikums, normāls)"
+      },
+      "heating_circuit_excess_energy_heating_limit_night": {
+        "name": "Apkures robeža (PV pārpalikums, pazemināts)"
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature": {
+        "name": "Telpas mērķa dzesēšanas temperatūra (PV pārpalikums)"
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature_hysteresis": {
+        "name": "Telpas mērķa dzesēšanas temperatūras histerēze (PV pārpalikums)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature": {
+        "name": "Telpas mērķa temperatūra (PV pārpalikums)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature_hysteresis": {
+        "name": "Telpas mērķa temperatūras histerēze (PV pārpalikums)"
+      },
+      "heating_circuit_heating_curve_offset": {
+        "name": "Apkures līknes nobīde"
+      },
+      "heating_circuit_heating_curve_slope": {
+        "name": "Apkures līknes slīpums"
+      },
+      "heating_circuit_heating_limit_day": {
+        "name": "Apkures robeža (normāls)"
+      },
+      "heating_circuit_heating_limit_night": {
+        "name": "Apkures robeža (pazemināts)"
+      },
+      "heating_circuit_target_room_cooling_temperature_day": {
+        "name": "Telpas mērķa dzesēšanas temperatūra (normāls)"
+      },
+      "heating_circuit_target_room_cooling_temperature_night": {
+        "name": "Telpas mērķa dzesēšanas temperatūra (pazemināts)"
+      },
+      "heating_circuit_target_room_temperature_away": {
+        "name": "Telpas mērķa temperatūra (prombūtne)"
+      },
+      "heating_circuit_target_room_temperature_day": {
+        "name": "Telpas mērķa temperatūra (normāls)"
+      },
+      "heating_circuit_target_room_temperature_night": {
+        "name": "Telpas mērķa temperatūra (pazemināts)"
+      },
+      "heating_circuit_target_room_temperature_offset": {
+        "name": "Telpas temperatūras nobīde"
+      },
+      "solar_circuit_target_temperature": {
+        "name": "Mērķa temperatūra{counter}"
+      }
+    },
+    "select": {
+      "buffer_tank_operating_mode": {
+        "name": "Darbības režīms",
+        "state": {
+          "heat_up": "Uzsildīšana",
+          "off": "Izslēgts",
+          "on": "Ieslēgts"
+        }
+      },
+      "dhw_tank_operating_mode": {
+        "name": "Darbības režīms",
+        "state": {
+          "auto": "Grafiks",
+          "heat_up": "Uzsildīšana",
+          "off": "Izslēgts",
+          "on": "Ieslēgts"
+        }
+      },
+      "external_heat_source_operating_mode": {
+        "name": "Darbības režīms",
+        "state": {
+          "flue": "Dūmvads",
+          "off": "Izslēgts",
+          "on": "Ieslēgts"
+        }
+      },
+      "heating_circuit_cooling_curve": {
+        "name": "Dzesēšanas līkne"
+      },
+      "heating_circuit_heating_curve": {
+        "name": "Apkures līkne"
+      },
+      "heating_circuit_operating_mode": {
+        "name": "Darbības režīms",
+        "state": {
+          "auto": "Auto",
+          "day": "Diena",
+          "holiday": "Prombūtne",
+          "night": "Nakts",
+          "off": "Izslēgts",
+          "party": "Ballīte"
+        }
+      },
+      "solar_circuit_operating_mode": {
+        "name": "Darbības režīms",
+        "state": {
+          "off": "Izslēgts",
+          "on": "Ieslēgts"
+        }
+      },
+      "system_operating_mode": {
+        "name": "Darbības režīms",
+        "state": {
+          "auto": "Automātiski",
+          "auto_cool": "Dzesēšana",
+          "auto_heat": "Apkure",
+          "setup": "Iestatīšana",
+          "standby": "Gaidstāve",
+          "summer": "Tikai karstais ūdens"
+        }
+      }
+    },
+    "sensor": {
+      "buffer_tank_current_bottom_temperature": {
+        "name": "Temperatūra apakšā"
+      },
+      "buffer_tank_current_top_temperature": {
+        "name": "Temperatūra augšā"
+      },
+      "buffer_tank_excess_energy_mode": {
+        "name": "PV pārpalikuma statuss",
+        "state": {
+          "cooling": "Dzesēšana",
+          "heating": "Apkure",
+          "off": "Izslēgts"
+        }
+      },
+      "buffer_tank_excess_energy_target_temperature": {
+        "name": "Mērķa temperatūra (PV pārpalikums)"
+      },
+      "buffer_tank_operating_mode": {
+        "name": "Darbības režīms",
+        "state": {
+          "heat_up": "Uzsildīšana",
+          "off": "Izslēgts",
+          "on": "Ieslēgts"
+        }
+      },
+      "buffer_tank_standby_temperature": {
+        "name": "Atbalsta temperatūra"
+      },
+      "buffer_tank_target_temperature": {
+        "name": "Mērķa temperatūra{counter}"
+      },
+      "dhw_tank_circulation_return_temperature": {
+        "name": "Cirkulācijas atgaitas temperatūra"
+      },
+      "dhw_tank_current_temperature": {
+        "name": "Temperatūra augšā"
+      },
+      "dhw_tank_excess_energy_mode": {
+        "name": "PV pārpalikuma statuss",
+        "state": {
+          "cooling": "Dzesēšana",
+          "heating": "Apkure",
+          "off": "Izslēgts"
+        }
+      },
+      "dhw_tank_excess_energy_target_temperature": {
+        "name": "Mērķa temperatūra (PV pārpalikums)"
+      },
+      "dhw_tank_fresh_water_module_temperature": {
+        "name": "Svaigā ūdens temperatūra"
+      },
+      "dhw_tank_operating_mode": {
+        "name": "Darbības režīms",
+        "state": {
+          "auto": "Grafiks",
+          "heat_up": "Uzsildīšana",
+          "off": "Izslēgts",
+          "on": "Ieslēgts"
+        }
+      },
+      "dhw_tank_standby_temperature": {
+        "name": "Atbalsta temperatūra"
+      },
+      "dhw_tank_target_temperature": {
+        "name": "Mērķa temperatūra{counter}"
+      },
+      "external_heat_source_activation_counter": {
+        "name": "Ieslēgšanas reizes"
+      },
+      "external_heat_source_excess_energy_activation_counter": {
+        "name": "Ieslēgšanas reizes (PV pārpalikums)"
+      },
+      "external_heat_source_excess_energy_max_runtime": {
+        "name": "Maksimālais darbības laiks (PV pārpalikums)"
+      },
+      "external_heat_source_excess_energy_operating_time": {
+        "name": "Darba stundas (PV pārpalikums)"
+      },
+      "external_heat_source_max_runtime": {
+        "name": "Maksimālais darbības laiks"
+      },
+      "external_heat_source_operating_mode": {
+        "name": "Darbības režīms",
+        "state": {
+          "flue": "Dūmvads",
+          "off": "Izslēgts",
+          "on": "Ieslēgts"
+        }
+      },
+      "external_heat_source_operating_time": {
+        "name": "Darba stundas"
+      },
+      "external_heat_source_target_temperature": {
+        "name": "Mērķa temperatūra{counter}"
+      },
+      "heat_pump_activation_counter": {
+        "name": "Ieslēgšanas reizes"
+      },
+      "heat_pump_circulation_pump_speed": {
+        "name": "Cirkulācijas sūkņa ātrums"
+      },
+      "heat_pump_compressor": {
+        "name": "Kompresora ātrums"
+      },
+      "heat_pump_compressor_input_temperature": {
+        "name": "Kompresora ieejas temperatūra"
+      },
+      "heat_pump_compressor_output_temperature": {
+        "name": "Kompresora izejas temperatūra"
+      },
+      "heat_pump_compressor_power": {
+        "name": "Elektriskā jauda"
+      },
+      "heat_pump_condenser_temperature": {
+        "name": "Kondensācijas temperatūra"
+      },
+      "heat_pump_cooling_energy": {
+        "name": "Dzesēšanas enerģija"
+      },
+      "heat_pump_cooling_energy_consumption": {
+        "name": "Dzesēšanas elektroenerģija"
+      },
+      "heat_pump_cooling_excess_energy_consumption": {
+        "name": "Dzesēšanas elektroenerģija (PV pārpalikums)"
+      },
+      "heat_pump_cooling_spf": {
+        "name": "Dzesēšanas SPF"
+      },
+      "heat_pump_cop": {
+        "name": "Lietderības koeficients"
+      },
+      "heat_pump_current_overheating": {
+        "name": "Pārkarsēšana"
+      },
+      "heat_pump_excess_energy_activation_counter": {
+        "name": "Ieslēgšanas reizes (PV pārpalikums)"
+      },
+      "heat_pump_excess_energy_consumption": {
+        "name": "Kopējā elektroenerģija (PV pārpalikums)"
+      },
+      "heat_pump_excess_energy_max_runtime": {
+        "name": "Maksimālais darbības laiks (PV pārpalikums)"
+      },
+      "heat_pump_excess_energy_operating_time": {
+        "name": "Darba stundas (PV pārpalikums)"
+      },
+      "heat_pump_expansion_valve_position": {
+        "name": "Izplešanās vārsta pozīcija"
+      },
+      "heat_pump_flow_temperature": {
+        "name": "Turpgaitas temperatūra"
+      },
+      "heat_pump_heating_energy": {
+        "name": "Apkures siltumenerģija"
+      },
+      "heat_pump_heating_energy_consumption": {
+        "name": "Apkures elektroenerģija"
+      },
+      "heat_pump_heating_excess_energy_consumption": {
+        "name": "Apkures elektroenerģija (PV pārpalikums)"
+      },
+      "heat_pump_heating_power": {
+        "name": "Apkures jauda"
+      },
+      "heat_pump_heating_spf": {
+        "name": "Apkures SPF"
+      },
+      "heat_pump_high_pressure": {
+        "name": "Augstspiediens"
+      },
+      "heat_pump_hot_water_energy": {
+        "name": "Karstā ūdens siltumenerģija"
+      },
+      "heat_pump_hot_water_energy_consumption": {
+        "name": "Karstā ūdens elektroenerģija"
+      },
+      "heat_pump_hot_water_excess_energy_consumption": {
+        "name": "Karstā ūdens elektroenerģija (PV pārpalikums)"
+      },
+      "heat_pump_hot_water_power": {
+        "name": "Karstā ūdens jauda"
+      },
+      "heat_pump_hot_water_spf": {
+        "name": "Karstā ūdens SPF"
+      },
+      "heat_pump_low_pressure": {
+        "name": "Zemspiediens"
+      },
+      "heat_pump_max_runtime": {
+        "name": "Maksimālais darbības laiks"
+      },
+      "heat_pump_operating_time": {
+        "name": "Darba stundas"
+      },
+      "heat_pump_return_flow_temperature": {
+        "name": "Atgaitas temperatūra"
+      },
+      "heat_pump_source_input_temperature": {
+        "name": "Avota ieejas temperatūra"
+      },
+      "heat_pump_source_output_temperature": {
+        "name": "Avota izejas temperatūra"
+      },
+      "heat_pump_source_pump_speed": {
+        "name": "Ventilatora/avota sūkņa ātrums"
+      },
+      "heat_pump_state": {
+        "name": "Statuss",
+        "state": {
+          "auto_cool": "Dzesēšana",
+          "auto_heat": "Apkure",
+          "defrost": "Atkausēšana",
+          "error": "Kļūda",
+          "flow": "Priekšdarbība",
+          "inflow": "Pēcdarbība",
+          "pump_down": "Pump down",
+          "shutdown": "Izslēgšana",
+          "source_flush": "Avota skalošana",
+          "standby": "Gaidstāve"
+        }
+      },
+      "heat_pump_substate": {
+        "name": "Apakšstatuss",
+        "state": {
+          "bivalent_lock": "Bivalentā bloķēšana",
+          "compressor_delay": "Kompresora aizkave",
+          "compressor_post_run": "Kompresora pēcdarbība",
+          "compressor_stop": "Kompresora apturēšana",
+          "counterflow_valve": "Pretplūsmas vārsts",
+          "defrost": "Atkausēšana",
+          "defrost_end": "Atkausēšanas beigas",
+          "defrost_initialization": "Atkausēšanas inicializācija",
+          "defrost_monitoring": "Atkausēšanas uzraudzība",
+          "defrost_pre_flow": "Atkausēšanas priekšdarbība",
+          "defrost_venting": "Atkausēšanas ventilators",
+          "drip": "Notecēšana",
+          "electric_defrost": "Elektriskā atkausēšana",
+          "flushing": "Skalošana",
+          "locked": "Bloķēts",
+          "lubrication_pulse": "Eļļošanas impulss",
+          "mixer_open": "Maisītājs atvērts",
+          "none": "-",
+          "oil_preheating": "Eļļas uzsildīšana",
+          "open": "Atvēršana",
+          "preheat_flow": "Uzsildīšanas priekšdarbība",
+          "pressure_equalization": "Spiediena izlīdzināšana",
+          "pump_post_run": "Sūkņa pēcdarbība",
+          "pump_pre_run": "Sūkņa priekšdarbība",
+          "random_delay": "Nejauša aizkave",
+          "reduced_speed": "Samazināts ātrums",
+          "return_flow_off": "Atgaita izslēgta",
+          "snow_detection": "Sniega noteikšana",
+          "switch_heating_cooling": "Pārslēgšana apkure/dzesēšana",
+          "wait_for_compressor": "Gaida kompresoru",
+          "zone_valve": "Zonas vārsts"
+        }
+      },
+      "heat_pump_target_overheating": {
+        "name": "Mērķa pārkarsēšana"
+      },
+      "heat_pump_total_energy_consumption": {
+        "name": "Kopējā elektroenerģija"
+      },
+      "heat_pump_total_spf": {
+        "name": "Kopējais SPF"
+      },
+      "heat_pump_total_thermal_energy": {
+        "name": "Kopējā siltumenerģija"
+      },
+      "heat_pump_vaporizer_temperature": {
+        "name": "Iztvaikošanas temperatūra"
+      },
+      "heating_circuit_cool_request": {
+        "name": "Dzesēšanas pieprasījums",
+        "state": {
+          "flow_off": "Izslēgts (atgaitas temperatūra)",
+          "inflow_off": "Izslēgts (turpgaitas temperatūra)",
+          "off": "Izslēgts",
+          "on": "Ieslēgts",
+          "outdoor_off": "Izslēgts (āra temperatūra)",
+          "room_off": "Izslēgts (telpas temperatūra)",
+          "temporary_off": "Izslēgts (prioritāte)"
+        }
+      },
+      "heating_circuit_cooling_curve": {
+        "name": "Dzesēšanas līkne"
+      },
+      "heating_circuit_cooling_limit_day": {
+        "name": "Dzesēšanas robeža (normāls)"
+      },
+      "heating_circuit_cooling_limit_night": {
+        "name": "Dzesēšanas robeža (pazemināts)"
+      },
+      "heating_circuit_dew_point": {
+        "name": "Rasas punkts"
+      },
+      "heating_circuit_excess_energy_cooling_limit_day": {
+        "name": "Dzesēšanas robeža (PV pārpalikums, normāls)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_night": {
+        "name": "Dzesēšanas robeža (PV pārpalikums, pazemināts)"
+      },
+      "heating_circuit_excess_energy_heating_limit_day": {
+        "name": "Apkures robeža (PV pārpalikums, normāls)"
+      },
+      "heating_circuit_excess_energy_heating_limit_night": {
+        "name": "Apkures robeža (PV pārpalikums, pazemināts)"
+      },
+      "heating_circuit_excess_energy_mode": {
+        "name": "PV pārpalikuma statuss",
+        "state": {
+          "cooling": "Dzesēšana",
+          "heating": "Apkure",
+          "off": "Izslēgts"
+        }
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature": {
+        "name": "Telpas mērķa dzesēšanas temperatūra (PV pārpalikums)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature": {
+        "name": "Telpas mērķa temperatūra (PV pārpalikums)"
+      },
+      "heating_circuit_flow_temperature_setpoint": {
+        "name": "Mērķa turpgaitas temperatūra"
+      },
+      "heating_circuit_heat_request": {
+        "name": "Apkures pieprasījums",
+        "state": {
+          "flow_off": "Izslēgts (atgaitas temperatūra)",
+          "inflow_off": "Izslēgts (turpgaitas temperatūra)",
+          "off": "Izslēgts",
+          "on": "Ieslēgts",
+          "outdoor_off": "Izslēgts (āra temperatūra)",
+          "room_off": "Izslēgts (telpas temperatūra)",
+          "temporary_off": "Izslēgts (prioritāte)"
+        }
+      },
+      "heating_circuit_heating_curve": {
+        "name": "Apkures līkne"
+      },
+      "heating_circuit_heating_limit_day": {
+        "name": "Apkures robeža (normāls)"
+      },
+      "heating_circuit_heating_limit_night": {
+        "name": "Apkures robeža (pazemināts)"
+      },
+      "heating_circuit_mixer_flow_temperature": {
+        "name": "Turpgaitas temperatūra (maisītājs)"
+      },
+      "heating_circuit_mixer_position": {
+        "name": "Maisītājs",
+        "state": {
+          "closed": "Aizvērts",
+          "off": "Izslēgts",
+          "open": "Atvērts"
+        }
+      },
+      "heating_circuit_mixer_return_flow_temperature": {
+        "name": "Atgaitas temperatūra (maisītājs)"
+      },
+      "heating_circuit_operating_mode": {
+        "name": "Darbības režīms",
+        "state": {
+          "auto": "Auto",
+          "day": "Diena",
+          "external": "Ārējs",
+          "holiday": "Prombūtne",
+          "night": "Nakts",
+          "off": "Izslēgts",
+          "party": "Ballīte",
+          "room_control": "Telpas regulēšana"
+        }
+      },
+      "heating_circuit_pump_speed": {
+        "name": "Sūkņa ātrums"
+      },
+      "heating_circuit_return_flow_temperature": {
+        "name": "Atgaitas temperatūra"
+      },
+      "heating_circuit_room_humidity": {
+        "name": "Telpas mitrums"
+      },
+      "heating_circuit_room_temperature": {
+        "name": "Telpas temperatūra"
+      },
+      "heating_circuit_selected_target_room_temperature": {
+        "name": "Telpas mērķa temperatūra (izvēlētā)"
+      },
+      "heating_circuit_target_room_cooling_temperature_day": {
+        "name": "Telpas mērķa dzesēšanas temperatūra (normāls)"
+      },
+      "heating_circuit_target_room_cooling_temperature_night": {
+        "name": "Telpas mērķa dzesēšanas temperatūra (pazemināts)"
+      },
+      "heating_circuit_target_room_temperature": {
+        "name": "Telpas mērķa temperatūra"
+      },
+      "heating_circuit_target_room_temperature_away": {
+        "name": "Telpas mērķa temperatūra (prombūtne)"
+      },
+      "heating_circuit_target_room_temperature_day": {
+        "name": "Telpas mērķa temperatūra (normāls)"
+      },
+      "heating_circuit_target_room_temperature_night": {
+        "name": "Telpas mērķa temperatūra (pazemināts)"
+      },
+      "heating_circuit_target_room_temperature_offset": {
+        "name": "Telpas temperatūras nobīde"
+      },
+      "passive_cooling_circulation_pump_speed": {
+        "name": "Cirkulācijas sūkņa ātrums"
+      },
+      "passive_cooling_mixer_flow_temperature": {
+        "name": "Turpgaitas temperatūra (maisītājs)"
+      },
+      "passive_cooling_mixer_position": {
+        "name": "Maisītājs",
+        "state": {
+          "closed": "Aizvērts",
+          "off": "Izslēgts",
+          "open": "Atvērts"
+        }
+      },
+      "passive_cooling_mixer_target_temperature": {
+        "name": "Mērķa temperatūra (maisītājs)"
+      },
+      "passive_cooling_temperature": {
+        "name": "Temperatūra"
+      },
+      "passive_cooling_valve_position": {
+        "name": "Pārslēgšanas vārsta pozīcija",
+        "state": {
+          "closed": "Pozīcija 2",
+          "neutral": "Neitrāls",
+          "open": "Pozīcija 1"
+        }
+      },
+      "pending_alarms": {
+        "name": "Aktīvās trauksmes",
+        "state_attributes": {
+          "alarms": {
+            "name": "Trauksmes"
+          }
+        }
+      },
+      "photovoltaics_daily_energy": {
+        "name": "Pārpalikuma enerģija (šodien)"
+      },
+      "photovoltaics_excess_power": {
+        "name": "Pārpalikuma jauda"
+      },
+      "photovoltaics_total_energy": {
+        "name": "Pārpalikuma enerģija"
+      },
+      "solar_circuit_actual_power": {
+        "name": "Jauda"
+      },
+      "solar_circuit_consumer_temperature": {
+        "name": "Patērētāja temperatūra{counter}"
+      },
+      "solar_circuit_daily_energy": {
+        "name": "Siltumenerģija (šodien)"
+      },
+      "solar_circuit_energy": {
+        "name": "Siltumenerģija"
+      },
+      "solar_circuit_operating_mode": {
+        "name": "Darbības režīms",
+        "state": {
+          "off": "Izslēgts",
+          "on": "Ieslēgts"
+        }
+      },
+      "solar_circuit_pump_1": {
+        "name": "Sūkņa 1 ātrums"
+      },
+      "solar_circuit_pump_2": {
+        "name": "Sūkņa 2 ātrums"
+      },
+      "solar_circuit_source_temperature": {
+        "name": "Kolektora temperatūra"
+      },
+      "solar_circuit_target_temperature": {
+        "name": "Mērķa temperatūra{counter}"
+      },
+      "switch_valve_position": {
+        "name": "Pozīcija",
+        "state": {
+          "closed": "Pozīcija 2",
+          "neutral": "Neitrāls",
+          "open": "Pozīcija 1"
+        }
+      },
+      "system_control_cpu_usage": {
+        "name": "Vadības CPU noslodze"
+      },
+      "system_cpu_usage": {
+        "name": "CPU noslodze"
+      },
+      "system_flash_erase_counter": {
+        "name": "Zibatmiņas dzēšanas skaitītājs"
+      },
+      "system_free_ram": {
+        "name": "Brīvā RAM"
+      },
+      "system_operating_mode": {
+        "name": "Darbības režīms",
+        "state": {
+          "auto": "Automātiski",
+          "auto_cool": "Dzesēšana",
+          "auto_heat": "Apkure",
+          "setup": "Iestatīšana",
+          "standby": "Gaidstāve",
+          "summer": "Tikai karstais ūdens"
+        }
+      },
+      "system_outdoor_temperature": {
+        "name": "Āra temperatūra"
+      },
+      "system_ram_usage": {
+        "name": "Izmantotā pagaidu atmiņa"
+      },
+      "system_webserver_cpu_usage": {
+        "name": "WebServer CPU noslodze"
+      },
+      "system_webview_cpu_usage": {
+        "name": "WebView CPU noslodze"
+      },
+      "weekly_write_count": {
+        "name": "Ierakstīšanas reizes šonedēļ",
+        "state_attributes": {
+          "writes": {
+            "name": "Ierakstīšanas reizes uz vērtību"
+          }
+        }
+      }
+    },
+    "switch": {
+      "buffer_tank_use_excess_energy": {
+        "name": "Izmantot PV pārpalikumu"
+      },
+      "dhw_tank_use_excess_energy": {
+        "name": "Izmantot PV pārpalikumu"
+      },
+      "external_heat_source_use_excess_energy": {
+        "name": "Izmantot PV pārpalikumu"
+      },
+      "heat_pump_compressor_use_night_speed": {
+        "name": "Izmantot kompresora jaudas ierobežojumu (nakts)"
+      },
+      "heating_circuit_use_cooling_curve": {
+        "name": "Izmantot dzesēšanas līknes tabulu"
+      },
+      "heating_circuit_use_excess_energy": {
+        "name": "Izmantot PV pārpalikumu"
+      },
+      "heating_circuit_use_heating_curve": {
+        "name": "Izmantot apkures līknes tabulu"
+      },
+      "solar_circuit_priority_1_before_2": {
+        "name": "Prioritāte 1 pirms 2"
+      },
+      "system_modbus_active": {
+        "name": "Modbus serveris"
+      },
+      "system_remote_maintenance_active": {
+        "name": "Attālinātā apkope"
+      }
+    },
+    "water_heater": {
+      "buffer_tank": {
+        "state": {
+          "heat_pump": "Ieslēgts",
+          "off": "Izslēgts",
+          "performance": "Uzsildīšana"
+        }
+      },
+      "dhw_tank": {
+        "state": {
+          "eco": "Grafiks",
+          "heat_pump": "Ieslēgts",
+          "off": "Izslēgts",
+          "performance": "Uzsildīšana"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "authentication_error": {
+      "message": "Autentifikācija neizdevās. Pārbaudiet pieteikšanās datus."
+    },
+    "cannot_find_curve": {
+      "message": "Līkne “{curve}” netika atrasta."
+    },
+    "communication_error": {
+      "message": "Saziņā ar API radās kļūda: {error}"
+    },
+    "duplicate_outdoor_temperature_values": {
+      "message": "Atrastas dublētas āra temperatūras vērtības."
+    },
+    "end_date_smaller_than_start_date": {
+      "message": "Beigu datums nedrīkst būt pirms sākuma datuma."
+    },
+    "invalid_config_entry": {
+      "message": "Norādīta nederīga integrācija. Saņemts {config_entry_id}."
+    },
+    "invalid_time_zone": {
+      "message": "Vadības blokam ir nederīga laika josla: {time_zone}."
+    },
+    "unloaded_config_entry": {
+      "message": "Norādīta nederīga integrācija. {config_entry_id} nav ielādēta."
+    }
+  },
+  "issues": {
+    "alarm": {
+      "description": "Trauksme {number} ir aktīva ierīcē {name} kopš {time}:\n\n> {long_text}\n\nTrauksmes teksts nāk no vadības bloka. Šī problēma tiek noņemta, tiklīdz trauksme vairs nav aktīva.",
+      "title": "{name}: {short_text}"
+    },
+    "alarm_acknowledgeable": {
+      "description": "Trauksme {number} ir aktīva ierīcē {name} kopš {time}:\n\n> {long_text}\n\nTrauksmes teksts nāk no vadības bloka. Šī problēma tiek noņemta, tiklīdz trauksme vairs nav aktīva.\n\nApstipriniet trauksmi vadības blokā (displejā vai Web HMI).",
+      "title": "{name}: {short_text}"
+    },
+    "frequent_flash_writes": {
+      "description": "Šonedēļ ierīcē {name} veiktas vairāk nekā {limit} ierakstīšanas reizes.\n\nĻoti biežas ierakstīšanas reizes (piemēram, automatizāciju dēļ) var saīsināt ierīces zibatmiņas kalpošanas laiku. Sensors “Ierakstīšanas reizes šonedēļ” rāda, kuras vērtības un cik bieži tika ierakstītas.",
+      "title": "Konstatētas biežas ierakstīšanas reizes"
+    }
+  },
+  "options": {
+    "abort": {
+      "options_not_ready": "Integrācija nav pilnībā ielādēta"
+    },
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Aptaujas intervāls"
+        },
+        "data_description": {
+          "scan_interval": "Laiks starp diviem atjauninājumiem"
+        },
+        "sections": {
+          "display": {
+            "data": {
+              "mixer_position_percent": "Maisītāja pozīcija procentos"
+            },
+            "data_description": {
+              "mixer_position_percent": "Rāda maisītāja pozīciju procentos, nevis atvērts, izslēgts vai aizvērts"
+            },
+            "name": "Attēlojums"
+          },
+          "update_multipliers": {
+            "data": {
+              "scan_interval_tick_buffer_tank": "Bufertvertne",
+              "scan_interval_tick_external_heat_source": "Ārējais siltuma avots",
+              "scan_interval_tick_heat_circuit": "Apkures loks",
+              "scan_interval_tick_heat_pump": "Siltumsūknis",
+              "scan_interval_tick_hot_water_tank": "Karstā ūdens tvertne",
+              "scan_interval_tick_photovoltaics": "Fotoelementi",
+              "scan_interval_tick_solar_circuit": "Saules loks",
+              "scan_interval_tick_switch_valve": "Pārslēgšanas vārsts",
+              "scan_interval_tick_system": "Vadības bloks"
+            },
+            "data_description": {
+              "scan_interval_tick_buffer_tank": "Atjaunina bufertvertņu vērtības tikai katrā n-tajā aptaujas intervālā",
+              "scan_interval_tick_external_heat_source": "Atjaunina ārējo siltuma avotu vērtības tikai katrā n-tajā aptaujas intervālā",
+              "scan_interval_tick_heat_circuit": "Atjaunina apkures loku vērtības tikai katrā n-tajā aptaujas intervālā",
+              "scan_interval_tick_heat_pump": "Atjaunina siltumsūkņu vērtības tikai katrā n-tajā aptaujas intervālā",
+              "scan_interval_tick_hot_water_tank": "Atjaunina karstā ūdens tvertņu vērtības tikai katrā n-tajā aptaujas intervālā",
+              "scan_interval_tick_photovoltaics": "Atjaunina fotoelementu vērtības tikai katrā n-tajā aptaujas intervālā",
+              "scan_interval_tick_solar_circuit": "Atjaunina saules loku vērtības tikai katrā n-tajā aptaujas intervālā",
+              "scan_interval_tick_switch_valve": "Atjaunina pārslēgšanas vārstu vērtības tikai katrā n-tajā aptaujas intervālā",
+              "scan_interval_tick_system": "Atjaunina vadības bloka vērtības tikai katrā n-tajā aptaujas intervālā"
+            },
+            "description": "Atjaunina ierīces veida vērtības tikai katrā n-tajā aptaujas intervālā",
+            "name": "Atjaunināšanas reizinātāji"
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "set_away_date_range": {
+      "description": "Iestata prombūtnes perioda sākuma un beigu datumu.",
+      "fields": {
+        "config_entry": {
+          "description": "Integrācija, ko izmantot šai darbībai.",
+          "name": "Integrācija"
+        },
+        "end_date": {
+          "description": "Datums, kad beidzas prombūtnes periods.",
+          "name": "Beigu datums"
+        },
+        "start_date": {
+          "description": "Datums, kad sākas prombūtnes periods.",
+          "name": "Sākuma datums"
+        }
+      },
+      "name": "Iestatīt prombūtnes periodu"
+    },
+    "set_heating_curve_points": {
+      "description": "Iestata apkures vai dzesēšanas līknes punktus.",
+      "fields": {
+        "config_entry": {
+          "description": "Integrācija, ko izmantot šai darbībai.",
+          "name": "Integrācija"
+        },
+        "heating_curve": {
+          "description": "piem., HC 1, HC 2, HC FBH, HC HK",
+          "name": "Līkne"
+        },
+        "points": {
+          "description": "Līknes punktu saraksts, katrs ar āra temperatūru un atbilstošo turpgaitas temperatūru.",
+          "name": "Punkti"
+        }
+      },
+      "name": "Iestatīt līknes punktus"
+    }
+  }
+}

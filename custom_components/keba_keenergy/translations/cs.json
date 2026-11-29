@@ -1,0 +1,1064 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Zařízení je již nastaveno",
+      "already_in_progress": "Nastavení již probíhá. Před opětovným spuštěním dokončete stávající nastavení.",
+      "reauth_successful": "Opětovné ověření bylo úspěšné",
+      "reconfigure_successful": "Změna konfigurace byla úspěšná",
+      "wrong_account": "Zadané přihlašovací údaje neodpovídají tomuto zařízení {name}"
+    },
+    "error": {
+      "cannot_connect": "Nepodařilo se připojit",
+      "invalid_auth": "Neplatné ověření",
+      "unknown": "Neočekávaná chyba"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "auth": {
+        "data": {
+          "password": "Heslo",
+          "username": "Uživatelské jméno"
+        },
+        "data_description": {
+          "password": "Heslo pro přihlášení k vašemu zařízení {name}.",
+          "username": "Uživatelské jméno pro přihlášení k vašemu zařízení {name}."
+        },
+        "description": "Zadejte uživatelské jméno a heslo."
+      },
+      "discovery_confirm": {
+        "description": "Chcete přidat {name} ({host}) do Home Assistant?",
+        "title": "Nalezeno {name}"
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Heslo",
+          "username": "Uživatelské jméno"
+        },
+        "data_description": {
+          "password": "Heslo pro přihlášení k vašemu zařízení {name}.",
+          "username": "Uživatelské jméno pro přihlášení k vašemu zařízení {name}."
+        },
+        "description": "Zadejte znovu uživatelské jméno a heslo."
+      },
+      "user": {
+        "data": {
+          "host": "Hostitel",
+          "ssl": "Používá SSL certifikát"
+        },
+        "data_description": {
+          "host": "Název hostitele nebo IP adresa vašeho zařízení {name}.",
+          "ssl": "Zapněte, pokud je Web HMI dostupné pouze přes `https://`."
+        },
+        "description": "Nakonfigurujte své zařízení {name}."
+      }
+    }
+  },
+  "device": {
+    "buffer_tank": {
+      "name": "Akumulační nádrž{device_number}"
+    },
+    "control_unit": {
+      "name": "Řídicí jednotka"
+    },
+    "dhw_tank": {
+      "name": "Zásobník teplé vody{device_number}"
+    },
+    "external_heat_source": {
+      "name": "Externí zdroj tepla{device_number}"
+    },
+    "heat_pump": {
+      "name": "Tepelné čerpadlo{device_number}"
+    },
+    "heating_circuit": {
+      "name": "Topný okruh{device_number}"
+    },
+    "passive_cooling": {
+      "name": "Pasivní chlazení{device_number}"
+    },
+    "photovoltaics": {
+      "name": "Fotovoltaika{device_number}"
+    },
+    "solar_circuit": {
+      "name": "Solární okruh{device_number}"
+    },
+    "switch_valve": {
+      "name": "Přepínací ventil{device_number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "buffer_tank_cool_request": {
+        "name": "Požadavek na chlazení"
+      },
+      "buffer_tank_heat_request": {
+        "name": "Požadavek na vytápění{counter}"
+      },
+      "dhw_tank_circulation_pump_state": {
+        "name": "Cirkulační čerpadlo"
+      },
+      "dhw_tank_heat_request": {
+        "name": "Požadavek na vytápění{counter}"
+      },
+      "dhw_tank_hot_water_flow": {
+        "name": "Průtok čerstvé vody"
+      },
+      "external_heat_source_consuming_excess_energy": {
+        "name": "Přebytek FV"
+      },
+      "external_heat_source_heat_request": {
+        "name": "Požadavek na vytápění{counter}"
+      },
+      "heat_pump_compressor_failure": {
+        "name": "Kompresor"
+      },
+      "heat_pump_consuming_excess_energy": {
+        "name": "Přebytek FV"
+      },
+      "heat_pump_request": {
+        "name": "Požadavek{counter}"
+      },
+      "heat_pump_source_actuator_failure": {
+        "name": "Akční člen zdroje"
+      },
+      "heat_pump_source_failure": {
+        "name": "Zdroj"
+      },
+      "heat_pump_source_pressure_failure": {
+        "name": "Tlak zdroje"
+      },
+      "heat_pump_three_phase_failure": {
+        "name": "Třífázový"
+      },
+      "heat_pump_vfd_failure": {
+        "name": "Frekvenční měnič"
+      },
+      "heating_circuit_pump_state": {
+        "name": "Čerpadlo"
+      },
+      "photovoltaics_excess_energy": {
+        "name": "Přebytek FV"
+      },
+      "solar_circuit_heat_request": {
+        "name": "Požadavek na vytápění{counter}"
+      },
+      "system_remote_maintenance_connected": {
+        "name": "Připojení vzdálené údržby"
+      },
+      "system_remote_maintenance_server_reachable": {
+        "name": "Server vzdálené údržby"
+      }
+    },
+    "climate": {
+      "heating_circuit": {
+        "state": {
+          "heat": "Zapnuto"
+        },
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "away": "Pryč",
+              "boost": "Večírek",
+              "comfort": "Den",
+              "home": "Plán",
+              "sleep": "Noc"
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "alarm": {
+        "name": "Alarm",
+        "state_attributes": {
+          "event_type": {
+            "name": "Typ události",
+            "state": {
+              "cleared": "Odstraněn",
+              "raised": "Vyvolán"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "buffer_tank_excess_energy_target_temperature": {
+        "name": "Cílová teplota (přebytek FV)"
+      },
+      "buffer_tank_excess_energy_target_temperature_hysteresis": {
+        "name": "Hystereze cílové teploty (přebytek FV)"
+      },
+      "buffer_tank_outdoor_temperature_excess_energy_limit": {
+        "name": "Mez venkovní teploty (přebytek FV)"
+      },
+      "buffer_tank_standby_temperature": {
+        "name": "Záložní teplota"
+      },
+      "dhw_tank_excess_energy_target_temperature": {
+        "name": "Cílová teplota (přebytek FV)"
+      },
+      "dhw_tank_excess_energy_target_temperature_hysteresis": {
+        "name": "Hystereze cílové teploty (přebytek FV)"
+      },
+      "dhw_tank_standby_temperature": {
+        "name": "Záložní teplota"
+      },
+      "dhw_tank_target_temperature": {
+        "name": "Cílová teplota{counter}"
+      },
+      "external_heat_source_min_runtime_excess_energy": {
+        "name": "Minimální doba chodu (přebytek FV)"
+      },
+      "heat_pump_compressor_night_speed": {
+        "name": "Omezení výkonu kompresoru (noc)"
+      },
+      "heating_circuit_cooling_curve_offset": {
+        "name": "Posun křivky chlazení"
+      },
+      "heating_circuit_cooling_curve_slope": {
+        "name": "Sklon křivky chlazení"
+      },
+      "heating_circuit_cooling_limit_day": {
+        "name": "Mez chlazení (normální)"
+      },
+      "heating_circuit_cooling_limit_night": {
+        "name": "Mez chlazení (útlum)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_day": {
+        "name": "Mez chlazení (přebytek FV, normální)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_night": {
+        "name": "Mez chlazení (přebytek FV, útlum)"
+      },
+      "heating_circuit_excess_energy_heating_limit_day": {
+        "name": "Mez vytápění (přebytek FV, normální)"
+      },
+      "heating_circuit_excess_energy_heating_limit_night": {
+        "name": "Mez vytápění (přebytek FV, útlum)"
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature": {
+        "name": "Cílová pokojová teplota chlazení (přebytek FV)"
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature_hysteresis": {
+        "name": "Hystereze cílové pokojové teploty chlazení (přebytek FV)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature": {
+        "name": "Cílová pokojová teplota (přebytek FV)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature_hysteresis": {
+        "name": "Hystereze cílové pokojové teploty (přebytek FV)"
+      },
+      "heating_circuit_heating_curve_offset": {
+        "name": "Posun topné křivky"
+      },
+      "heating_circuit_heating_curve_slope": {
+        "name": "Sklon topné křivky"
+      },
+      "heating_circuit_heating_limit_day": {
+        "name": "Mez vytápění (normální)"
+      },
+      "heating_circuit_heating_limit_night": {
+        "name": "Mez vytápění (útlum)"
+      },
+      "heating_circuit_target_room_cooling_temperature_day": {
+        "name": "Cílová pokojová teplota chlazení (normální)"
+      },
+      "heating_circuit_target_room_cooling_temperature_night": {
+        "name": "Cílová pokojová teplota chlazení (útlum)"
+      },
+      "heating_circuit_target_room_temperature_away": {
+        "name": "Cílová pokojová teplota (pryč)"
+      },
+      "heating_circuit_target_room_temperature_day": {
+        "name": "Cílová pokojová teplota (normální)"
+      },
+      "heating_circuit_target_room_temperature_night": {
+        "name": "Cílová pokojová teplota (útlum)"
+      },
+      "heating_circuit_target_room_temperature_offset": {
+        "name": "Posun pokojové teploty"
+      },
+      "solar_circuit_target_temperature": {
+        "name": "Cílová teplota{counter}"
+      }
+    },
+    "select": {
+      "buffer_tank_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "heat_up": "Ohřev",
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "dhw_tank_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "auto": "Plán",
+          "heat_up": "Ohřev",
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "external_heat_source_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "flue": "Kouřovod",
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "heating_circuit_cooling_curve": {
+        "name": "Křivka chlazení"
+      },
+      "heating_circuit_heating_curve": {
+        "name": "Topná křivka"
+      },
+      "heating_circuit_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "auto": "Automaticky",
+          "day": "Den",
+          "holiday": "Pryč",
+          "night": "Noc",
+          "off": "Vypnuto",
+          "party": "Večírek"
+        }
+      },
+      "solar_circuit_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "system_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "auto": "Automaticky",
+          "auto_cool": "Chlazení",
+          "auto_heat": "Vytápění",
+          "setup": "Nastavení",
+          "standby": "Připraveno",
+          "summer": "Pouze teplá voda"
+        }
+      }
+    },
+    "sensor": {
+      "buffer_tank_current_bottom_temperature": {
+        "name": "Teplota dole"
+      },
+      "buffer_tank_current_top_temperature": {
+        "name": "Teplota nahoře"
+      },
+      "buffer_tank_excess_energy_mode": {
+        "name": "Stav přebytku FV",
+        "state": {
+          "cooling": "Chlazení",
+          "heating": "Vytápění",
+          "off": "Vypnuto"
+        }
+      },
+      "buffer_tank_excess_energy_target_temperature": {
+        "name": "Cílová teplota (přebytek FV)"
+      },
+      "buffer_tank_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "heat_up": "Ohřev",
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "buffer_tank_standby_temperature": {
+        "name": "Záložní teplota"
+      },
+      "buffer_tank_target_temperature": {
+        "name": "Cílová teplota{counter}"
+      },
+      "dhw_tank_circulation_return_temperature": {
+        "name": "Teplota zpátečky cirkulace"
+      },
+      "dhw_tank_current_temperature": {
+        "name": "Teplota nahoře"
+      },
+      "dhw_tank_excess_energy_mode": {
+        "name": "Stav přebytku FV",
+        "state": {
+          "cooling": "Chlazení",
+          "heating": "Vytápění",
+          "off": "Vypnuto"
+        }
+      },
+      "dhw_tank_excess_energy_target_temperature": {
+        "name": "Cílová teplota (přebytek FV)"
+      },
+      "dhw_tank_fresh_water_module_temperature": {
+        "name": "Teplota čerstvé vody"
+      },
+      "dhw_tank_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "auto": "Plán",
+          "heat_up": "Ohřev",
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "dhw_tank_standby_temperature": {
+        "name": "Záložní teplota"
+      },
+      "dhw_tank_target_temperature": {
+        "name": "Cílová teplota{counter}"
+      },
+      "external_heat_source_activation_counter": {
+        "name": "Počet sepnutí"
+      },
+      "external_heat_source_excess_energy_activation_counter": {
+        "name": "Počet sepnutí (přebytek FV)"
+      },
+      "external_heat_source_excess_energy_max_runtime": {
+        "name": "Maximální doba chodu (přebytek FV)"
+      },
+      "external_heat_source_excess_energy_operating_time": {
+        "name": "Provozní hodiny (přebytek FV)"
+      },
+      "external_heat_source_max_runtime": {
+        "name": "Maximální doba chodu"
+      },
+      "external_heat_source_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "flue": "Kouřovod",
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "external_heat_source_operating_time": {
+        "name": "Provozní hodiny"
+      },
+      "external_heat_source_target_temperature": {
+        "name": "Cílová teplota{counter}"
+      },
+      "heat_pump_activation_counter": {
+        "name": "Počet sepnutí"
+      },
+      "heat_pump_circulation_pump_speed": {
+        "name": "Otáčky cirkulačního čerpadla"
+      },
+      "heat_pump_compressor": {
+        "name": "Otáčky kompresoru"
+      },
+      "heat_pump_compressor_input_temperature": {
+        "name": "Vstupní teplota kompresoru"
+      },
+      "heat_pump_compressor_output_temperature": {
+        "name": "Výstupní teplota kompresoru"
+      },
+      "heat_pump_compressor_power": {
+        "name": "Elektrický výkon"
+      },
+      "heat_pump_condenser_temperature": {
+        "name": "Kondenzační teplota"
+      },
+      "heat_pump_cooling_energy": {
+        "name": "Chladicí energie"
+      },
+      "heat_pump_cooling_energy_consumption": {
+        "name": "Elektrická energie chlazení"
+      },
+      "heat_pump_cooling_excess_energy_consumption": {
+        "name": "Elektrická energie chlazení (přebytek FV)"
+      },
+      "heat_pump_cooling_spf": {
+        "name": "SPF chlazení"
+      },
+      "heat_pump_cop": {
+        "name": "Topný faktor"
+      },
+      "heat_pump_current_overheating": {
+        "name": "Přehřátí"
+      },
+      "heat_pump_excess_energy_activation_counter": {
+        "name": "Počet sepnutí (přebytek FV)"
+      },
+      "heat_pump_excess_energy_consumption": {
+        "name": "Celková elektrická energie (přebytek FV)"
+      },
+      "heat_pump_excess_energy_max_runtime": {
+        "name": "Maximální doba chodu (přebytek FV)"
+      },
+      "heat_pump_excess_energy_operating_time": {
+        "name": "Provozní hodiny (přebytek FV)"
+      },
+      "heat_pump_expansion_valve_position": {
+        "name": "Pozice expanzního ventilu"
+      },
+      "heat_pump_flow_temperature": {
+        "name": "Teplota výstupu"
+      },
+      "heat_pump_heating_energy": {
+        "name": "Tepelná energie vytápění"
+      },
+      "heat_pump_heating_energy_consumption": {
+        "name": "Elektrická energie vytápění"
+      },
+      "heat_pump_heating_excess_energy_consumption": {
+        "name": "Elektrická energie vytápění (přebytek FV)"
+      },
+      "heat_pump_heating_power": {
+        "name": "Výkon vytápění"
+      },
+      "heat_pump_heating_spf": {
+        "name": "SPF vytápění"
+      },
+      "heat_pump_high_pressure": {
+        "name": "Vysoký tlak"
+      },
+      "heat_pump_hot_water_energy": {
+        "name": "Tepelná energie teplé vody"
+      },
+      "heat_pump_hot_water_energy_consumption": {
+        "name": "Elektrická energie teplé vody"
+      },
+      "heat_pump_hot_water_excess_energy_consumption": {
+        "name": "Elektrická energie teplé vody (přebytek FV)"
+      },
+      "heat_pump_hot_water_power": {
+        "name": "Výkon teplé vody"
+      },
+      "heat_pump_hot_water_spf": {
+        "name": "SPF teplé vody"
+      },
+      "heat_pump_low_pressure": {
+        "name": "Nízký tlak"
+      },
+      "heat_pump_max_runtime": {
+        "name": "Maximální doba chodu"
+      },
+      "heat_pump_operating_time": {
+        "name": "Provozní hodiny"
+      },
+      "heat_pump_return_flow_temperature": {
+        "name": "Teplota zpátečky"
+      },
+      "heat_pump_source_input_temperature": {
+        "name": "Vstupní teplota zdroje"
+      },
+      "heat_pump_source_output_temperature": {
+        "name": "Výstupní teplota zdroje"
+      },
+      "heat_pump_source_pump_speed": {
+        "name": "Otáčky ventilátoru/čerpadla zdroje"
+      },
+      "heat_pump_state": {
+        "name": "Stav",
+        "state": {
+          "auto_cool": "Chlazení",
+          "auto_heat": "Vytápění",
+          "defrost": "Odmrazování",
+          "error": "Chyba",
+          "flow": "Předběh",
+          "inflow": "Doběh",
+          "pump_down": "Pump down",
+          "shutdown": "Vypínání",
+          "source_flush": "Proplach zdroje",
+          "standby": "Připraveno"
+        }
+      },
+      "heat_pump_substate": {
+        "name": "Podstav",
+        "state": {
+          "bivalent_lock": "Bivalentní blokace",
+          "compressor_delay": "Zpoždění kompresoru",
+          "compressor_post_run": "Doběh kompresoru",
+          "compressor_stop": "Zastavení kompresoru",
+          "counterflow_valve": "Protiproudý ventil",
+          "defrost": "Odmrazování",
+          "defrost_end": "Konec odmrazování",
+          "defrost_initialization": "Inicializace odmrazování",
+          "defrost_monitoring": "Sledování odmrazování",
+          "defrost_pre_flow": "Předběh odmrazování",
+          "defrost_venting": "Ventilátor odmrazování",
+          "drip": "Odkapávání",
+          "electric_defrost": "Elektrické odmrazování",
+          "flushing": "Proplach",
+          "locked": "Blokováno",
+          "lubrication_pulse": "Mazací impulz",
+          "mixer_open": "Směšovač otevřen",
+          "none": "-",
+          "oil_preheating": "Předehřev oleje",
+          "open": "Otevírání",
+          "preheat_flow": "Předběh ohřevu",
+          "pressure_equalization": "Vyrovnání tlaku",
+          "pump_post_run": "Doběh čerpadla",
+          "pump_pre_run": "Předběh čerpadla",
+          "random_delay": "Náhodné zpoždění",
+          "reduced_speed": "Snížené otáčky",
+          "return_flow_off": "Zpátečka vypnuta",
+          "snow_detection": "Detekce sněhu",
+          "switch_heating_cooling": "Přepnutí vytápění/chlazení",
+          "wait_for_compressor": "Čekání na kompresor",
+          "zone_valve": "Zónový ventil"
+        }
+      },
+      "heat_pump_target_overheating": {
+        "name": "Cílové přehřátí"
+      },
+      "heat_pump_total_energy_consumption": {
+        "name": "Celková elektrická energie"
+      },
+      "heat_pump_total_spf": {
+        "name": "Celkový SPF"
+      },
+      "heat_pump_total_thermal_energy": {
+        "name": "Celková tepelná energie"
+      },
+      "heat_pump_vaporizer_temperature": {
+        "name": "Teplota vypařování"
+      },
+      "heating_circuit_cool_request": {
+        "name": "Požadavek na chlazení",
+        "state": {
+          "flow_off": "Vypnuto (teplota zpátečky)",
+          "inflow_off": "Vypnuto (teplota výstupu)",
+          "off": "Vypnuto",
+          "on": "Zapnuto",
+          "outdoor_off": "Vypnuto (venkovní teplota)",
+          "room_off": "Vypnuto (pokojová teplota)",
+          "temporary_off": "Vypnuto (priorita)"
+        }
+      },
+      "heating_circuit_cooling_curve": {
+        "name": "Křivka chlazení"
+      },
+      "heating_circuit_cooling_limit_day": {
+        "name": "Mez chlazení (normální)"
+      },
+      "heating_circuit_cooling_limit_night": {
+        "name": "Mez chlazení (útlum)"
+      },
+      "heating_circuit_dew_point": {
+        "name": "Rosný bod"
+      },
+      "heating_circuit_excess_energy_cooling_limit_day": {
+        "name": "Mez chlazení (přebytek FV, normální)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_night": {
+        "name": "Mez chlazení (přebytek FV, útlum)"
+      },
+      "heating_circuit_excess_energy_heating_limit_day": {
+        "name": "Mez vytápění (přebytek FV, normální)"
+      },
+      "heating_circuit_excess_energy_heating_limit_night": {
+        "name": "Mez vytápění (přebytek FV, útlum)"
+      },
+      "heating_circuit_excess_energy_mode": {
+        "name": "Stav přebytku FV",
+        "state": {
+          "cooling": "Chlazení",
+          "heating": "Vytápění",
+          "off": "Vypnuto"
+        }
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature": {
+        "name": "Cílová pokojová teplota chlazení (přebytek FV)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature": {
+        "name": "Cílová pokojová teplota (přebytek FV)"
+      },
+      "heating_circuit_flow_temperature_setpoint": {
+        "name": "Cílová teplota výstupu"
+      },
+      "heating_circuit_heat_request": {
+        "name": "Požadavek na vytápění",
+        "state": {
+          "flow_off": "Vypnuto (teplota zpátečky)",
+          "inflow_off": "Vypnuto (teplota výstupu)",
+          "off": "Vypnuto",
+          "on": "Zapnuto",
+          "outdoor_off": "Vypnuto (venkovní teplota)",
+          "room_off": "Vypnuto (pokojová teplota)",
+          "temporary_off": "Vypnuto (priorita)"
+        }
+      },
+      "heating_circuit_heating_curve": {
+        "name": "Topná křivka"
+      },
+      "heating_circuit_heating_limit_day": {
+        "name": "Mez vytápění (normální)"
+      },
+      "heating_circuit_heating_limit_night": {
+        "name": "Mez vytápění (útlum)"
+      },
+      "heating_circuit_mixer_flow_temperature": {
+        "name": "Teplota výstupu (směšovač)"
+      },
+      "heating_circuit_mixer_position": {
+        "name": "Směšovač",
+        "state": {
+          "closed": "Zavřeno",
+          "off": "Vypnuto",
+          "open": "Otevřeno"
+        }
+      },
+      "heating_circuit_mixer_return_flow_temperature": {
+        "name": "Teplota zpátečky (směšovač)"
+      },
+      "heating_circuit_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "auto": "Automaticky",
+          "day": "Den",
+          "external": "Externí",
+          "holiday": "Pryč",
+          "night": "Noc",
+          "off": "Vypnuto",
+          "party": "Večírek",
+          "room_control": "Prostorová regulace"
+        }
+      },
+      "heating_circuit_pump_speed": {
+        "name": "Otáčky čerpadla"
+      },
+      "heating_circuit_return_flow_temperature": {
+        "name": "Teplota zpátečky"
+      },
+      "heating_circuit_room_humidity": {
+        "name": "Vlhkost v místnosti"
+      },
+      "heating_circuit_room_temperature": {
+        "name": "Pokojová teplota"
+      },
+      "heating_circuit_selected_target_room_temperature": {
+        "name": "Cílová pokojová teplota (zvolená)"
+      },
+      "heating_circuit_target_room_cooling_temperature_day": {
+        "name": "Cílová pokojová teplota chlazení (normální)"
+      },
+      "heating_circuit_target_room_cooling_temperature_night": {
+        "name": "Cílová pokojová teplota chlazení (útlum)"
+      },
+      "heating_circuit_target_room_temperature": {
+        "name": "Cílová pokojová teplota"
+      },
+      "heating_circuit_target_room_temperature_away": {
+        "name": "Cílová pokojová teplota (pryč)"
+      },
+      "heating_circuit_target_room_temperature_day": {
+        "name": "Cílová pokojová teplota (normální)"
+      },
+      "heating_circuit_target_room_temperature_night": {
+        "name": "Cílová pokojová teplota (útlum)"
+      },
+      "heating_circuit_target_room_temperature_offset": {
+        "name": "Posun pokojové teploty"
+      },
+      "passive_cooling_circulation_pump_speed": {
+        "name": "Otáčky cirkulačního čerpadla"
+      },
+      "passive_cooling_mixer_flow_temperature": {
+        "name": "Teplota výstupu (směšovač)"
+      },
+      "passive_cooling_mixer_position": {
+        "name": "Směšovač",
+        "state": {
+          "closed": "Zavřeno",
+          "off": "Vypnuto",
+          "open": "Otevřeno"
+        }
+      },
+      "passive_cooling_mixer_target_temperature": {
+        "name": "Cílová teplota (směšovač)"
+      },
+      "passive_cooling_temperature": {
+        "name": "Teplota"
+      },
+      "passive_cooling_valve_position": {
+        "name": "Pozice přepínacího ventilu",
+        "state": {
+          "closed": "Pozice 2",
+          "neutral": "Neutrální",
+          "open": "Pozice 1"
+        }
+      },
+      "pending_alarms": {
+        "name": "Aktivní alarmy",
+        "state_attributes": {
+          "alarms": {
+            "name": "Alarmy"
+          }
+        }
+      },
+      "photovoltaics_daily_energy": {
+        "name": "Přebytková energie (dnes)"
+      },
+      "photovoltaics_excess_power": {
+        "name": "Přebytkový výkon"
+      },
+      "photovoltaics_total_energy": {
+        "name": "Přebytková energie"
+      },
+      "solar_circuit_actual_power": {
+        "name": "Výkon"
+      },
+      "solar_circuit_consumer_temperature": {
+        "name": "Teplota spotřebiče{counter}"
+      },
+      "solar_circuit_daily_energy": {
+        "name": "Tepelná energie (dnes)"
+      },
+      "solar_circuit_energy": {
+        "name": "Tepelná energie"
+      },
+      "solar_circuit_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "off": "Vypnuto",
+          "on": "Zapnuto"
+        }
+      },
+      "solar_circuit_pump_1": {
+        "name": "Otáčky čerpadla 1"
+      },
+      "solar_circuit_pump_2": {
+        "name": "Otáčky čerpadla 2"
+      },
+      "solar_circuit_source_temperature": {
+        "name": "Teplota kolektoru"
+      },
+      "solar_circuit_target_temperature": {
+        "name": "Cílová teplota{counter}"
+      },
+      "switch_valve_position": {
+        "name": "Pozice",
+        "state": {
+          "closed": "Pozice 2",
+          "neutral": "Neutrální",
+          "open": "Pozice 1"
+        }
+      },
+      "system_control_cpu_usage": {
+        "name": "Využití CPU řízení"
+      },
+      "system_cpu_usage": {
+        "name": "Využití CPU"
+      },
+      "system_flash_erase_counter": {
+        "name": "Počítadlo mazání paměti flash"
+      },
+      "system_free_ram": {
+        "name": "Volná RAM"
+      },
+      "system_operating_mode": {
+        "name": "Provozní režim",
+        "state": {
+          "auto": "Automaticky",
+          "auto_cool": "Chlazení",
+          "auto_heat": "Vytápění",
+          "setup": "Nastavení",
+          "standby": "Připraveno",
+          "summer": "Pouze teplá voda"
+        }
+      },
+      "system_outdoor_temperature": {
+        "name": "Venkovní teplota"
+      },
+      "system_ram_usage": {
+        "name": "Využitá dočasná paměť"
+      },
+      "system_webserver_cpu_usage": {
+        "name": "Využití CPU WebServer"
+      },
+      "system_webview_cpu_usage": {
+        "name": "Využití CPU WebView"
+      },
+      "weekly_write_count": {
+        "name": "Zápisy tento týden",
+        "state_attributes": {
+          "writes": {
+            "name": "Zápisy na hodnotu"
+          }
+        }
+      }
+    },
+    "switch": {
+      "buffer_tank_use_excess_energy": {
+        "name": "Použít přebytek FV"
+      },
+      "dhw_tank_use_excess_energy": {
+        "name": "Použít přebytek FV"
+      },
+      "external_heat_source_use_excess_energy": {
+        "name": "Použít přebytek FV"
+      },
+      "heat_pump_compressor_use_night_speed": {
+        "name": "Použít omezení výkonu kompresoru (noc)"
+      },
+      "heating_circuit_use_cooling_curve": {
+        "name": "Použít tabulku křivky chlazení"
+      },
+      "heating_circuit_use_excess_energy": {
+        "name": "Použít přebytek FV"
+      },
+      "heating_circuit_use_heating_curve": {
+        "name": "Použít tabulku topné křivky"
+      },
+      "solar_circuit_priority_1_before_2": {
+        "name": "Priorita 1 před 2"
+      },
+      "system_modbus_active": {
+        "name": "Server Modbus"
+      },
+      "system_remote_maintenance_active": {
+        "name": "Vzdálená údržba"
+      }
+    },
+    "water_heater": {
+      "buffer_tank": {
+        "state": {
+          "heat_pump": "Zapnuto",
+          "off": "Vypnuto",
+          "performance": "Ohřev"
+        }
+      },
+      "dhw_tank": {
+        "state": {
+          "eco": "Plán",
+          "heat_pump": "Zapnuto",
+          "off": "Vypnuto",
+          "performance": "Ohřev"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "authentication_error": {
+      "message": "Ověření se nezdařilo. Zkontrolujte přihlašovací údaje."
+    },
+    "cannot_find_curve": {
+      "message": "Křivka „{curve}“ nebyla nalezena."
+    },
+    "communication_error": {
+      "message": "Při komunikaci s API došlo k chybě: {error}"
+    },
+    "duplicate_outdoor_temperature_values": {
+      "message": "Nalezeny duplicitní hodnoty venkovní teploty."
+    },
+    "end_date_smaller_than_start_date": {
+      "message": "Datum konce nesmí být dříve než datum začátku."
+    },
+    "invalid_config_entry": {
+      "message": "Zadána neplatná integrace. Přijato {config_entry_id}."
+    },
+    "invalid_time_zone": {
+      "message": "Řídicí jednotka má neplatné časové pásmo: {time_zone}."
+    },
+    "unloaded_config_entry": {
+      "message": "Zadána neplatná integrace. {config_entry_id} není načtena."
+    }
+  },
+  "issues": {
+    "alarm": {
+      "description": "Alarm {number} je na {name} aktivní od {time}:\n\n> {long_text}\n\nText alarmu pochází z řídicí jednotky. Tento problém zmizí, jakmile alarm přestane být aktivní.",
+      "title": "{name}: {short_text}"
+    },
+    "alarm_acknowledgeable": {
+      "description": "Alarm {number} je na {name} aktivní od {time}:\n\n> {long_text}\n\nText alarmu pochází z řídicí jednotky. Tento problém zmizí, jakmile alarm přestane být aktivní.\n\nPotvrďte alarm na řídicí jednotce (displej nebo Web HMI).",
+      "title": "{name}: {short_text}"
+    },
+    "frequent_flash_writes": {
+      "description": "Tento týden bylo na {name} provedeno více než {limit} zápisů.\n\nVelmi časté zápisy (například z automatizací) mohou zkrátit životnost paměti flash zařízení. Senzor „Zápisy tento týden“ ukazuje, které hodnoty byly zapsány a jak často.",
+      "title": "Zjištěny časté zápisy"
+    }
+  },
+  "options": {
+    "abort": {
+      "options_not_ready": "Integrace není plně načtena"
+    },
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Interval skenování"
+        },
+        "data_description": {
+          "scan_interval": "Doba mezi dvěma aktualizacemi"
+        },
+        "sections": {
+          "display": {
+            "data": {
+              "mixer_position_percent": "Pozice směšovače v procentech"
+            },
+            "data_description": {
+              "mixer_position_percent": "Zobrazuje pozici směšovače v procentech místo otevřeno, vypnuto nebo zavřeno"
+            },
+            "name": "Zobrazení"
+          },
+          "update_multipliers": {
+            "data": {
+              "scan_interval_tick_buffer_tank": "Akumulační nádrž",
+              "scan_interval_tick_external_heat_source": "Externí zdroj tepla",
+              "scan_interval_tick_heat_circuit": "Topný okruh",
+              "scan_interval_tick_heat_pump": "Tepelné čerpadlo",
+              "scan_interval_tick_hot_water_tank": "Zásobník teplé vody",
+              "scan_interval_tick_photovoltaics": "Fotovoltaika",
+              "scan_interval_tick_solar_circuit": "Solární okruh",
+              "scan_interval_tick_switch_valve": "Přepínací ventil",
+              "scan_interval_tick_system": "Řídicí jednotka"
+            },
+            "data_description": {
+              "scan_interval_tick_buffer_tank": "Aktualizuje hodnoty akumulačních nádrží jen při každém n-tém intervalu skenování",
+              "scan_interval_tick_external_heat_source": "Aktualizuje hodnoty externích zdrojů tepla jen při každém n-tém intervalu skenování",
+              "scan_interval_tick_heat_circuit": "Aktualizuje hodnoty topných okruhů jen při každém n-tém intervalu skenování",
+              "scan_interval_tick_heat_pump": "Aktualizuje hodnoty tepelných čerpadel jen při každém n-tém intervalu skenování",
+              "scan_interval_tick_hot_water_tank": "Aktualizuje hodnoty zásobníků teplé vody jen při každém n-tém intervalu skenování",
+              "scan_interval_tick_photovoltaics": "Aktualizuje hodnoty fotovoltaiky jen při každém n-tém intervalu skenování",
+              "scan_interval_tick_solar_circuit": "Aktualizuje hodnoty solárních okruhů jen při každém n-tém intervalu skenování",
+              "scan_interval_tick_switch_valve": "Aktualizuje hodnoty přepínacích ventilů jen při každém n-tém intervalu skenování",
+              "scan_interval_tick_system": "Aktualizuje hodnoty řídicí jednotky jen při každém n-tém intervalu skenování"
+            },
+            "description": "Aktualizuje hodnoty typu zařízení jen při každém n-tém intervalu skenování",
+            "name": "Násobitele aktualizace"
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "set_away_date_range": {
+      "description": "Nastaví datum začátku a konce nepřítomnosti.",
+      "fields": {
+        "config_entry": {
+          "description": "Integrace, která se pro tuto akci použije.",
+          "name": "Integrace"
+        },
+        "end_date": {
+          "description": "Datum, kdy nepřítomnost končí.",
+          "name": "Datum ukončení"
+        },
+        "start_date": {
+          "description": "Datum, kdy nepřítomnost začíná.",
+          "name": "Datum zahájení"
+        }
+      },
+      "name": "Nastavit období nepřítomnosti"
+    },
+    "set_heating_curve_points": {
+      "description": "Nastaví body topné křivky nebo křivky chlazení.",
+      "fields": {
+        "config_entry": {
+          "description": "Integrace, která se pro tuto akci použije.",
+          "name": "Integrace"
+        },
+        "heating_curve": {
+          "description": "např. HC 1, HC 2, HC FBH, HC HK",
+          "name": "Křivka"
+        },
+        "points": {
+          "description": "Seznam bodů křivky, každý s venkovní teplotou a odpovídající teplotou výstupu.",
+          "name": "Body"
+        }
+      },
+      "name": "Nastavit body křivky"
+    }
+  }
+}

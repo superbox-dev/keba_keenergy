@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!--start-->
 
+### Added
+
+- Added translations for Czech, Danish, Dutch, French, Italian, Latvian, Polish, Romanian, Slovenian and
+  Spanish. ([Issue #106][issue-106])
+
 ### Fixed
 
 - Fixed the missing points of the curve sensors after selecting another curve. ([Issue #114][issue-114])

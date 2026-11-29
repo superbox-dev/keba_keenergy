@@ -1,0 +1,1064 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Enheden er allerede konfigureret",
+      "already_in_progress": "Dette er allerede ved at blive konfigureret. Afslut den eksisterende konfiguration, før du starter forfra.",
+      "reauth_successful": "Genautentificering lykkedes",
+      "reconfigure_successful": "Omkonfigurationen lykkedes",
+      "wrong_account": "De angivne loginoplysninger passer ikke til denne {name}-enhed"
+    },
+    "error": {
+      "cannot_connect": "Forbindelse mislykkedes",
+      "invalid_auth": "Ugyldig godkendelse",
+      "unknown": "Uventet fejl"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "auth": {
+        "data": {
+          "password": "Adgangskode",
+          "username": "Brugernavn"
+        },
+        "data_description": {
+          "password": "Adgangskoden til at logge ind på din {name}-enhed.",
+          "username": "Brugernavnet til at logge ind på din {name}-enhed."
+        },
+        "description": "Indtast brugernavn og adgangskode."
+      },
+      "discovery_confirm": {
+        "description": "Vil du tilføje {name} ({host}) til Home Assistant?",
+        "title": "{name} fundet"
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Adgangskode",
+          "username": "Brugernavn"
+        },
+        "data_description": {
+          "password": "Adgangskoden til at logge ind på din {name}-enhed.",
+          "username": "Brugernavnet til at logge ind på din {name}-enhed."
+        },
+        "description": "Indtast brugernavn og adgangskode igen."
+      },
+      "user": {
+        "data": {
+          "host": "Vært",
+          "ssl": "Bruger et SSL-certifikat"
+        },
+        "data_description": {
+          "host": "Værtsnavnet eller IP-adressen på din {name}-enhed.",
+          "ssl": "Aktivér dette, hvis Web HMI kun kan nås via `https://`."
+        },
+        "description": "Konfigurer din {name}-enhed."
+      }
+    }
+  },
+  "device": {
+    "buffer_tank": {
+      "name": "Buffertank{device_number}"
+    },
+    "control_unit": {
+      "name": "Betjeningsenhed"
+    },
+    "dhw_tank": {
+      "name": "Varmtvandsbeholder{device_number}"
+    },
+    "external_heat_source": {
+      "name": "Ekstern varmekilde{device_number}"
+    },
+    "heat_pump": {
+      "name": "Varmepumpe{device_number}"
+    },
+    "heating_circuit": {
+      "name": "Varmekreds{device_number}"
+    },
+    "passive_cooling": {
+      "name": "Passiv køling{device_number}"
+    },
+    "photovoltaics": {
+      "name": "Solceller{device_number}"
+    },
+    "solar_circuit": {
+      "name": "Solvarmekreds{device_number}"
+    },
+    "switch_valve": {
+      "name": "Omskifterventil{device_number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "buffer_tank_cool_request": {
+        "name": "Kølebehov"
+      },
+      "buffer_tank_heat_request": {
+        "name": "Varmebehov{counter}"
+      },
+      "dhw_tank_circulation_pump_state": {
+        "name": "Cirkulationspumpe"
+      },
+      "dhw_tank_heat_request": {
+        "name": "Varmebehov{counter}"
+      },
+      "dhw_tank_hot_water_flow": {
+        "name": "Gennemstrømning friskvand"
+      },
+      "external_heat_source_consuming_excess_energy": {
+        "name": "PV-overskud"
+      },
+      "external_heat_source_heat_request": {
+        "name": "Varmebehov{counter}"
+      },
+      "heat_pump_compressor_failure": {
+        "name": "Kompressor"
+      },
+      "heat_pump_consuming_excess_energy": {
+        "name": "PV-overskud"
+      },
+      "heat_pump_request": {
+        "name": "Behov{counter}"
+      },
+      "heat_pump_source_actuator_failure": {
+        "name": "Kildeaktuator"
+      },
+      "heat_pump_source_failure": {
+        "name": "Kilde"
+      },
+      "heat_pump_source_pressure_failure": {
+        "name": "Kildetryk"
+      },
+      "heat_pump_three_phase_failure": {
+        "name": "Trefaset"
+      },
+      "heat_pump_vfd_failure": {
+        "name": "Frekvensomformer"
+      },
+      "heating_circuit_pump_state": {
+        "name": "Pumpe"
+      },
+      "photovoltaics_excess_energy": {
+        "name": "PV-overskud"
+      },
+      "solar_circuit_heat_request": {
+        "name": "Varmebehov{counter}"
+      },
+      "system_remote_maintenance_connected": {
+        "name": "Forbindelse fjernvedligeholdelse"
+      },
+      "system_remote_maintenance_server_reachable": {
+        "name": "Server fjernvedligeholdelse"
+      }
+    },
+    "climate": {
+      "heating_circuit": {
+        "state": {
+          "heat": "Til"
+        },
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "away": "Ude",
+              "boost": "Fest",
+              "comfort": "Dag",
+              "home": "Tidsplan",
+              "sleep": "Nat"
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "alarm": {
+        "name": "Alarm",
+        "state_attributes": {
+          "event_type": {
+            "name": "Hændelsestype",
+            "state": {
+              "cleared": "Afhjulpet",
+              "raised": "Udløst"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "buffer_tank_excess_energy_target_temperature": {
+        "name": "Måltemperatur (PV-overskud)"
+      },
+      "buffer_tank_excess_energy_target_temperature_hysteresis": {
+        "name": "Hysterese måltemperatur (PV-overskud)"
+      },
+      "buffer_tank_outdoor_temperature_excess_energy_limit": {
+        "name": "Grænse udetemperatur (PV-overskud)"
+      },
+      "buffer_tank_standby_temperature": {
+        "name": "Støttetemperatur"
+      },
+      "dhw_tank_excess_energy_target_temperature": {
+        "name": "Måltemperatur (PV-overskud)"
+      },
+      "dhw_tank_excess_energy_target_temperature_hysteresis": {
+        "name": "Hysterese måltemperatur (PV-overskud)"
+      },
+      "dhw_tank_standby_temperature": {
+        "name": "Støttetemperatur"
+      },
+      "dhw_tank_target_temperature": {
+        "name": "Måltemperatur{counter}"
+      },
+      "external_heat_source_min_runtime_excess_energy": {
+        "name": "Minimum driftstid (PV-overskud)"
+      },
+      "heat_pump_compressor_night_speed": {
+        "name": "Effektbegrænsning kompressor (nat)"
+      },
+      "heating_circuit_cooling_curve_offset": {
+        "name": "Forskydning kølekurve"
+      },
+      "heating_circuit_cooling_curve_slope": {
+        "name": "Hældning kølekurve"
+      },
+      "heating_circuit_cooling_limit_day": {
+        "name": "Kølegrænse (normal)"
+      },
+      "heating_circuit_cooling_limit_night": {
+        "name": "Kølegrænse (sænket)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_day": {
+        "name": "Kølegrænse (PV-overskud, normal)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_night": {
+        "name": "Kølegrænse (PV-overskud, sænket)"
+      },
+      "heating_circuit_excess_energy_heating_limit_day": {
+        "name": "Varmegrænse (PV-overskud, normal)"
+      },
+      "heating_circuit_excess_energy_heating_limit_night": {
+        "name": "Varmegrænse (PV-overskud, sænket)"
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature": {
+        "name": "Målrumtemperatur køling (PV-overskud)"
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature_hysteresis": {
+        "name": "Hysterese målrumtemperatur køling (PV-overskud)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature": {
+        "name": "Målrumtemperatur (PV-overskud)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature_hysteresis": {
+        "name": "Hysterese målrumtemperatur (PV-overskud)"
+      },
+      "heating_circuit_heating_curve_offset": {
+        "name": "Forskydning varmekurve"
+      },
+      "heating_circuit_heating_curve_slope": {
+        "name": "Hældning varmekurve"
+      },
+      "heating_circuit_heating_limit_day": {
+        "name": "Varmegrænse (normal)"
+      },
+      "heating_circuit_heating_limit_night": {
+        "name": "Varmegrænse (sænket)"
+      },
+      "heating_circuit_target_room_cooling_temperature_day": {
+        "name": "Målrumtemperatur køling (normal)"
+      },
+      "heating_circuit_target_room_cooling_temperature_night": {
+        "name": "Målrumtemperatur køling (sænket)"
+      },
+      "heating_circuit_target_room_temperature_away": {
+        "name": "Målrumtemperatur (ude)"
+      },
+      "heating_circuit_target_room_temperature_day": {
+        "name": "Målrumtemperatur (normal)"
+      },
+      "heating_circuit_target_room_temperature_night": {
+        "name": "Målrumtemperatur (sænket)"
+      },
+      "heating_circuit_target_room_temperature_offset": {
+        "name": "Forskydning rumtemperatur"
+      },
+      "solar_circuit_target_temperature": {
+        "name": "Måltemperatur{counter}"
+      }
+    },
+    "select": {
+      "buffer_tank_operating_mode": {
+        "name": "Driftstilstand",
+        "state": {
+          "heat_up": "Opvarmning",
+          "off": "Fra",
+          "on": "Til"
+        }
+      },
+      "dhw_tank_operating_mode": {
+        "name": "Driftstilstand",
+        "state": {
+          "auto": "Tidsplan",
+          "heat_up": "Opvarmning",
+          "off": "Fra",
+          "on": "Til"
+        }
+      },
+      "external_heat_source_operating_mode": {
+        "name": "Driftstilstand",
+        "state": {
+          "flue": "Røgkanal",
+          "off": "Fra",
+          "on": "Til"
+        }
+      },
+      "heating_circuit_cooling_curve": {
+        "name": "Kølekurve"
+      },
+      "heating_circuit_heating_curve": {
+        "name": "Varmekurve"
+      },
+      "heating_circuit_operating_mode": {
+        "name": "Driftstilstand",
+        "state": {
+          "auto": "Auto",
+          "day": "Dag",
+          "holiday": "Ude",
+          "night": "Nat",
+          "off": "Fra",
+          "party": "Fest"
+        }
+      },
+      "solar_circuit_operating_mode": {
+        "name": "Driftstilstand",
+        "state": {
+          "off": "Fra",
+          "on": "Til"
+        }
+      },
+      "system_operating_mode": {
+        "name": "Driftstilstand",
+        "state": {
+          "auto": "Automatisk",
+          "auto_cool": "Køling",
+          "auto_heat": "Varme",
+          "setup": "Opsætning",
+          "standby": "Standby",
+          "summer": "Kun varmt vand"
+        }
+      }
+    },
+    "sensor": {
+      "buffer_tank_current_bottom_temperature": {
+        "name": "Temperatur nederst"
+      },
+      "buffer_tank_current_top_temperature": {
+        "name": "Temperatur øverst"
+      },
+      "buffer_tank_excess_energy_mode": {
+        "name": "Tilstand PV-overskud",
+        "state": {
+          "cooling": "Køling",
+          "heating": "Varme",
+          "off": "Fra"
+        }
+      },
+      "buffer_tank_excess_energy_target_temperature": {
+        "name": "Måltemperatur (PV-overskud)"
+      },
+      "buffer_tank_operating_mode": {
+        "name": "Driftstilstand",
+        "state": {
+          "heat_up": "Opvarmning",
+          "off": "Fra",
+          "on": "Til"
+        }
+      },
+      "buffer_tank_standby_temperature": {
+        "name": "Støttetemperatur"
+      },
+      "buffer_tank_target_temperature": {
+        "name": "Måltemperatur{counter}"
+      },
+      "dhw_tank_circulation_return_temperature": {
+        "name": "Returtemperatur cirkulation"
+      },
+      "dhw_tank_current_temperature": {
+        "name": "Temperatur øverst"
+      },
+      "dhw_tank_excess_energy_mode": {
+        "name": "Tilstand PV-overskud",
+        "state": {
+          "cooling": "Køling",
+          "heating": "Varme",
+          "off": "Fra"
+        }
+      },
+      "dhw_tank_excess_energy_target_temperature": {
+        "name": "Måltemperatur (PV-overskud)"
+      },
+      "dhw_tank_fresh_water_module_temperature": {
+        "name": "Friskvandstemperatur"
+      },
+      "dhw_tank_operating_mode": {
+        "name": "Driftstilstand",
+        "state": {
+          "auto": "Tidsplan",
+          "heat_up": "Opvarmning",
+          "off": "Fra",
+          "on": "Til"
+        }
+      },
+      "dhw_tank_standby_temperature": {
+        "name": "Støttetemperatur"
+      },
+      "dhw_tank_target_temperature": {
+        "name": "Måltemperatur{counter}"
+      },
+      "external_heat_source_activation_counter": {
+        "name": "Antal starter"
+      },
+      "external_heat_source_excess_energy_activation_counter": {
+        "name": "Antal starter (PV-overskud)"
+      },
+      "external_heat_source_excess_energy_max_runtime": {
+        "name": "Maksimal driftstid (PV-overskud)"
+      },
+      "external_heat_source_excess_energy_operating_time": {
+        "name": "Driftstimer (PV-overskud)"
+      },
+      "external_heat_source_max_runtime": {
+        "name": "Maksimal driftstid"
+      },
+      "external_heat_source_operating_mode": {
+        "name": "Driftstilstand",
+        "state": {
+          "flue": "Røgkanal",
+          "off": "Fra",
+          "on": "Til"
+        }
+      },
+      "external_heat_source_operating_time": {
+        "name": "Driftstimer"
+      },
+      "external_heat_source_target_temperature": {
+        "name": "Måltemperatur{counter}"
+      },
+      "heat_pump_activation_counter": {
+        "name": "Antal starter"
+      },
+      "heat_pump_circulation_pump_speed": {
+        "name": "Hastighed cirkulationspumpe"
+      },
+      "heat_pump_compressor": {
+        "name": "Kompressorhastighed"
+      },
+      "heat_pump_compressor_input_temperature": {
+        "name": "Indgangstemperatur kompressor"
+      },
+      "heat_pump_compressor_output_temperature": {
+        "name": "Udgangstemperatur kompressor"
+      },
+      "heat_pump_compressor_power": {
+        "name": "Elektrisk effekt"
+      },
+      "heat_pump_condenser_temperature": {
+        "name": "Kondenseringstemperatur"
+      },
+      "heat_pump_cooling_energy": {
+        "name": "Kølemængde"
+      },
+      "heat_pump_cooling_energy_consumption": {
+        "name": "Elektrisk energi køling"
+      },
+      "heat_pump_cooling_excess_energy_consumption": {
+        "name": "Elektrisk energi køling (PV-overskud)"
+      },
+      "heat_pump_cooling_spf": {
+        "name": "SPF køling"
+      },
+      "heat_pump_cop": {
+        "name": "Effektfaktor"
+      },
+      "heat_pump_current_overheating": {
+        "name": "Overhedning"
+      },
+      "heat_pump_excess_energy_activation_counter": {
+        "name": "Antal starter (PV-overskud)"
+      },
+      "heat_pump_excess_energy_consumption": {
+        "name": "Samlet elektrisk energi (PV-overskud)"
+      },
+      "heat_pump_excess_energy_max_runtime": {
+        "name": "Maksimal driftstid (PV-overskud)"
+      },
+      "heat_pump_excess_energy_operating_time": {
+        "name": "Driftstimer (PV-overskud)"
+      },
+      "heat_pump_expansion_valve_position": {
+        "name": "Position ekspansionsventil"
+      },
+      "heat_pump_flow_temperature": {
+        "name": "Fremløbstemperatur"
+      },
+      "heat_pump_heating_energy": {
+        "name": "Varmemængde varme"
+      },
+      "heat_pump_heating_energy_consumption": {
+        "name": "Elektrisk energi varme"
+      },
+      "heat_pump_heating_excess_energy_consumption": {
+        "name": "Elektrisk energi varme (PV-overskud)"
+      },
+      "heat_pump_heating_power": {
+        "name": "Effekt varme"
+      },
+      "heat_pump_heating_spf": {
+        "name": "SPF varme"
+      },
+      "heat_pump_high_pressure": {
+        "name": "Højtryk"
+      },
+      "heat_pump_hot_water_energy": {
+        "name": "Varmemængde varmt vand"
+      },
+      "heat_pump_hot_water_energy_consumption": {
+        "name": "Elektrisk energi varmt vand"
+      },
+      "heat_pump_hot_water_excess_energy_consumption": {
+        "name": "Elektrisk energi varmt vand (PV-overskud)"
+      },
+      "heat_pump_hot_water_power": {
+        "name": "Effekt varmt vand"
+      },
+      "heat_pump_hot_water_spf": {
+        "name": "SPF varmt vand"
+      },
+      "heat_pump_low_pressure": {
+        "name": "Lavtryk"
+      },
+      "heat_pump_max_runtime": {
+        "name": "Maksimal driftstid"
+      },
+      "heat_pump_operating_time": {
+        "name": "Driftstimer"
+      },
+      "heat_pump_return_flow_temperature": {
+        "name": "Returtemperatur"
+      },
+      "heat_pump_source_input_temperature": {
+        "name": "Indgangstemperatur kilde"
+      },
+      "heat_pump_source_output_temperature": {
+        "name": "Udgangstemperatur kilde"
+      },
+      "heat_pump_source_pump_speed": {
+        "name": "Hastighed ventilator/kildepumpe"
+      },
+      "heat_pump_state": {
+        "name": "Tilstand",
+        "state": {
+          "auto_cool": "Køling",
+          "auto_heat": "Varme",
+          "defrost": "Afrimning",
+          "error": "Fejl",
+          "flow": "Forløb",
+          "inflow": "Efterløb",
+          "pump_down": "Pump down",
+          "shutdown": "Nedlukning",
+          "source_flush": "Kildeskylning",
+          "standby": "Standby"
+        }
+      },
+      "heat_pump_substate": {
+        "name": "Undertilstand",
+        "state": {
+          "bivalent_lock": "Bivalent spærring",
+          "compressor_delay": "Kompressorforsinkelse",
+          "compressor_post_run": "Kompressorefterløb",
+          "compressor_stop": "Kompressorstop",
+          "counterflow_valve": "Modstrømsventil",
+          "defrost": "Afrimning",
+          "defrost_end": "Afrimning slut",
+          "defrost_initialization": "Initialisering afrimning",
+          "defrost_monitoring": "Overvågning afrimning",
+          "defrost_pre_flow": "Forløb afrimning",
+          "defrost_venting": "Afrimningsventilator",
+          "drip": "Afdrypning",
+          "electric_defrost": "Elektrisk afrimning",
+          "flushing": "Skylning",
+          "locked": "Spærret",
+          "lubrication_pulse": "Smøreimpuls",
+          "mixer_open": "Blandeventil åben",
+          "none": "-",
+          "oil_preheating": "Olieforvarmning",
+          "open": "Åbner",
+          "preheat_flow": "Forløb opvarmning",
+          "pressure_equalization": "Trykudligning",
+          "pump_post_run": "Pumpeefterløb",
+          "pump_pre_run": "Pumpeforløb",
+          "random_delay": "Tilfældig forsinkelse",
+          "reduced_speed": "Reduceret hastighed",
+          "return_flow_off": "Retur fra",
+          "snow_detection": "Snedetektering",
+          "switch_heating_cooling": "Skift varme/køling",
+          "wait_for_compressor": "Venter på kompressor",
+          "zone_valve": "Zoneventil"
+        }
+      },
+      "heat_pump_target_overheating": {
+        "name": "Måloverhedning"
+      },
+      "heat_pump_total_energy_consumption": {
+        "name": "Samlet elektrisk energi"
+      },
+      "heat_pump_total_spf": {
+        "name": "Samlet SPF"
+      },
+      "heat_pump_total_thermal_energy": {
+        "name": "Samlet varmemængde"
+      },
+      "heat_pump_vaporizer_temperature": {
+        "name": "Fordampningstemperatur"
+      },
+      "heating_circuit_cool_request": {
+        "name": "Kølebehov",
+        "state": {
+          "flow_off": "Fra (returtemperatur)",
+          "inflow_off": "Fra (fremløbstemperatur)",
+          "off": "Fra",
+          "on": "Til",
+          "outdoor_off": "Fra (udetemperatur)",
+          "room_off": "Fra (rumtemperatur)",
+          "temporary_off": "Fra (prioritet)"
+        }
+      },
+      "heating_circuit_cooling_curve": {
+        "name": "Kølekurve"
+      },
+      "heating_circuit_cooling_limit_day": {
+        "name": "Kølegrænse (normal)"
+      },
+      "heating_circuit_cooling_limit_night": {
+        "name": "Kølegrænse (sænket)"
+      },
+      "heating_circuit_dew_point": {
+        "name": "Dugpunkt"
+      },
+      "heating_circuit_excess_energy_cooling_limit_day": {
+        "name": "Kølegrænse (PV-overskud, normal)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_night": {
+        "name": "Kølegrænse (PV-overskud, sænket)"
+      },
+      "heating_circuit_excess_energy_heating_limit_day": {
+        "name": "Varmegrænse (PV-overskud, normal)"
+      },
+      "heating_circuit_excess_energy_heating_limit_night": {
+        "name": "Varmegrænse (PV-overskud, sænket)"
+      },
+      "heating_circuit_excess_energy_mode": {
+        "name": "Tilstand PV-overskud",
+        "state": {
+          "cooling": "Køling",
+          "heating": "Varme",
+          "off": "Fra"
+        }
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature": {
+        "name": "Målrumtemperatur køling (PV-overskud)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature": {
+        "name": "Målrumtemperatur (PV-overskud)"
+      },
+      "heating_circuit_flow_temperature_setpoint": {
+        "name": "Målfremløbstemperatur"
+      },
+      "heating_circuit_heat_request": {
+        "name": "Varmebehov",
+        "state": {
+          "flow_off": "Fra (returtemperatur)",
+          "inflow_off": "Fra (fremløbstemperatur)",
+          "off": "Fra",
+          "on": "Til",
+          "outdoor_off": "Fra (udetemperatur)",
+          "room_off": "Fra (rumtemperatur)",
+          "temporary_off": "Fra (prioritet)"
+        }
+      },
+      "heating_circuit_heating_curve": {
+        "name": "Varmekurve"
+      },
+      "heating_circuit_heating_limit_day": {
+        "name": "Varmegrænse (normal)"
+      },
+      "heating_circuit_heating_limit_night": {
+        "name": "Varmegrænse (sænket)"
+      },
+      "heating_circuit_mixer_flow_temperature": {
+        "name": "Fremløbstemperatur (blandeventil)"
+      },
+      "heating_circuit_mixer_position": {
+        "name": "Blandeventil",
+        "state": {
+          "closed": "Lukket",
+          "off": "Fra",
+          "open": "Åben"
+        }
+      },
+      "heating_circuit_mixer_return_flow_temperature": {
+        "name": "Returtemperatur (blandeventil)"
+      },
+      "heating_circuit_operating_mode": {
+        "name": "Driftstilstand",
+        "state": {
+          "auto": "Auto",
+          "day": "Dag",
+          "external": "Ekstern",
+          "holiday": "Ude",
+          "night": "Nat",
+          "off": "Fra",
+          "party": "Fest",
+          "room_control": "Rumregulering"
+        }
+      },
+      "heating_circuit_pump_speed": {
+        "name": "Pumpehastighed"
+      },
+      "heating_circuit_return_flow_temperature": {
+        "name": "Returtemperatur"
+      },
+      "heating_circuit_room_humidity": {
+        "name": "Rumfugtighed"
+      },
+      "heating_circuit_room_temperature": {
+        "name": "Rumtemperatur"
+      },
+      "heating_circuit_selected_target_room_temperature": {
+        "name": "Målrumtemperatur (valgt)"
+      },
+      "heating_circuit_target_room_cooling_temperature_day": {
+        "name": "Målrumtemperatur køling (normal)"
+      },
+      "heating_circuit_target_room_cooling_temperature_night": {
+        "name": "Målrumtemperatur køling (sænket)"
+      },
+      "heating_circuit_target_room_temperature": {
+        "name": "Målrumtemperatur"
+      },
+      "heating_circuit_target_room_temperature_away": {
+        "name": "Målrumtemperatur (ude)"
+      },
+      "heating_circuit_target_room_temperature_day": {
+        "name": "Målrumtemperatur (normal)"
+      },
+      "heating_circuit_target_room_temperature_night": {
+        "name": "Målrumtemperatur (sænket)"
+      },
+      "heating_circuit_target_room_temperature_offset": {
+        "name": "Forskydning rumtemperatur"
+      },
+      "passive_cooling_circulation_pump_speed": {
+        "name": "Hastighed cirkulationspumpe"
+      },
+      "passive_cooling_mixer_flow_temperature": {
+        "name": "Fremløbstemperatur (blandeventil)"
+      },
+      "passive_cooling_mixer_position": {
+        "name": "Blandeventil",
+        "state": {
+          "closed": "Lukket",
+          "off": "Fra",
+          "open": "Åben"
+        }
+      },
+      "passive_cooling_mixer_target_temperature": {
+        "name": "Måltemperatur (blandeventil)"
+      },
+      "passive_cooling_temperature": {
+        "name": "Temperatur"
+      },
+      "passive_cooling_valve_position": {
+        "name": "Position omskifterventil",
+        "state": {
+          "closed": "Position 2",
+          "neutral": "Neutral",
+          "open": "Position 1"
+        }
+      },
+      "pending_alarms": {
+        "name": "Aktive alarmer",
+        "state_attributes": {
+          "alarms": {
+            "name": "Alarmer"
+          }
+        }
+      },
+      "photovoltaics_daily_energy": {
+        "name": "Overskudsenergi (i dag)"
+      },
+      "photovoltaics_excess_power": {
+        "name": "Overskudseffekt"
+      },
+      "photovoltaics_total_energy": {
+        "name": "Overskudsenergi"
+      },
+      "solar_circuit_actual_power": {
+        "name": "Effekt"
+      },
+      "solar_circuit_consumer_temperature": {
+        "name": "Forbrugertemperatur{counter}"
+      },
+      "solar_circuit_daily_energy": {
+        "name": "Varmemængde (i dag)"
+      },
+      "solar_circuit_energy": {
+        "name": "Varmemængde"
+      },
+      "solar_circuit_operating_mode": {
+        "name": "Driftstilstand",
+        "state": {
+          "off": "Fra",
+          "on": "Til"
+        }
+      },
+      "solar_circuit_pump_1": {
+        "name": "Hastighed pumpe 1"
+      },
+      "solar_circuit_pump_2": {
+        "name": "Hastighed pumpe 2"
+      },
+      "solar_circuit_source_temperature": {
+        "name": "Solfangertemperatur"
+      },
+      "solar_circuit_target_temperature": {
+        "name": "Måltemperatur{counter}"
+      },
+      "switch_valve_position": {
+        "name": "Position",
+        "state": {
+          "closed": "Position 2",
+          "neutral": "Neutral",
+          "open": "Position 1"
+        }
+      },
+      "system_control_cpu_usage": {
+        "name": "CPU-belastning styring"
+      },
+      "system_cpu_usage": {
+        "name": "CPU-belastning"
+      },
+      "system_flash_erase_counter": {
+        "name": "Slettetæller flashhukommelse"
+      },
+      "system_free_ram": {
+        "name": "Ledig RAM"
+      },
+      "system_operating_mode": {
+        "name": "Driftstilstand",
+        "state": {
+          "auto": "Automatisk",
+          "auto_cool": "Køling",
+          "auto_heat": "Varme",
+          "setup": "Opsætning",
+          "standby": "Standby",
+          "summer": "Kun varmt vand"
+        }
+      },
+      "system_outdoor_temperature": {
+        "name": "Udetemperatur"
+      },
+      "system_ram_usage": {
+        "name": "Midlertidigt brugt hukommelse"
+      },
+      "system_webserver_cpu_usage": {
+        "name": "CPU-belastning WebServer"
+      },
+      "system_webview_cpu_usage": {
+        "name": "CPU-belastning WebView"
+      },
+      "weekly_write_count": {
+        "name": "Skriveoperationer denne uge",
+        "state_attributes": {
+          "writes": {
+            "name": "Skriveoperationer pr. værdi"
+          }
+        }
+      }
+    },
+    "switch": {
+      "buffer_tank_use_excess_energy": {
+        "name": "Brug PV-overskud"
+      },
+      "dhw_tank_use_excess_energy": {
+        "name": "Brug PV-overskud"
+      },
+      "external_heat_source_use_excess_energy": {
+        "name": "Brug PV-overskud"
+      },
+      "heat_pump_compressor_use_night_speed": {
+        "name": "Brug effektbegrænsning kompressor (nat)"
+      },
+      "heating_circuit_use_cooling_curve": {
+        "name": "Brug kølekurvetabel"
+      },
+      "heating_circuit_use_excess_energy": {
+        "name": "Brug PV-overskud"
+      },
+      "heating_circuit_use_heating_curve": {
+        "name": "Brug varmekurvetabel"
+      },
+      "solar_circuit_priority_1_before_2": {
+        "name": "Prioritet 1 før 2"
+      },
+      "system_modbus_active": {
+        "name": "Modbus-server"
+      },
+      "system_remote_maintenance_active": {
+        "name": "Fjernvedligeholdelse"
+      }
+    },
+    "water_heater": {
+      "buffer_tank": {
+        "state": {
+          "heat_pump": "Til",
+          "off": "Fra",
+          "performance": "Opvarmning"
+        }
+      },
+      "dhw_tank": {
+        "state": {
+          "eco": "Tidsplan",
+          "heat_pump": "Til",
+          "off": "Fra",
+          "performance": "Opvarmning"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "authentication_error": {
+      "message": "Godkendelse mislykkedes. Kontrollér dine loginoplysninger."
+    },
+    "cannot_find_curve": {
+      "message": "Kurven \"{curve}\" blev ikke fundet."
+    },
+    "communication_error": {
+      "message": "Der opstod en fejl under kommunikationen med API'en: {error}"
+    },
+    "duplicate_outdoor_temperature_values": {
+      "message": "Dublerede udetemperaturværdier fundet."
+    },
+    "end_date_smaller_than_start_date": {
+      "message": "Slutdatoen må ikke ligge før startdatoen."
+    },
+    "invalid_config_entry": {
+      "message": "Ugyldig integration angivet. Modtog {config_entry_id}."
+    },
+    "invalid_time_zone": {
+      "message": "Betjeningsenheden har en ugyldig tidszone: {time_zone}."
+    },
+    "unloaded_config_entry": {
+      "message": "Ugyldig integration angivet. {config_entry_id} er ikke indlæst."
+    }
+  },
+  "issues": {
+    "alarm": {
+      "description": "Alarm {number} har været aktiv på {name} siden {time}:\n\n> {long_text}\n\nAlarmens tekst kommer fra betjeningsenheden. Dette problem fjernes, så snart alarmen ikke længere er aktiv.",
+      "title": "{name}: {short_text}"
+    },
+    "alarm_acknowledgeable": {
+      "description": "Alarm {number} har været aktiv på {name} siden {time}:\n\n> {long_text}\n\nAlarmens tekst kommer fra betjeningsenheden. Dette problem fjernes, så snart alarmen ikke længere er aktiv.\n\nKvittér alarmen på betjeningsenheden (display eller Web HMI).",
+      "title": "{name}: {short_text}"
+    },
+    "frequent_flash_writes": {
+      "description": "Der er udført mere end {limit} skriveoperationer på {name} denne uge.\n\nMeget hyppige skriveoperationer (for eksempel fra automatiseringer) kan forkorte levetiden for enhedens flashhukommelse. Sensoren \"Skriveoperationer denne uge\" viser, hvilke værdier der er skrevet hvor ofte.",
+      "title": "Mange skriveoperationer registreret"
+    }
+  },
+  "options": {
+    "abort": {
+      "options_not_ready": "Integration ikke fuldt indlæst"
+    },
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Scanningsinterval"
+        },
+        "data_description": {
+          "scan_interval": "Tid mellem to opdateringer"
+        },
+        "sections": {
+          "display": {
+            "data": {
+              "mixer_position_percent": "Blandeventilposition i procent"
+            },
+            "data_description": {
+              "mixer_position_percent": "Viser blandeventilens position i procent i stedet for åben, fra eller lukket"
+            },
+            "name": "Visning"
+          },
+          "update_multipliers": {
+            "data": {
+              "scan_interval_tick_buffer_tank": "Buffertank",
+              "scan_interval_tick_external_heat_source": "Ekstern varmekilde",
+              "scan_interval_tick_heat_circuit": "Varmekreds",
+              "scan_interval_tick_heat_pump": "Varmepumpe",
+              "scan_interval_tick_hot_water_tank": "Varmtvandsbeholder",
+              "scan_interval_tick_photovoltaics": "Solceller",
+              "scan_interval_tick_solar_circuit": "Solvarmekreds",
+              "scan_interval_tick_switch_valve": "Omskifterventil",
+              "scan_interval_tick_system": "Betjeningsenhed"
+            },
+            "data_description": {
+              "scan_interval_tick_buffer_tank": "Opdaterer værdierne for buffertankene kun ved hvert n-te scanningsinterval",
+              "scan_interval_tick_external_heat_source": "Opdaterer værdierne for de eksterne varmekilder kun ved hvert n-te scanningsinterval",
+              "scan_interval_tick_heat_circuit": "Opdaterer værdierne for varmekredsene kun ved hvert n-te scanningsinterval",
+              "scan_interval_tick_heat_pump": "Opdaterer værdierne for varmepumperne kun ved hvert n-te scanningsinterval",
+              "scan_interval_tick_hot_water_tank": "Opdaterer værdierne for varmtvandsbeholderne kun ved hvert n-te scanningsinterval",
+              "scan_interval_tick_photovoltaics": "Opdaterer værdierne for solcelleanlægget kun ved hvert n-te scanningsinterval",
+              "scan_interval_tick_solar_circuit": "Opdaterer værdierne for solvarmekredsene kun ved hvert n-te scanningsinterval",
+              "scan_interval_tick_switch_valve": "Opdaterer værdierne for omskifterventilerne kun ved hvert n-te scanningsinterval",
+              "scan_interval_tick_system": "Opdaterer værdierne for betjeningsenheden kun ved hvert n-te scanningsinterval"
+            },
+            "description": "Opdaterer værdierne for en enhedstype kun ved hvert n-te scanningsinterval",
+            "name": "Opdateringsmultiplikatorer"
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "set_away_date_range": {
+      "description": "Angiver start- og slutdato for fraværsperioden.",
+      "fields": {
+        "config_entry": {
+          "description": "Integrationen, der skal bruges til denne handling.",
+          "name": "Integration"
+        },
+        "end_date": {
+          "description": "Dato, hvor fraværsperioden slutter.",
+          "name": "Slutdato"
+        },
+        "start_date": {
+          "description": "Dato, hvor fraværsperioden starter.",
+          "name": "Startdato"
+        }
+      },
+      "name": "Angiv datointerval for fravær"
+    },
+    "set_heating_curve_points": {
+      "description": "Angiver punkterne på en varme- eller kølekurve.",
+      "fields": {
+        "config_entry": {
+          "description": "Integrationen, der skal bruges til denne handling.",
+          "name": "Integration"
+        },
+        "heating_curve": {
+          "description": "f.eks. HC 1, HC 2, HC FBH, HC HK",
+          "name": "Kurve"
+        },
+        "points": {
+          "description": "Liste over kurvepunkter, hver med en udetemperatur og en tilhørende fremløbstemperatur.",
+          "name": "Punkter"
+        }
+      },
+      "name": "Angiv kurvepunkter"
+    }
+  }
+}

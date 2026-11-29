@@ -114,6 +114,10 @@ missing state class under **Developer tools** → **Statistics**, where you can 
 The entities depend on the setup of your heat pump. Values that your control unit or software version does not
 provide are not created. Changes are written to the control unit, see [Known limitations](#known-limitations).
 
+The names and states are translated into the 12 languages of the Web HMI: Czech, Danish, Dutch, English, French,
+German, Italian, Latvian, Polish, Romanian, Slovenian and Spanish. Home Assistant uses its own language, other
+languages show English.
+
 ### Control unit
 
 | Type                        | Entities                                                                        |

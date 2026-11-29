@@ -49,7 +49,7 @@ Before finishing a change, run `ruff format`, `lint.sh` and `pytest`, in this or
 - Parameters: options keyword-only (after `*`), `/` only for `_`-prefixed helpers
 - Credentials, tokens and serial numbers never in log or exception messages, dumps of device or portal data only
   redacted (`async_redact_data(data, TO_REDACT)`)
-- New texts in `strings.json`, `translations/en.json` and `translations/de.json`, keys sorted
+- New texts in `strings.json` and every file of `translations/`, keys sorted
 - Entity names (EN / DE), Home Assistant adds the device name
   - readable `keba_keenergy_api` 3.0 endpoint name, no device name, unit or state
     (`RETURN_TEMPERATURE`: `Return temperature` / `Rücklauftemperatur`)
