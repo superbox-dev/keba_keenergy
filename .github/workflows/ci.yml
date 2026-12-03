@@ -75,6 +75,8 @@ jobs:
   security:
     name: Audit packages
     runs-on: ubuntu-latest
+    # The push of the branch already audits the tagged commit, a finding does not fail the release.
+    if: github.ref_type != 'tag'
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
