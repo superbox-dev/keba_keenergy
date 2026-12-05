@@ -1,5 +1,9 @@
 # KEBA KeEnergy
 
+**English** · [Čeština](README.cs.md) · [Dansk](README.da.md) · [Deutsch](README.de.md) · [Español](README.es.md) ·
+[Français](README.fr.md) · [Italiano](README.it.md) · [Latviešu](README.lv.md) · [Nederlands](README.nl.md) ·
+[Polski](README.pl.md) · [Română](README.ro.md) · [Slovenščina](README.sl.md)
+
 A Home Assistant integration for heat pumps with a KEBA KeEnergy control unit. It exposes the values of the Web HMI
 as Home Assistant entities to monitor and control heat pumps, heating circuits, hot water tanks, buffer tanks, solar
 circuits, external heat sources and photovoltaics. It is used with heat pumps from M-TEC, ino and Windhager.
