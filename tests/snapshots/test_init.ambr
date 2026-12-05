@@ -279,7 +279,7 @@
     }),
     'disabled_by': None,
     'entry_type': None,
-    'hw_version': None,
+    'hw_version': '2',
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -295,7 +295,7 @@
     'name': 'Bedieneinheit',
     'name_by_user': None,
     'serial_number': '12345678',
-    'sw_version': '2.2.0.0',
+    'sw_version': '2.2.2 (Web HMI 2.2.0.0)',
     'via_device_id': None,
   })
 # ---
@@ -679,7 +679,7 @@
     }),
     'disabled_by': None,
     'entry_type': None,
-    'hw_version': None,
+    'hw_version': '2',
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -695,7 +695,7 @@
     'name': 'Bedieneinheit',
     'name_by_user': None,
     'serial_number': '12345678',
-    'sw_version': '2.2.0.0',
+    'sw_version': '2.2.2 (Web HMI 2.2.0.0)',
     'via_device_id': None,
   })
 # ---
@@ -1127,7 +1127,7 @@
     }),
     'disabled_by': None,
     'entry_type': None,
-    'hw_version': None,
+    'hw_version': '2',
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -1143,7 +1143,7 @@
     'name': 'Control unit',
     'name_by_user': None,
     'serial_number': '12345678',
-    'sw_version': '2.2.0.0',
+    'sw_version': '2.2.2 (Web HMI 2.2.0.0)',
     'via_device_id': None,
   })
 # ---
@@ -1527,7 +1527,7 @@
     }),
     'disabled_by': None,
     'entry_type': None,
-    'hw_version': None,
+    'hw_version': '2',
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -1543,7 +1543,7 @@
     'name': 'Control unit',
     'name_by_user': None,
     'serial_number': '12345678',
-    'sw_version': '2.2.0.0',
+    'sw_version': '2.2.2 (Web HMI 2.2.0.0)',
     'via_device_id': None,
   })
 # ---

@@ -84,7 +84,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: KebaKeEnergyConfigEntry)
         manufacturer=MANUFACTURER,
         name=coordinator.name,
         model=coordinator.device_model,
-        sw_version=coordinator.device_hmi_sw_version,
+        sw_version=coordinator.sw_version,
+        hw_version=coordinator.hw_version,
         serial_number=coordinator.device_serial_number,
     )
 

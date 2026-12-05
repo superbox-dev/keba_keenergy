@@ -9,6 +9,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!--start-->
 
+## [1.13.0] - 2026-12-05
+
+### Added
+
+- Added translations for Czech, Danish, Dutch, French, Italian, Latvian, Polish, Romanian, Slovenian and
+  Spanish. ([Issue #106][issue-106])
+- Added the software version, hardware variant, last update and pending alarms to the diagnostics.
+  ([Issue #75][issue-75])
+
+### Changed
+
+- Showed the software version and hardware revision of the control unit on its device.
+  ([Issue #75][issue-75])
+
+### Fixed
+
+- Fixed the missing points of the curve sensors after selecting another curve. ([Issue #114][issue-114])
+
+[issue-75]: https://github.com/superbox-dev/keba_keenergy/issues/75
+[issue-114]: https://github.com/superbox-dev/keba_keenergy/issues/114
+
 ## [1.12.2] - 2026-11-17
 
 ### Added
@@ -594,7 +615,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added the sensors for the outdoor temperature, the operating modes, the heat pump state, temperatures, pressures
   and compressor, and the binary sensor for the heat request.
 
-[Unreleased]: https://github.com/superbox-dev/keba_keenergy/compare/v1.12.0...HEAD
+[Unreleased]: https://github.com/superbox-dev/keba_keenergy/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/superbox-dev/keba_keenergy/compare/v1.12.2...v1.13.0
+[1.12.2]: https://github.com/superbox-dev/keba_keenergy/compare/v1.12.0...v1.12.2
 [1.12.0]: https://github.com/superbox-dev/keba_keenergy/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/superbox-dev/keba_keenergy/compare/v1.10.4...v1.11.0
 [1.10.4]: https://github.com/superbox-dev/keba_keenergy/compare/v1.10.3...v1.10.4

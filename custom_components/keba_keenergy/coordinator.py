@@ -146,6 +146,10 @@ class KebaKeEnergyDataUpdateCoordinator(DataUpdateCoordinator[CoordinatorData]):
         self.device_model: str = ""
         self.device_name: str = ""
         self.device_hmi_sw_version: str = ""
+        self.device_sw_version: str | None = None
+        self.device_order_number: int = 0
+        self.device_revision_number: int = 0
+        self.device_variant_number: int = 0
         self.device_serial_number: str = ""
 
         # The configuration of the control unit, read once on setup.
@@ -192,6 +196,19 @@ class KebaKeEnergyDataUpdateCoordinator(DataUpdateCoordinator[CoordinatorData]):
         return [str(reading.value) for reading in self.data[SectionPrefix.HEAT_PUMP].get("name", [])]
 
     @property
+    def sw_version(self) -> str:
+        """Return the software version of the control unit with the version of the Web HMI."""
+        if self.device_sw_version is None:
+            return f"Web HMI {self.device_hmi_sw_version}"
+
+        return f"{self.device_sw_version} (Web HMI {self.device_hmi_sw_version})"
+
+    @property
+    def hw_version(self) -> str:
+        """Return the hardware revision of the control unit."""
+        return str(self.device_revision_number)
+
+    @property
     def heat_pump_states(self) -> set[HeatPumpState]:
         """Return the states of all heat pumps."""
         return {
@@ -214,6 +231,10 @@ class KebaKeEnergyDataUpdateCoordinator(DataUpdateCoordinator[CoordinatorData]):
         self.device_serial_number = str(device_info["serNo"])
         self.device_name = system_info["name"]
         self.device_hmi_sw_version = hmi_info["name"].replace("KeEnergy.WebHmi_", "")
+        self.device_sw_version = system_info.get("version")
+        self.device_order_number = device_info["orderNo"]
+        self.device_revision_number = device_info["revNo"]
+        self.device_variant_number = device_info["variantNo"]
         self.device_counts = await self._api.get_device_counts()
 
         try:
@@ -541,6 +562,16 @@ class KebaKeEnergyDataUpdateCoordinator(DataUpdateCoordinator[CoordinatorData]):
 
         # The sensors of the curve show the written points without reading them again.
         self.curve_tables = {**self.curve_tables, name: CurveTable(name=name, points=tuple(points))}
+        self.async_update_listeners()
+
+    async def async_read_curve_table_points(self, name: str, /) -> None:
+        """Read the points of a heating or cooling curve that the sensors do not know yet."""
+        if name in self.curve_tables:
+            return
+
+        curve_tables: dict[str, CurveTable] = await _api_call_for_user(self._api.get_curve_tables([name]))
+        # The sensors of the curve show the points of a newly selected curve before the next update.
+        self.curve_tables = {**self.curve_tables, **curve_tables}
         self.async_update_listeners()
 
     async def async_set_away_date_range(self, *, start_timestamp: float, end_timestamp: float) -> None:

@@ -176,7 +176,8 @@ class KebaKeEnergyBaseEntity(KebaKeEnergyCoordinatorEntity[KebaKeEnergyDataUpdat
             identifiers={(DOMAIN, self.device_identifier)},
             model=self.device_model,
             manufacturer=self.device_manufacturer,
-            sw_version=self.coordinator.device_hmi_sw_version if self.is_system_device else None,
+            sw_version=self.coordinator.sw_version if self.is_system_device else None,
+            hw_version=self.coordinator.hw_version if self.is_system_device else None,
             translation_key=self._translation_key,
             translation_placeholders=self._translation_placeholders,
         )

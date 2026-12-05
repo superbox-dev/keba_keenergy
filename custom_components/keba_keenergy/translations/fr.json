@@ -1,0 +1,1064 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "L'appareil est déjà configuré",
+      "already_in_progress": "La configuration est déjà en cours. Veuillez terminer la configuration actuelle avant de recommencer.",
+      "reauth_successful": "La réauthentification a réussi",
+      "reconfigure_successful": "La reconfiguration a réussi",
+      "wrong_account": "Les identifiants fournis ne correspondent pas à cet appareil {name}"
+    },
+    "error": {
+      "cannot_connect": "Échec de la connexion",
+      "invalid_auth": "Authentification non valide",
+      "unknown": "Erreur inattendue"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "auth": {
+        "data": {
+          "password": "Mot de passe",
+          "username": "Nom d'utilisateur"
+        },
+        "data_description": {
+          "password": "Le mot de passe pour vous connecter à votre appareil {name}.",
+          "username": "Le nom d'utilisateur pour vous connecter à votre appareil {name}."
+        },
+        "description": "Veuillez saisir le nom d'utilisateur et le mot de passe."
+      },
+      "discovery_confirm": {
+        "description": "Voulez-vous ajouter {name} ({host}) à Home Assistant ?",
+        "title": "{name} découvert"
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Mot de passe",
+          "username": "Nom d'utilisateur"
+        },
+        "data_description": {
+          "password": "Le mot de passe pour vous connecter à votre appareil {name}.",
+          "username": "Le nom d'utilisateur pour vous connecter à votre appareil {name}."
+        },
+        "description": "Veuillez saisir à nouveau le nom d'utilisateur et le mot de passe."
+      },
+      "user": {
+        "data": {
+          "host": "Hôte",
+          "ssl": "Utilise un certificat SSL"
+        },
+        "data_description": {
+          "host": "Le nom d'hôte ou l'adresse IP de votre appareil {name}.",
+          "ssl": "Activez cette option si la Web HMI n'est accessible que via `https://`."
+        },
+        "description": "Configurez votre appareil {name}."
+      }
+    }
+  },
+  "device": {
+    "buffer_tank": {
+      "name": "Ballon tampon{device_number}"
+    },
+    "control_unit": {
+      "name": "Unité de commande"
+    },
+    "dhw_tank": {
+      "name": "Ballon d'eau chaude{device_number}"
+    },
+    "external_heat_source": {
+      "name": "Source de chaleur externe{device_number}"
+    },
+    "heat_pump": {
+      "name": "Pompe à chaleur{device_number}"
+    },
+    "heating_circuit": {
+      "name": "Circuit de chauffage{device_number}"
+    },
+    "passive_cooling": {
+      "name": "Refroidissement passif{device_number}"
+    },
+    "photovoltaics": {
+      "name": "Photovoltaïque{device_number}"
+    },
+    "solar_circuit": {
+      "name": "Circuit solaire{device_number}"
+    },
+    "switch_valve": {
+      "name": "Vanne d'inversion{device_number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "buffer_tank_cool_request": {
+        "name": "Demande de refroidissement"
+      },
+      "buffer_tank_heat_request": {
+        "name": "Demande de chauffage{counter}"
+      },
+      "dhw_tank_circulation_pump_state": {
+        "name": "Pompe de circulation"
+      },
+      "dhw_tank_heat_request": {
+        "name": "Demande de chauffage{counter}"
+      },
+      "dhw_tank_hot_water_flow": {
+        "name": "Débit d'eau fraîche"
+      },
+      "external_heat_source_consuming_excess_energy": {
+        "name": "Surplus PV"
+      },
+      "external_heat_source_heat_request": {
+        "name": "Demande de chauffage{counter}"
+      },
+      "heat_pump_compressor_failure": {
+        "name": "Compresseur"
+      },
+      "heat_pump_consuming_excess_energy": {
+        "name": "Surplus PV"
+      },
+      "heat_pump_request": {
+        "name": "Demande{counter}"
+      },
+      "heat_pump_source_actuator_failure": {
+        "name": "Actionneur de source"
+      },
+      "heat_pump_source_failure": {
+        "name": "Source"
+      },
+      "heat_pump_source_pressure_failure": {
+        "name": "Pression de la source"
+      },
+      "heat_pump_three_phase_failure": {
+        "name": "Triphasé"
+      },
+      "heat_pump_vfd_failure": {
+        "name": "Variateur de fréquence"
+      },
+      "heating_circuit_pump_state": {
+        "name": "Pompe"
+      },
+      "photovoltaics_excess_energy": {
+        "name": "Surplus PV"
+      },
+      "solar_circuit_heat_request": {
+        "name": "Demande de chauffage{counter}"
+      },
+      "system_remote_maintenance_connected": {
+        "name": "Connexion de maintenance à distance"
+      },
+      "system_remote_maintenance_server_reachable": {
+        "name": "Serveur de maintenance à distance"
+      }
+    },
+    "climate": {
+      "heating_circuit": {
+        "state": {
+          "heat": "Activé"
+        },
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "away": "Absent",
+              "boost": "Fête",
+              "comfort": "Jour",
+              "home": "Planification",
+              "sleep": "Nuit"
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "alarm": {
+        "name": "Alarme",
+        "state_attributes": {
+          "event_type": {
+            "name": "Type d'événement",
+            "state": {
+              "cleared": "Résolue",
+              "raised": "Déclenchée"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "buffer_tank_excess_energy_target_temperature": {
+        "name": "Température cible (surplus PV)"
+      },
+      "buffer_tank_excess_energy_target_temperature_hysteresis": {
+        "name": "Hystérésis de la température cible (surplus PV)"
+      },
+      "buffer_tank_outdoor_temperature_excess_energy_limit": {
+        "name": "Limite de température extérieure (surplus PV)"
+      },
+      "buffer_tank_standby_temperature": {
+        "name": "Température de maintien"
+      },
+      "dhw_tank_excess_energy_target_temperature": {
+        "name": "Température cible (surplus PV)"
+      },
+      "dhw_tank_excess_energy_target_temperature_hysteresis": {
+        "name": "Hystérésis de la température cible (surplus PV)"
+      },
+      "dhw_tank_standby_temperature": {
+        "name": "Température de maintien"
+      },
+      "dhw_tank_target_temperature": {
+        "name": "Température cible{counter}"
+      },
+      "external_heat_source_min_runtime_excess_energy": {
+        "name": "Durée de fonctionnement minimale (surplus PV)"
+      },
+      "heat_pump_compressor_night_speed": {
+        "name": "Limitation de puissance du compresseur (nuit)"
+      },
+      "heating_circuit_cooling_curve_offset": {
+        "name": "Décalage de la courbe de refroidissement"
+      },
+      "heating_circuit_cooling_curve_slope": {
+        "name": "Pente de la courbe de refroidissement"
+      },
+      "heating_circuit_cooling_limit_day": {
+        "name": "Limite de refroidissement (normal)"
+      },
+      "heating_circuit_cooling_limit_night": {
+        "name": "Limite de refroidissement (réduit)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_day": {
+        "name": "Limite de refroidissement (surplus PV, normal)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_night": {
+        "name": "Limite de refroidissement (surplus PV, réduit)"
+      },
+      "heating_circuit_excess_energy_heating_limit_day": {
+        "name": "Limite de chauffage (surplus PV, normal)"
+      },
+      "heating_circuit_excess_energy_heating_limit_night": {
+        "name": "Limite de chauffage (surplus PV, réduit)"
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature": {
+        "name": "Température ambiante cible de refroidissement (surplus PV)"
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature_hysteresis": {
+        "name": "Hystérésis de la température ambiante cible de refroidissement (surplus PV)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature": {
+        "name": "Température ambiante cible (surplus PV)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature_hysteresis": {
+        "name": "Hystérésis de la température ambiante cible (surplus PV)"
+      },
+      "heating_circuit_heating_curve_offset": {
+        "name": "Décalage de la courbe de chauffe"
+      },
+      "heating_circuit_heating_curve_slope": {
+        "name": "Pente de la courbe de chauffe"
+      },
+      "heating_circuit_heating_limit_day": {
+        "name": "Limite de chauffage (normal)"
+      },
+      "heating_circuit_heating_limit_night": {
+        "name": "Limite de chauffage (réduit)"
+      },
+      "heating_circuit_target_room_cooling_temperature_day": {
+        "name": "Température ambiante cible de refroidissement (normal)"
+      },
+      "heating_circuit_target_room_cooling_temperature_night": {
+        "name": "Température ambiante cible de refroidissement (réduit)"
+      },
+      "heating_circuit_target_room_temperature_away": {
+        "name": "Température ambiante cible (absent)"
+      },
+      "heating_circuit_target_room_temperature_day": {
+        "name": "Température ambiante cible (normal)"
+      },
+      "heating_circuit_target_room_temperature_night": {
+        "name": "Température ambiante cible (réduit)"
+      },
+      "heating_circuit_target_room_temperature_offset": {
+        "name": "Décalage de la température ambiante"
+      },
+      "solar_circuit_target_temperature": {
+        "name": "Température cible{counter}"
+      }
+    },
+    "select": {
+      "buffer_tank_operating_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "heat_up": "Montée en température",
+          "off": "Désactivé",
+          "on": "Activé"
+        }
+      },
+      "dhw_tank_operating_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "auto": "Planification",
+          "heat_up": "Montée en température",
+          "off": "Désactivé",
+          "on": "Activé"
+        }
+      },
+      "external_heat_source_operating_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "flue": "Conduit de fumée",
+          "off": "Désactivé",
+          "on": "Activé"
+        }
+      },
+      "heating_circuit_cooling_curve": {
+        "name": "Courbe de refroidissement"
+      },
+      "heating_circuit_heating_curve": {
+        "name": "Courbe de chauffe"
+      },
+      "heating_circuit_operating_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "auto": "Auto",
+          "day": "Jour",
+          "holiday": "Absent",
+          "night": "Nuit",
+          "off": "Désactivé",
+          "party": "Fête"
+        }
+      },
+      "solar_circuit_operating_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "off": "Désactivé",
+          "on": "Activé"
+        }
+      },
+      "system_operating_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "auto": "Automatique",
+          "auto_cool": "Refroidissement",
+          "auto_heat": "Chauffage",
+          "setup": "Configuration",
+          "standby": "En veille",
+          "summer": "Eau chaude uniquement"
+        }
+      }
+    },
+    "sensor": {
+      "buffer_tank_current_bottom_temperature": {
+        "name": "Température en bas"
+      },
+      "buffer_tank_current_top_temperature": {
+        "name": "Température en haut"
+      },
+      "buffer_tank_excess_energy_mode": {
+        "name": "État du surplus PV",
+        "state": {
+          "cooling": "Refroidissement",
+          "heating": "Chauffage",
+          "off": "Désactivé"
+        }
+      },
+      "buffer_tank_excess_energy_target_temperature": {
+        "name": "Température cible (surplus PV)"
+      },
+      "buffer_tank_operating_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "heat_up": "Montée en température",
+          "off": "Désactivé",
+          "on": "Activé"
+        }
+      },
+      "buffer_tank_standby_temperature": {
+        "name": "Température de maintien"
+      },
+      "buffer_tank_target_temperature": {
+        "name": "Température cible{counter}"
+      },
+      "dhw_tank_circulation_return_temperature": {
+        "name": "Température de retour de circulation"
+      },
+      "dhw_tank_current_temperature": {
+        "name": "Température en haut"
+      },
+      "dhw_tank_excess_energy_mode": {
+        "name": "État du surplus PV",
+        "state": {
+          "cooling": "Refroidissement",
+          "heating": "Chauffage",
+          "off": "Désactivé"
+        }
+      },
+      "dhw_tank_excess_energy_target_temperature": {
+        "name": "Température cible (surplus PV)"
+      },
+      "dhw_tank_fresh_water_module_temperature": {
+        "name": "Température de l'eau fraîche"
+      },
+      "dhw_tank_operating_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "auto": "Planification",
+          "heat_up": "Montée en température",
+          "off": "Désactivé",
+          "on": "Activé"
+        }
+      },
+      "dhw_tank_standby_temperature": {
+        "name": "Température de maintien"
+      },
+      "dhw_tank_target_temperature": {
+        "name": "Température cible{counter}"
+      },
+      "external_heat_source_activation_counter": {
+        "name": "Nombre de démarrages"
+      },
+      "external_heat_source_excess_energy_activation_counter": {
+        "name": "Nombre de démarrages (surplus PV)"
+      },
+      "external_heat_source_excess_energy_max_runtime": {
+        "name": "Durée de fonctionnement maximale (surplus PV)"
+      },
+      "external_heat_source_excess_energy_operating_time": {
+        "name": "Heures de fonctionnement (surplus PV)"
+      },
+      "external_heat_source_max_runtime": {
+        "name": "Durée de fonctionnement maximale"
+      },
+      "external_heat_source_operating_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "flue": "Conduit de fumée",
+          "off": "Désactivé",
+          "on": "Activé"
+        }
+      },
+      "external_heat_source_operating_time": {
+        "name": "Heures de fonctionnement"
+      },
+      "external_heat_source_target_temperature": {
+        "name": "Température cible{counter}"
+      },
+      "heat_pump_activation_counter": {
+        "name": "Nombre de démarrages"
+      },
+      "heat_pump_circulation_pump_speed": {
+        "name": "Vitesse de la pompe de circulation"
+      },
+      "heat_pump_compressor": {
+        "name": "Vitesse du compresseur"
+      },
+      "heat_pump_compressor_input_temperature": {
+        "name": "Température d'entrée du compresseur"
+      },
+      "heat_pump_compressor_output_temperature": {
+        "name": "Température de sortie du compresseur"
+      },
+      "heat_pump_compressor_power": {
+        "name": "Puissance électrique"
+      },
+      "heat_pump_condenser_temperature": {
+        "name": "Température de condensation"
+      },
+      "heat_pump_cooling_energy": {
+        "name": "Énergie frigorifique"
+      },
+      "heat_pump_cooling_energy_consumption": {
+        "name": "Énergie électrique de refroidissement"
+      },
+      "heat_pump_cooling_excess_energy_consumption": {
+        "name": "Énergie électrique de refroidissement (surplus PV)"
+      },
+      "heat_pump_cooling_spf": {
+        "name": "SPF de refroidissement"
+      },
+      "heat_pump_cop": {
+        "name": "Coefficient de performance"
+      },
+      "heat_pump_current_overheating": {
+        "name": "Surchauffe"
+      },
+      "heat_pump_excess_energy_activation_counter": {
+        "name": "Nombre de démarrages (surplus PV)"
+      },
+      "heat_pump_excess_energy_consumption": {
+        "name": "Énergie électrique totale (surplus PV)"
+      },
+      "heat_pump_excess_energy_max_runtime": {
+        "name": "Durée de fonctionnement maximale (surplus PV)"
+      },
+      "heat_pump_excess_energy_operating_time": {
+        "name": "Heures de fonctionnement (surplus PV)"
+      },
+      "heat_pump_expansion_valve_position": {
+        "name": "Position du détendeur"
+      },
+      "heat_pump_flow_temperature": {
+        "name": "Température de départ"
+      },
+      "heat_pump_heating_energy": {
+        "name": "Énergie thermique de chauffage"
+      },
+      "heat_pump_heating_energy_consumption": {
+        "name": "Énergie électrique de chauffage"
+      },
+      "heat_pump_heating_excess_energy_consumption": {
+        "name": "Énergie électrique de chauffage (surplus PV)"
+      },
+      "heat_pump_heating_power": {
+        "name": "Puissance de chauffage"
+      },
+      "heat_pump_heating_spf": {
+        "name": "SPF de chauffage"
+      },
+      "heat_pump_high_pressure": {
+        "name": "Haute pression"
+      },
+      "heat_pump_hot_water_energy": {
+        "name": "Énergie thermique d'eau chaude"
+      },
+      "heat_pump_hot_water_energy_consumption": {
+        "name": "Énergie électrique d'eau chaude"
+      },
+      "heat_pump_hot_water_excess_energy_consumption": {
+        "name": "Énergie électrique d'eau chaude (surplus PV)"
+      },
+      "heat_pump_hot_water_power": {
+        "name": "Puissance d'eau chaude"
+      },
+      "heat_pump_hot_water_spf": {
+        "name": "SPF d'eau chaude"
+      },
+      "heat_pump_low_pressure": {
+        "name": "Basse pression"
+      },
+      "heat_pump_max_runtime": {
+        "name": "Durée de fonctionnement maximale"
+      },
+      "heat_pump_operating_time": {
+        "name": "Heures de fonctionnement"
+      },
+      "heat_pump_return_flow_temperature": {
+        "name": "Température de retour"
+      },
+      "heat_pump_source_input_temperature": {
+        "name": "Température d'entrée de la source"
+      },
+      "heat_pump_source_output_temperature": {
+        "name": "Température de sortie de la source"
+      },
+      "heat_pump_source_pump_speed": {
+        "name": "Vitesse du ventilateur/de la pompe de source"
+      },
+      "heat_pump_state": {
+        "name": "État",
+        "state": {
+          "auto_cool": "Refroidissement",
+          "auto_heat": "Chauffage",
+          "defrost": "Dégivrage",
+          "error": "Erreur",
+          "flow": "Pré-fonctionnement",
+          "inflow": "Post-fonctionnement",
+          "pump_down": "Pump down",
+          "shutdown": "Mise à l'arrêt",
+          "source_flush": "Rinçage de la source",
+          "standby": "En veille"
+        }
+      },
+      "heat_pump_substate": {
+        "name": "Sous-état",
+        "state": {
+          "bivalent_lock": "Verrouillage bivalent",
+          "compressor_delay": "Temporisation du compresseur",
+          "compressor_post_run": "Post-fonctionnement du compresseur",
+          "compressor_stop": "Arrêt du compresseur",
+          "counterflow_valve": "Vanne à contre-courant",
+          "defrost": "Dégivrage",
+          "defrost_end": "Fin du dégivrage",
+          "defrost_initialization": "Initialisation du dégivrage",
+          "defrost_monitoring": "Surveillance du dégivrage",
+          "defrost_pre_flow": "Pré-fonctionnement du dégivrage",
+          "defrost_venting": "Ventilateur de dégivrage",
+          "drip": "Égouttage",
+          "electric_defrost": "Dégivrage électrique",
+          "flushing": "Rinçage",
+          "locked": "Verrouillé",
+          "lubrication_pulse": "Impulsion de lubrification",
+          "mixer_open": "Mélangeur ouvert",
+          "none": "-",
+          "oil_preheating": "Préchauffage de l'huile",
+          "open": "Ouverture",
+          "preheat_flow": "Pré-fonctionnement montée en température",
+          "pressure_equalization": "Égalisation de pression",
+          "pump_post_run": "Post-fonctionnement de la pompe",
+          "pump_pre_run": "Pré-fonctionnement de la pompe",
+          "random_delay": "Temporisation aléatoire",
+          "reduced_speed": "Vitesse réduite",
+          "return_flow_off": "Retour désactivé",
+          "snow_detection": "Détection de neige",
+          "switch_heating_cooling": "Commutation chauffage/refroidissement",
+          "wait_for_compressor": "Attente du compresseur",
+          "zone_valve": "Vanne de zone"
+        }
+      },
+      "heat_pump_target_overheating": {
+        "name": "Surchauffe cible"
+      },
+      "heat_pump_total_energy_consumption": {
+        "name": "Énergie électrique totale"
+      },
+      "heat_pump_total_spf": {
+        "name": "SPF total"
+      },
+      "heat_pump_total_thermal_energy": {
+        "name": "Énergie thermique totale"
+      },
+      "heat_pump_vaporizer_temperature": {
+        "name": "Température d'évaporation"
+      },
+      "heating_circuit_cool_request": {
+        "name": "Demande de refroidissement",
+        "state": {
+          "flow_off": "Désactivé (température de retour)",
+          "inflow_off": "Désactivé (température de départ)",
+          "off": "Désactivé",
+          "on": "Activé",
+          "outdoor_off": "Désactivé (température extérieure)",
+          "room_off": "Désactivé (température ambiante)",
+          "temporary_off": "Désactivé (priorité)"
+        }
+      },
+      "heating_circuit_cooling_curve": {
+        "name": "Courbe de refroidissement"
+      },
+      "heating_circuit_cooling_limit_day": {
+        "name": "Limite de refroidissement (normal)"
+      },
+      "heating_circuit_cooling_limit_night": {
+        "name": "Limite de refroidissement (réduit)"
+      },
+      "heating_circuit_dew_point": {
+        "name": "Point de rosée"
+      },
+      "heating_circuit_excess_energy_cooling_limit_day": {
+        "name": "Limite de refroidissement (surplus PV, normal)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_night": {
+        "name": "Limite de refroidissement (surplus PV, réduit)"
+      },
+      "heating_circuit_excess_energy_heating_limit_day": {
+        "name": "Limite de chauffage (surplus PV, normal)"
+      },
+      "heating_circuit_excess_energy_heating_limit_night": {
+        "name": "Limite de chauffage (surplus PV, réduit)"
+      },
+      "heating_circuit_excess_energy_mode": {
+        "name": "État du surplus PV",
+        "state": {
+          "cooling": "Refroidissement",
+          "heating": "Chauffage",
+          "off": "Désactivé"
+        }
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature": {
+        "name": "Température ambiante cible de refroidissement (surplus PV)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature": {
+        "name": "Température ambiante cible (surplus PV)"
+      },
+      "heating_circuit_flow_temperature_setpoint": {
+        "name": "Température de départ cible"
+      },
+      "heating_circuit_heat_request": {
+        "name": "Demande de chauffage",
+        "state": {
+          "flow_off": "Désactivé (température de retour)",
+          "inflow_off": "Désactivé (température de départ)",
+          "off": "Désactivé",
+          "on": "Activé",
+          "outdoor_off": "Désactivé (température extérieure)",
+          "room_off": "Désactivé (température ambiante)",
+          "temporary_off": "Désactivé (priorité)"
+        }
+      },
+      "heating_circuit_heating_curve": {
+        "name": "Courbe de chauffe"
+      },
+      "heating_circuit_heating_limit_day": {
+        "name": "Limite de chauffage (normal)"
+      },
+      "heating_circuit_heating_limit_night": {
+        "name": "Limite de chauffage (réduit)"
+      },
+      "heating_circuit_mixer_flow_temperature": {
+        "name": "Température de départ (mélangeur)"
+      },
+      "heating_circuit_mixer_position": {
+        "name": "Mélangeur",
+        "state": {
+          "closed": "Fermé",
+          "off": "Désactivé",
+          "open": "Ouvert"
+        }
+      },
+      "heating_circuit_mixer_return_flow_temperature": {
+        "name": "Température de retour (mélangeur)"
+      },
+      "heating_circuit_operating_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "auto": "Auto",
+          "day": "Jour",
+          "external": "Externe",
+          "holiday": "Absent",
+          "night": "Nuit",
+          "off": "Désactivé",
+          "party": "Fête",
+          "room_control": "Régulation ambiante"
+        }
+      },
+      "heating_circuit_pump_speed": {
+        "name": "Vitesse de la pompe"
+      },
+      "heating_circuit_return_flow_temperature": {
+        "name": "Température de retour"
+      },
+      "heating_circuit_room_humidity": {
+        "name": "Humidité ambiante"
+      },
+      "heating_circuit_room_temperature": {
+        "name": "Température ambiante"
+      },
+      "heating_circuit_selected_target_room_temperature": {
+        "name": "Température ambiante cible (sélectionnée)"
+      },
+      "heating_circuit_target_room_cooling_temperature_day": {
+        "name": "Température ambiante cible de refroidissement (normal)"
+      },
+      "heating_circuit_target_room_cooling_temperature_night": {
+        "name": "Température ambiante cible de refroidissement (réduit)"
+      },
+      "heating_circuit_target_room_temperature": {
+        "name": "Température ambiante cible"
+      },
+      "heating_circuit_target_room_temperature_away": {
+        "name": "Température ambiante cible (absent)"
+      },
+      "heating_circuit_target_room_temperature_day": {
+        "name": "Température ambiante cible (normal)"
+      },
+      "heating_circuit_target_room_temperature_night": {
+        "name": "Température ambiante cible (réduit)"
+      },
+      "heating_circuit_target_room_temperature_offset": {
+        "name": "Décalage de la température ambiante"
+      },
+      "passive_cooling_circulation_pump_speed": {
+        "name": "Vitesse de la pompe de circulation"
+      },
+      "passive_cooling_mixer_flow_temperature": {
+        "name": "Température de départ (mélangeur)"
+      },
+      "passive_cooling_mixer_position": {
+        "name": "Mélangeur",
+        "state": {
+          "closed": "Fermé",
+          "off": "Désactivé",
+          "open": "Ouvert"
+        }
+      },
+      "passive_cooling_mixer_target_temperature": {
+        "name": "Température cible (mélangeur)"
+      },
+      "passive_cooling_temperature": {
+        "name": "Température"
+      },
+      "passive_cooling_valve_position": {
+        "name": "Position de la vanne d'inversion",
+        "state": {
+          "closed": "Position 2",
+          "neutral": "Neutre",
+          "open": "Position 1"
+        }
+      },
+      "pending_alarms": {
+        "name": "Alarmes en attente",
+        "state_attributes": {
+          "alarms": {
+            "name": "Alarmes"
+          }
+        }
+      },
+      "photovoltaics_daily_energy": {
+        "name": "Énergie excédentaire (aujourd'hui)"
+      },
+      "photovoltaics_excess_power": {
+        "name": "Puissance excédentaire"
+      },
+      "photovoltaics_total_energy": {
+        "name": "Énergie excédentaire"
+      },
+      "solar_circuit_actual_power": {
+        "name": "Puissance"
+      },
+      "solar_circuit_consumer_temperature": {
+        "name": "Température du consommateur{counter}"
+      },
+      "solar_circuit_daily_energy": {
+        "name": "Énergie thermique (aujourd'hui)"
+      },
+      "solar_circuit_energy": {
+        "name": "Énergie thermique"
+      },
+      "solar_circuit_operating_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "off": "Désactivé",
+          "on": "Activé"
+        }
+      },
+      "solar_circuit_pump_1": {
+        "name": "Vitesse de la pompe 1"
+      },
+      "solar_circuit_pump_2": {
+        "name": "Vitesse de la pompe 2"
+      },
+      "solar_circuit_source_temperature": {
+        "name": "Température du capteur"
+      },
+      "solar_circuit_target_temperature": {
+        "name": "Température cible{counter}"
+      },
+      "switch_valve_position": {
+        "name": "Position",
+        "state": {
+          "closed": "Position 2",
+          "neutral": "Neutre",
+          "open": "Position 1"
+        }
+      },
+      "system_control_cpu_usage": {
+        "name": "Utilisation du processeur de la commande"
+      },
+      "system_cpu_usage": {
+        "name": "Utilisation du processeur"
+      },
+      "system_flash_erase_counter": {
+        "name": "Compteur d'effacements de la mémoire flash"
+      },
+      "system_free_ram": {
+        "name": "RAM libre"
+      },
+      "system_operating_mode": {
+        "name": "Mode de fonctionnement",
+        "state": {
+          "auto": "Automatique",
+          "auto_cool": "Refroidissement",
+          "auto_heat": "Chauffage",
+          "setup": "Configuration",
+          "standby": "En veille",
+          "summer": "Eau chaude uniquement"
+        }
+      },
+      "system_outdoor_temperature": {
+        "name": "Température extérieure"
+      },
+      "system_ram_usage": {
+        "name": "Mémoire temporaire utilisée"
+      },
+      "system_webserver_cpu_usage": {
+        "name": "Utilisation du processeur du WebServer"
+      },
+      "system_webview_cpu_usage": {
+        "name": "Utilisation du processeur du WebView"
+      },
+      "weekly_write_count": {
+        "name": "Écritures cette semaine",
+        "state_attributes": {
+          "writes": {
+            "name": "Écritures par valeur"
+          }
+        }
+      }
+    },
+    "switch": {
+      "buffer_tank_use_excess_energy": {
+        "name": "Utiliser le surplus PV"
+      },
+      "dhw_tank_use_excess_energy": {
+        "name": "Utiliser le surplus PV"
+      },
+      "external_heat_source_use_excess_energy": {
+        "name": "Utiliser le surplus PV"
+      },
+      "heat_pump_compressor_use_night_speed": {
+        "name": "Utiliser la limitation de puissance du compresseur (nuit)"
+      },
+      "heating_circuit_use_cooling_curve": {
+        "name": "Utiliser la table de la courbe de refroidissement"
+      },
+      "heating_circuit_use_excess_energy": {
+        "name": "Utiliser le surplus PV"
+      },
+      "heating_circuit_use_heating_curve": {
+        "name": "Utiliser la table de la courbe de chauffe"
+      },
+      "solar_circuit_priority_1_before_2": {
+        "name": "Priorité 1 avant 2"
+      },
+      "system_modbus_active": {
+        "name": "Serveur Modbus"
+      },
+      "system_remote_maintenance_active": {
+        "name": "Maintenance à distance"
+      }
+    },
+    "water_heater": {
+      "buffer_tank": {
+        "state": {
+          "heat_pump": "Activé",
+          "off": "Désactivé",
+          "performance": "Montée en température"
+        }
+      },
+      "dhw_tank": {
+        "state": {
+          "eco": "Planification",
+          "heat_pump": "Activé",
+          "off": "Désactivé",
+          "performance": "Montée en température"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "authentication_error": {
+      "message": "Échec de l'authentification. Veuillez vérifier vos identifiants."
+    },
+    "cannot_find_curve": {
+      "message": "Courbe « {curve} » introuvable."
+    },
+    "communication_error": {
+      "message": "Une erreur s'est produite lors de la communication avec l'API : {error}"
+    },
+    "duplicate_outdoor_temperature_values": {
+      "message": "Valeurs de température extérieure en double trouvées."
+    },
+    "end_date_smaller_than_start_date": {
+      "message": "La date de fin ne doit pas être antérieure à la date de début."
+    },
+    "invalid_config_entry": {
+      "message": "Intégration fournie non valide. Reçu {config_entry_id}."
+    },
+    "invalid_time_zone": {
+      "message": "L'unité de commande a un fuseau horaire non valide : {time_zone}."
+    },
+    "unloaded_config_entry": {
+      "message": "Intégration fournie non valide. {config_entry_id} n'est pas chargée."
+    }
+  },
+  "issues": {
+    "alarm": {
+      "description": "L'alarme {number} est en attente sur {name} depuis {time} :\n\n> {long_text}\n\nLe texte de l'alarme provient de l'unité de commande. Ce problème est supprimé dès que l'alarme n'est plus en attente.",
+      "title": "{name} : {short_text}"
+    },
+    "alarm_acknowledgeable": {
+      "description": "L'alarme {number} est en attente sur {name} depuis {time} :\n\n> {long_text}\n\nLe texte de l'alarme provient de l'unité de commande. Ce problème est supprimé dès que l'alarme n'est plus en attente.\n\nAcquittez l'alarme sur l'unité de commande (écran ou Web HMI).",
+      "title": "{name} : {short_text}"
+    },
+    "frequent_flash_writes": {
+      "description": "Plus de {limit} écritures ont été effectuées sur {name} cette semaine.\n\nDes écritures très fréquentes (par exemple causées par des automatisations) peuvent réduire la durée de vie de la mémoire flash de l'appareil. Le capteur « Écritures cette semaine » indique quelles valeurs ont été écrites et combien de fois.",
+      "title": "Écritures fréquentes détectées"
+    }
+  },
+  "options": {
+    "abort": {
+      "options_not_ready": "Intégration pas entièrement chargée"
+    },
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Intervalle d'analyse"
+        },
+        "data_description": {
+          "scan_interval": "Temps entre deux mises à jour"
+        },
+        "sections": {
+          "display": {
+            "data": {
+              "mixer_position_percent": "Position du mélangeur en pourcentage"
+            },
+            "data_description": {
+              "mixer_position_percent": "Affiche la position du mélangeur en pourcentage au lieu de ouvert, désactivé ou fermé"
+            },
+            "name": "Affichage"
+          },
+          "update_multipliers": {
+            "data": {
+              "scan_interval_tick_buffer_tank": "Ballon tampon",
+              "scan_interval_tick_external_heat_source": "Source de chaleur externe",
+              "scan_interval_tick_heat_circuit": "Circuit de chauffage",
+              "scan_interval_tick_heat_pump": "Pompe à chaleur",
+              "scan_interval_tick_hot_water_tank": "Ballon d'eau chaude",
+              "scan_interval_tick_photovoltaics": "Photovoltaïque",
+              "scan_interval_tick_solar_circuit": "Circuit solaire",
+              "scan_interval_tick_switch_valve": "Vanne d'inversion",
+              "scan_interval_tick_system": "Unité de commande"
+            },
+            "data_description": {
+              "scan_interval_tick_buffer_tank": "Met à jour les valeurs des ballons tampons seulement tous les n intervalles d'analyse",
+              "scan_interval_tick_external_heat_source": "Met à jour les valeurs des sources de chaleur externes seulement tous les n intervalles d'analyse",
+              "scan_interval_tick_heat_circuit": "Met à jour les valeurs des circuits de chauffage seulement tous les n intervalles d'analyse",
+              "scan_interval_tick_heat_pump": "Met à jour les valeurs des pompes à chaleur seulement tous les n intervalles d'analyse",
+              "scan_interval_tick_hot_water_tank": "Met à jour les valeurs des ballons d'eau chaude seulement tous les n intervalles d'analyse",
+              "scan_interval_tick_photovoltaics": "Met à jour les valeurs de l'installation photovoltaïque seulement tous les n intervalles d'analyse",
+              "scan_interval_tick_solar_circuit": "Met à jour les valeurs des circuits solaires seulement tous les n intervalles d'analyse",
+              "scan_interval_tick_switch_valve": "Met à jour les valeurs des vannes d'inversion seulement tous les n intervalles d'analyse",
+              "scan_interval_tick_system": "Met à jour les valeurs de l'unité de commande seulement tous les n intervalles d'analyse"
+            },
+            "description": "Met à jour les valeurs d'un type d'appareil seulement tous les n intervalles d'analyse",
+            "name": "Multiplicateurs de mise à jour"
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "set_away_date_range": {
+      "description": "Définit les dates de début et de fin de la période d'absence.",
+      "fields": {
+        "config_entry": {
+          "description": "L'intégration à utiliser pour cette action.",
+          "name": "Intégration"
+        },
+        "end_date": {
+          "description": "Date de fin de la période d'absence.",
+          "name": "Date de fin"
+        },
+        "start_date": {
+          "description": "Date de début de la période d'absence.",
+          "name": "Date de début"
+        }
+      },
+      "name": "Définir la période d'absence"
+    },
+    "set_heating_curve_points": {
+      "description": "Définit les points d'une courbe de chauffe ou de refroidissement.",
+      "fields": {
+        "config_entry": {
+          "description": "L'intégration à utiliser pour cette action.",
+          "name": "Intégration"
+        },
+        "heating_curve": {
+          "description": "p. ex. HC 1, HC 2, HC FBH, HC HK",
+          "name": "Courbe"
+        },
+        "points": {
+          "description": "Liste des points de la courbe, chacun avec une température extérieure et la température de départ correspondante.",
+          "name": "Points"
+        }
+      },
+      "name": "Définir les points de la courbe"
+    }
+  }
+}

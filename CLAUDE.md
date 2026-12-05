@@ -39,6 +39,7 @@ Before finishing a change, run `ruff format`, `lint.sh` and `pytest`, in this or
 - Module-level constants with `Final` (`NAME: Final = ...`)
 - Comments as complete sentences with a trailing period
   - planned cleanups as `# TODO: …`, without author or issue link
+- US English everywhere (names, docstrings, comments, docs, changelog), e.g. `behavior`
 - `TypedDict` only for JSON data from or to the Web HMI (optional keys as `NotRequired`), `NamedTuple` only for
   small values that are unpacked (points, pairs), otherwise `@dataclass(frozen=True, kw_only=True)`, mutable only
   when needed
@@ -48,7 +49,7 @@ Before finishing a change, run `ruff format`, `lint.sh` and `pytest`, in this or
 - Parameters: options keyword-only (after `*`), `/` only for `_`-prefixed helpers
 - Credentials, tokens and serial numbers never in log or exception messages, dumps of device or portal data only
   redacted (`async_redact_data(data, TO_REDACT)`)
-- New texts in `strings.json`, `translations/en.json` and `translations/de.json`, keys sorted
+- New texts in `strings.json` and every file of `translations/`, keys sorted
 - Entity names (EN / DE), Home Assistant adds the device name
   - readable `keba_keenergy_api` 3.0 endpoint name, no device name, unit or state
     (`RETURN_TEMPERATURE`: `Return temperature` / `Rücklauftemperatur`)
@@ -79,14 +80,9 @@ Before finishing a change, run `ruff format`, `lint.sh` and `pytest`, in this or
   most one line per update
 - Every file follows `.editorconfig`, whether a linter checks it or not
 - Style rules apply to new and changed code, existing code only adapted when asked
-- Every `.py` file starts with (after the shebang of an executable script, update the end year when editing a
-  file, a single year while it equals the start year):
-
-  ```python
-  # Copyright 2025-<current year> Michael Hacker
-  # SPDX-License-Identifier: Apache-2.0
-  ```
-
+- Every `.py` file starts with the lines `# Copyright 2025-<current year> Michael Hacker` and
+  `# SPDX-License-Identifier: Apache-2.0` (after the shebang of an executable script)
+  - update the end year when editing a file, a single year while it equals the start year
 - No inline lint/type suppressions, no new ones in the config, no `# pragma: no cover`, fix or test the code
   - only exception: `# noqa: ARG00x` in required signatures
 - No real credentials, serial numbers or IP addresses, use the fake data in `tests/fixtures/`
@@ -155,11 +151,14 @@ Before finishing a change, run `ruff format`, `lint.sh` and `pytest`, in this or
 - `entity-category`: `EntityCategory.DIAGNOSTIC` for diagnostic entities
 - `entity-disabled-by-default`: `entity_registry_enabled_default=False` for redundant or derived entities, entities
   only for diagnosis or service, or entities only useful for rare setups
+- `diagnostics`: new credentials, serial numbers or other identifying fields go into `TO_REDACT`
 - `log-when-unavailable`: failed updates raise `UpdateFailed`, the coordinator logs the outage once
 - `parallel-updates`: every platform sets `PARALLEL_UPDATES`
 - `stale-devices`: device identifiers always come from `coordinator.device_identifier()`, otherwise devices with
   entities are removed
 - The coordinator gets `config_entry` explicitly
+- Large or growing attributes go into `_unrecorded_attributes`
+- Repeated warnings are logged once until the cause is gone
 - The options flow aborts while the integration is not loaded (`options_not_ready`), it needs the detected devices
 
 ## Documentation

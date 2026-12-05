@@ -32,6 +32,7 @@ async def async_get_config_entry_diagnostics(
     """Return the diagnostics of a config entry."""
     data_coordinator: KebaKeEnergyDataUpdateCoordinator = entry.runtime_data.data_coordinator
     remote_access_coordinator: KebaKeEnergyRemoteAccessCoordinator = entry.runtime_data.remote_access_coordinator
+    last_exception: BaseException | None = data_coordinator.last_exception
 
     return async_redact_data(
         {
@@ -45,8 +46,21 @@ async def async_get_config_entry_diagnostics(
                 "model": data_coordinator.device_model,
                 "name": data_coordinator.device_name,
                 "hmi_sw_version": data_coordinator.device_hmi_sw_version,
+                "sw_version": data_coordinator.device_sw_version,
+                "order_number": data_coordinator.device_order_number,
+                "revision_number": data_coordinator.device_revision_number,
+                "variant_number": data_coordinator.device_variant_number,
                 "serial_number": data_coordinator.device_serial_number,
             },
+            "last_update": {
+                "success": data_coordinator.last_update_success,
+                # Only the types, the messages of the errors can contain the host.
+                "exception": _type_name(last_exception),
+                "cause": _type_name(None if last_exception is None else last_exception.__cause__),
+            },
+            "pending_alarms": [
+                {**asdict(alarm), "priority": alarm.priority.name} for alarm in data_coordinator.alarms.pending_alarms
+            ],
             "device_counts": asdict(data_coordinator.device_counts) if data_coordinator.device_counts else None,
             "curve_names": data_coordinator.curve_names,
             "weekly_write_count": data_coordinator.write_counter.weekly_count,
@@ -57,6 +71,11 @@ async def async_get_config_entry_diagnostics(
         },
         TO_REDACT,
     )
+
+
+def _type_name(error: BaseException | None, /) -> str | None:
+    """Return the type name of the error."""
+    return None if error is None else type(error).__name__
 
 
 def _dump(data: CoordinatorData, /) -> ReadingsDump:

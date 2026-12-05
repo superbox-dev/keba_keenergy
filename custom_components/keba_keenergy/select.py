@@ -147,6 +147,11 @@ class KebaKeEnergyCurveSelectEntity(KebaKeEnergySelectEntity):
         """Return the names of the curves, read with every update of the heating circuits."""
         return list(self.coordinator.curve_names)
 
+    async def async_select_option(self, option: str) -> None:
+        """Select a curve, the sensors of the curve show its points at once."""
+        await super().async_select_option(option)
+        await self.coordinator.async_read_curve_table_points(option)
+
 
 SELECT_TYPES: Final[dict[SectionPrefix, tuple[KebaKeEnergySelectEntityDescription, ...]]] = {
     SectionPrefix.SYSTEM: (

@@ -1,0 +1,1064 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Apparaat is al geconfigureerd",
+      "already_in_progress": "Dit wordt momenteel al geconfigureerd. Rond de huidige configuratie eerst af voordat je opnieuw begint.",
+      "reauth_successful": "Herauthenticatie geslaagd",
+      "reconfigure_successful": "Opnieuw configureren is gelukt",
+      "wrong_account": "De opgegeven inloggegevens passen niet bij dit {name}-apparaat"
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken",
+      "invalid_auth": "Ongeldige authenticatie",
+      "unknown": "Onverwachte fout"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "auth": {
+        "data": {
+          "password": "Wachtwoord",
+          "username": "Gebruikersnaam"
+        },
+        "data_description": {
+          "password": "Het wachtwoord om in te loggen op je {name}-apparaat.",
+          "username": "De gebruikersnaam om in te loggen op je {name}-apparaat."
+        },
+        "description": "Voer de gebruikersnaam en het wachtwoord in."
+      },
+      "discovery_confirm": {
+        "description": "Wil je {name} ({host}) toevoegen aan Home Assistant?",
+        "title": "{name} ontdekt"
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Wachtwoord",
+          "username": "Gebruikersnaam"
+        },
+        "data_description": {
+          "password": "Het wachtwoord om in te loggen op je {name}-apparaat.",
+          "username": "De gebruikersnaam om in te loggen op je {name}-apparaat."
+        },
+        "description": "Voer de gebruikersnaam en het wachtwoord opnieuw in."
+      },
+      "user": {
+        "data": {
+          "host": "Host",
+          "ssl": "Maakt gebruik van een SSL-certificaat"
+        },
+        "data_description": {
+          "host": "De hostnaam of het IP-adres van je {name}-apparaat.",
+          "ssl": "Schakel dit in als de Web HMI alleen via `https://` bereikbaar is."
+        },
+        "description": "Configureer je {name}-apparaat."
+      }
+    }
+  },
+  "device": {
+    "buffer_tank": {
+      "name": "Buffervat{device_number}"
+    },
+    "control_unit": {
+      "name": "Bedieningseenheid"
+    },
+    "dhw_tank": {
+      "name": "Warmwaterboiler{device_number}"
+    },
+    "external_heat_source": {
+      "name": "Externe warmtebron{device_number}"
+    },
+    "heat_pump": {
+      "name": "Warmtepomp{device_number}"
+    },
+    "heating_circuit": {
+      "name": "Verwarmingscircuit{device_number}"
+    },
+    "passive_cooling": {
+      "name": "Passieve koeling{device_number}"
+    },
+    "photovoltaics": {
+      "name": "Fotovoltaïek{device_number}"
+    },
+    "solar_circuit": {
+      "name": "Zonnecircuit{device_number}"
+    },
+    "switch_valve": {
+      "name": "Omschakelklep{device_number}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "buffer_tank_cool_request": {
+        "name": "Koelvraag"
+      },
+      "buffer_tank_heat_request": {
+        "name": "Warmtevraag{counter}"
+      },
+      "dhw_tank_circulation_pump_state": {
+        "name": "Circulatiepomp"
+      },
+      "dhw_tank_heat_request": {
+        "name": "Warmtevraag{counter}"
+      },
+      "dhw_tank_hot_water_flow": {
+        "name": "Doorstroming vers water"
+      },
+      "external_heat_source_consuming_excess_energy": {
+        "name": "PV-overschot"
+      },
+      "external_heat_source_heat_request": {
+        "name": "Warmtevraag{counter}"
+      },
+      "heat_pump_compressor_failure": {
+        "name": "Compressor"
+      },
+      "heat_pump_consuming_excess_energy": {
+        "name": "PV-overschot"
+      },
+      "heat_pump_request": {
+        "name": "Vraag{counter}"
+      },
+      "heat_pump_source_actuator_failure": {
+        "name": "Bronactuator"
+      },
+      "heat_pump_source_failure": {
+        "name": "Bron"
+      },
+      "heat_pump_source_pressure_failure": {
+        "name": "Brondruk"
+      },
+      "heat_pump_three_phase_failure": {
+        "name": "Driefasig"
+      },
+      "heat_pump_vfd_failure": {
+        "name": "Frequentieomvormer"
+      },
+      "heating_circuit_pump_state": {
+        "name": "Pomp"
+      },
+      "photovoltaics_excess_energy": {
+        "name": "PV-overschot"
+      },
+      "solar_circuit_heat_request": {
+        "name": "Warmtevraag{counter}"
+      },
+      "system_remote_maintenance_connected": {
+        "name": "Verbinding onderhoud op afstand"
+      },
+      "system_remote_maintenance_server_reachable": {
+        "name": "Server onderhoud op afstand"
+      }
+    },
+    "climate": {
+      "heating_circuit": {
+        "state": {
+          "heat": "Aan"
+        },
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "away": "Afwezig",
+              "boost": "Feest",
+              "comfort": "Dag",
+              "home": "Schema",
+              "sleep": "Nacht"
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "alarm": {
+        "name": "Alarm",
+        "state_attributes": {
+          "event_type": {
+            "name": "Gebeurtenistype",
+            "state": {
+              "cleared": "Opgelost",
+              "raised": "Geactiveerd"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "buffer_tank_excess_energy_target_temperature": {
+        "name": "Doeltemperatuur (PV-overschot)"
+      },
+      "buffer_tank_excess_energy_target_temperature_hysteresis": {
+        "name": "Hysterese doeltemperatuur (PV-overschot)"
+      },
+      "buffer_tank_outdoor_temperature_excess_energy_limit": {
+        "name": "Grens buitentemperatuur (PV-overschot)"
+      },
+      "buffer_tank_standby_temperature": {
+        "name": "Steuntemperatuur"
+      },
+      "dhw_tank_excess_energy_target_temperature": {
+        "name": "Doeltemperatuur (PV-overschot)"
+      },
+      "dhw_tank_excess_energy_target_temperature_hysteresis": {
+        "name": "Hysterese doeltemperatuur (PV-overschot)"
+      },
+      "dhw_tank_standby_temperature": {
+        "name": "Steuntemperatuur"
+      },
+      "dhw_tank_target_temperature": {
+        "name": "Doeltemperatuur{counter}"
+      },
+      "external_heat_source_min_runtime_excess_energy": {
+        "name": "Minimale looptijd (PV-overschot)"
+      },
+      "heat_pump_compressor_night_speed": {
+        "name": "Vermogensbegrenzing compressor (nacht)"
+      },
+      "heating_circuit_cooling_curve_offset": {
+        "name": "Offset koelcurve"
+      },
+      "heating_circuit_cooling_curve_slope": {
+        "name": "Helling koelcurve"
+      },
+      "heating_circuit_cooling_limit_day": {
+        "name": "Koelgrens (normaal)"
+      },
+      "heating_circuit_cooling_limit_night": {
+        "name": "Koelgrens (verlaagd)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_day": {
+        "name": "Koelgrens (PV-overschot, normaal)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_night": {
+        "name": "Koelgrens (PV-overschot, verlaagd)"
+      },
+      "heating_circuit_excess_energy_heating_limit_day": {
+        "name": "Verwarmingsgrens (PV-overschot, normaal)"
+      },
+      "heating_circuit_excess_energy_heating_limit_night": {
+        "name": "Verwarmingsgrens (PV-overschot, verlaagd)"
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature": {
+        "name": "Doelkamertemperatuur koelen (PV-overschot)"
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature_hysteresis": {
+        "name": "Hysterese doelkamertemperatuur koelen (PV-overschot)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature": {
+        "name": "Doelkamertemperatuur (PV-overschot)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature_hysteresis": {
+        "name": "Hysterese doelkamertemperatuur (PV-overschot)"
+      },
+      "heating_circuit_heating_curve_offset": {
+        "name": "Offset stooklijn"
+      },
+      "heating_circuit_heating_curve_slope": {
+        "name": "Helling stooklijn"
+      },
+      "heating_circuit_heating_limit_day": {
+        "name": "Verwarmingsgrens (normaal)"
+      },
+      "heating_circuit_heating_limit_night": {
+        "name": "Verwarmingsgrens (verlaagd)"
+      },
+      "heating_circuit_target_room_cooling_temperature_day": {
+        "name": "Doelkamertemperatuur koelen (normaal)"
+      },
+      "heating_circuit_target_room_cooling_temperature_night": {
+        "name": "Doelkamertemperatuur koelen (verlaagd)"
+      },
+      "heating_circuit_target_room_temperature_away": {
+        "name": "Doelkamertemperatuur (afwezig)"
+      },
+      "heating_circuit_target_room_temperature_day": {
+        "name": "Doelkamertemperatuur (normaal)"
+      },
+      "heating_circuit_target_room_temperature_night": {
+        "name": "Doelkamertemperatuur (verlaagd)"
+      },
+      "heating_circuit_target_room_temperature_offset": {
+        "name": "Offset kamertemperatuur"
+      },
+      "solar_circuit_target_temperature": {
+        "name": "Doeltemperatuur{counter}"
+      }
+    },
+    "select": {
+      "buffer_tank_operating_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "heat_up": "Opwarmen",
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "dhw_tank_operating_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "auto": "Schema",
+          "heat_up": "Opwarmen",
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "external_heat_source_operating_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "flue": "Rookkanaal",
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "heating_circuit_cooling_curve": {
+        "name": "Koelcurve"
+      },
+      "heating_circuit_heating_curve": {
+        "name": "Stooklijn"
+      },
+      "heating_circuit_operating_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "auto": "Automatisch",
+          "day": "Dag",
+          "holiday": "Afwezig",
+          "night": "Nacht",
+          "off": "Uit",
+          "party": "Feest"
+        }
+      },
+      "solar_circuit_operating_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "system_operating_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "auto": "Automatisch",
+          "auto_cool": "Koelen",
+          "auto_heat": "Verwarmen",
+          "setup": "Instellen",
+          "standby": "Stand-by",
+          "summer": "Alleen warm water"
+        }
+      }
+    },
+    "sensor": {
+      "buffer_tank_current_bottom_temperature": {
+        "name": "Temperatuur onder"
+      },
+      "buffer_tank_current_top_temperature": {
+        "name": "Temperatuur boven"
+      },
+      "buffer_tank_excess_energy_mode": {
+        "name": "Status PV-overschot",
+        "state": {
+          "cooling": "Koelen",
+          "heating": "Verwarmen",
+          "off": "Uit"
+        }
+      },
+      "buffer_tank_excess_energy_target_temperature": {
+        "name": "Doeltemperatuur (PV-overschot)"
+      },
+      "buffer_tank_operating_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "heat_up": "Opwarmen",
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "buffer_tank_standby_temperature": {
+        "name": "Steuntemperatuur"
+      },
+      "buffer_tank_target_temperature": {
+        "name": "Doeltemperatuur{counter}"
+      },
+      "dhw_tank_circulation_return_temperature": {
+        "name": "Retourtemperatuur circulatie"
+      },
+      "dhw_tank_current_temperature": {
+        "name": "Temperatuur boven"
+      },
+      "dhw_tank_excess_energy_mode": {
+        "name": "Status PV-overschot",
+        "state": {
+          "cooling": "Koelen",
+          "heating": "Verwarmen",
+          "off": "Uit"
+        }
+      },
+      "dhw_tank_excess_energy_target_temperature": {
+        "name": "Doeltemperatuur (PV-overschot)"
+      },
+      "dhw_tank_fresh_water_module_temperature": {
+        "name": "Temperatuur vers water"
+      },
+      "dhw_tank_operating_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "auto": "Schema",
+          "heat_up": "Opwarmen",
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "dhw_tank_standby_temperature": {
+        "name": "Steuntemperatuur"
+      },
+      "dhw_tank_target_temperature": {
+        "name": "Doeltemperatuur{counter}"
+      },
+      "external_heat_source_activation_counter": {
+        "name": "Aantal starts"
+      },
+      "external_heat_source_excess_energy_activation_counter": {
+        "name": "Aantal starts (PV-overschot)"
+      },
+      "external_heat_source_excess_energy_max_runtime": {
+        "name": "Maximale looptijd (PV-overschot)"
+      },
+      "external_heat_source_excess_energy_operating_time": {
+        "name": "Bedrijfsuren (PV-overschot)"
+      },
+      "external_heat_source_max_runtime": {
+        "name": "Maximale looptijd"
+      },
+      "external_heat_source_operating_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "flue": "Rookkanaal",
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "external_heat_source_operating_time": {
+        "name": "Bedrijfsuren"
+      },
+      "external_heat_source_target_temperature": {
+        "name": "Doeltemperatuur{counter}"
+      },
+      "heat_pump_activation_counter": {
+        "name": "Aantal starts"
+      },
+      "heat_pump_circulation_pump_speed": {
+        "name": "Toerental circulatiepomp"
+      },
+      "heat_pump_compressor": {
+        "name": "Toerental compressor"
+      },
+      "heat_pump_compressor_input_temperature": {
+        "name": "Inlaattemperatuur compressor"
+      },
+      "heat_pump_compressor_output_temperature": {
+        "name": "Uitlaattemperatuur compressor"
+      },
+      "heat_pump_compressor_power": {
+        "name": "Elektrisch vermogen"
+      },
+      "heat_pump_condenser_temperature": {
+        "name": "Condensatietemperatuur"
+      },
+      "heat_pump_cooling_energy": {
+        "name": "Koelenergie"
+      },
+      "heat_pump_cooling_energy_consumption": {
+        "name": "Elektrische energie koelen"
+      },
+      "heat_pump_cooling_excess_energy_consumption": {
+        "name": "Elektrische energie koelen (PV-overschot)"
+      },
+      "heat_pump_cooling_spf": {
+        "name": "SPF koelen"
+      },
+      "heat_pump_cop": {
+        "name": "Prestatiecoëfficiënt"
+      },
+      "heat_pump_current_overheating": {
+        "name": "Oververhitting"
+      },
+      "heat_pump_excess_energy_activation_counter": {
+        "name": "Aantal starts (PV-overschot)"
+      },
+      "heat_pump_excess_energy_consumption": {
+        "name": "Totale elektrische energie (PV-overschot)"
+      },
+      "heat_pump_excess_energy_max_runtime": {
+        "name": "Maximale looptijd (PV-overschot)"
+      },
+      "heat_pump_excess_energy_operating_time": {
+        "name": "Bedrijfsuren (PV-overschot)"
+      },
+      "heat_pump_expansion_valve_position": {
+        "name": "Positie expansieventiel"
+      },
+      "heat_pump_flow_temperature": {
+        "name": "Aanvoertemperatuur"
+      },
+      "heat_pump_heating_energy": {
+        "name": "Warmte-energie verwarmen"
+      },
+      "heat_pump_heating_energy_consumption": {
+        "name": "Elektrische energie verwarmen"
+      },
+      "heat_pump_heating_excess_energy_consumption": {
+        "name": "Elektrische energie verwarmen (PV-overschot)"
+      },
+      "heat_pump_heating_power": {
+        "name": "Vermogen verwarmen"
+      },
+      "heat_pump_heating_spf": {
+        "name": "SPF verwarmen"
+      },
+      "heat_pump_high_pressure": {
+        "name": "Hoge druk"
+      },
+      "heat_pump_hot_water_energy": {
+        "name": "Warmte-energie warm water"
+      },
+      "heat_pump_hot_water_energy_consumption": {
+        "name": "Elektrische energie warm water"
+      },
+      "heat_pump_hot_water_excess_energy_consumption": {
+        "name": "Elektrische energie warm water (PV-overschot)"
+      },
+      "heat_pump_hot_water_power": {
+        "name": "Vermogen warm water"
+      },
+      "heat_pump_hot_water_spf": {
+        "name": "SPF warm water"
+      },
+      "heat_pump_low_pressure": {
+        "name": "Lage druk"
+      },
+      "heat_pump_max_runtime": {
+        "name": "Maximale looptijd"
+      },
+      "heat_pump_operating_time": {
+        "name": "Bedrijfsuren"
+      },
+      "heat_pump_return_flow_temperature": {
+        "name": "Retourtemperatuur"
+      },
+      "heat_pump_source_input_temperature": {
+        "name": "Inlaattemperatuur bron"
+      },
+      "heat_pump_source_output_temperature": {
+        "name": "Uitlaattemperatuur bron"
+      },
+      "heat_pump_source_pump_speed": {
+        "name": "Toerental ventilator/bronpomp"
+      },
+      "heat_pump_state": {
+        "name": "Status",
+        "state": {
+          "auto_cool": "Koelen",
+          "auto_heat": "Verwarmen",
+          "defrost": "Ontdooien",
+          "error": "Fout",
+          "flow": "Voorloop",
+          "inflow": "Naloop",
+          "pump_down": "Pump-down",
+          "shutdown": "Uitschakelen",
+          "source_flush": "Bronspoeling",
+          "standby": "Stand-by"
+        }
+      },
+      "heat_pump_substate": {
+        "name": "Substatus",
+        "state": {
+          "bivalent_lock": "Bivalente blokkering",
+          "compressor_delay": "Compressorvertraging",
+          "compressor_post_run": "Compressornaloop",
+          "compressor_stop": "Compressorstop",
+          "counterflow_valve": "Tegenstroomklep",
+          "defrost": "Ontdooien",
+          "defrost_end": "Einde ontdooien",
+          "defrost_initialization": "Initialisatie ontdooien",
+          "defrost_monitoring": "Bewaking ontdooien",
+          "defrost_pre_flow": "Voorloop ontdooien",
+          "defrost_venting": "Ontdooiventilator",
+          "drip": "Uitdruppelen",
+          "electric_defrost": "Elektrisch ontdooien",
+          "flushing": "Spoelen",
+          "locked": "Geblokkeerd",
+          "lubrication_pulse": "Smeerimpuls",
+          "mixer_open": "Mengklep open",
+          "none": "-",
+          "oil_preheating": "Olievoorverwarming",
+          "open": "Openen",
+          "preheat_flow": "Voorloop opwarmen",
+          "pressure_equalization": "Drukvereffening",
+          "pump_post_run": "Pompnaloop",
+          "pump_pre_run": "Pompvoorloop",
+          "random_delay": "Willekeurige vertraging",
+          "reduced_speed": "Verlaagd toerental",
+          "return_flow_off": "Retour uit",
+          "snow_detection": "Sneeuwdetectie",
+          "switch_heating_cooling": "Omschakelen verwarmen/koelen",
+          "wait_for_compressor": "Wachten op compressor",
+          "zone_valve": "Zoneklep"
+        }
+      },
+      "heat_pump_target_overheating": {
+        "name": "Doeloververhitting"
+      },
+      "heat_pump_total_energy_consumption": {
+        "name": "Totale elektrische energie"
+      },
+      "heat_pump_total_spf": {
+        "name": "Totale SPF"
+      },
+      "heat_pump_total_thermal_energy": {
+        "name": "Totale warmte-energie"
+      },
+      "heat_pump_vaporizer_temperature": {
+        "name": "Verdampingstemperatuur"
+      },
+      "heating_circuit_cool_request": {
+        "name": "Koelvraag",
+        "state": {
+          "flow_off": "Uit (retourtemperatuur)",
+          "inflow_off": "Uit (aanvoertemperatuur)",
+          "off": "Uit",
+          "on": "Aan",
+          "outdoor_off": "Uit (buitentemperatuur)",
+          "room_off": "Uit (kamertemperatuur)",
+          "temporary_off": "Uit (voorrang)"
+        }
+      },
+      "heating_circuit_cooling_curve": {
+        "name": "Koelcurve"
+      },
+      "heating_circuit_cooling_limit_day": {
+        "name": "Koelgrens (normaal)"
+      },
+      "heating_circuit_cooling_limit_night": {
+        "name": "Koelgrens (verlaagd)"
+      },
+      "heating_circuit_dew_point": {
+        "name": "Dauwpunt"
+      },
+      "heating_circuit_excess_energy_cooling_limit_day": {
+        "name": "Koelgrens (PV-overschot, normaal)"
+      },
+      "heating_circuit_excess_energy_cooling_limit_night": {
+        "name": "Koelgrens (PV-overschot, verlaagd)"
+      },
+      "heating_circuit_excess_energy_heating_limit_day": {
+        "name": "Verwarmingsgrens (PV-overschot, normaal)"
+      },
+      "heating_circuit_excess_energy_heating_limit_night": {
+        "name": "Verwarmingsgrens (PV-overschot, verlaagd)"
+      },
+      "heating_circuit_excess_energy_mode": {
+        "name": "Status PV-overschot",
+        "state": {
+          "cooling": "Koelen",
+          "heating": "Verwarmen",
+          "off": "Uit"
+        }
+      },
+      "heating_circuit_excess_energy_target_room_cooling_temperature": {
+        "name": "Doelkamertemperatuur koelen (PV-overschot)"
+      },
+      "heating_circuit_excess_energy_target_room_temperature": {
+        "name": "Doelkamertemperatuur (PV-overschot)"
+      },
+      "heating_circuit_flow_temperature_setpoint": {
+        "name": "Doelaanvoertemperatuur"
+      },
+      "heating_circuit_heat_request": {
+        "name": "Warmtevraag",
+        "state": {
+          "flow_off": "Uit (retourtemperatuur)",
+          "inflow_off": "Uit (aanvoertemperatuur)",
+          "off": "Uit",
+          "on": "Aan",
+          "outdoor_off": "Uit (buitentemperatuur)",
+          "room_off": "Uit (kamertemperatuur)",
+          "temporary_off": "Uit (voorrang)"
+        }
+      },
+      "heating_circuit_heating_curve": {
+        "name": "Stooklijn"
+      },
+      "heating_circuit_heating_limit_day": {
+        "name": "Verwarmingsgrens (normaal)"
+      },
+      "heating_circuit_heating_limit_night": {
+        "name": "Verwarmingsgrens (verlaagd)"
+      },
+      "heating_circuit_mixer_flow_temperature": {
+        "name": "Aanvoertemperatuur (mengklep)"
+      },
+      "heating_circuit_mixer_position": {
+        "name": "Mengklep",
+        "state": {
+          "closed": "Dicht",
+          "off": "Uit",
+          "open": "Open"
+        }
+      },
+      "heating_circuit_mixer_return_flow_temperature": {
+        "name": "Retourtemperatuur (mengklep)"
+      },
+      "heating_circuit_operating_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "auto": "Automatisch",
+          "day": "Dag",
+          "external": "Extern",
+          "holiday": "Afwezig",
+          "night": "Nacht",
+          "off": "Uit",
+          "party": "Feest",
+          "room_control": "Ruimteregeling"
+        }
+      },
+      "heating_circuit_pump_speed": {
+        "name": "Pomptoerental"
+      },
+      "heating_circuit_return_flow_temperature": {
+        "name": "Retourtemperatuur"
+      },
+      "heating_circuit_room_humidity": {
+        "name": "Kamerluchtvochtigheid"
+      },
+      "heating_circuit_room_temperature": {
+        "name": "Kamertemperatuur"
+      },
+      "heating_circuit_selected_target_room_temperature": {
+        "name": "Doelkamertemperatuur (geselecteerd)"
+      },
+      "heating_circuit_target_room_cooling_temperature_day": {
+        "name": "Doelkamertemperatuur koelen (normaal)"
+      },
+      "heating_circuit_target_room_cooling_temperature_night": {
+        "name": "Doelkamertemperatuur koelen (verlaagd)"
+      },
+      "heating_circuit_target_room_temperature": {
+        "name": "Doelkamertemperatuur"
+      },
+      "heating_circuit_target_room_temperature_away": {
+        "name": "Doelkamertemperatuur (afwezig)"
+      },
+      "heating_circuit_target_room_temperature_day": {
+        "name": "Doelkamertemperatuur (normaal)"
+      },
+      "heating_circuit_target_room_temperature_night": {
+        "name": "Doelkamertemperatuur (verlaagd)"
+      },
+      "heating_circuit_target_room_temperature_offset": {
+        "name": "Offset kamertemperatuur"
+      },
+      "passive_cooling_circulation_pump_speed": {
+        "name": "Toerental circulatiepomp"
+      },
+      "passive_cooling_mixer_flow_temperature": {
+        "name": "Aanvoertemperatuur (mengklep)"
+      },
+      "passive_cooling_mixer_position": {
+        "name": "Mengklep",
+        "state": {
+          "closed": "Dicht",
+          "off": "Uit",
+          "open": "Open"
+        }
+      },
+      "passive_cooling_mixer_target_temperature": {
+        "name": "Doeltemperatuur (mengklep)"
+      },
+      "passive_cooling_temperature": {
+        "name": "Temperatuur"
+      },
+      "passive_cooling_valve_position": {
+        "name": "Positie omschakelklep",
+        "state": {
+          "closed": "Positie 2",
+          "neutral": "Neutraal",
+          "open": "Positie 1"
+        }
+      },
+      "pending_alarms": {
+        "name": "Openstaande alarmen",
+        "state_attributes": {
+          "alarms": {
+            "name": "Alarmen"
+          }
+        }
+      },
+      "photovoltaics_daily_energy": {
+        "name": "Overschotenergie (vandaag)"
+      },
+      "photovoltaics_excess_power": {
+        "name": "Overschotvermogen"
+      },
+      "photovoltaics_total_energy": {
+        "name": "Overschotenergie"
+      },
+      "solar_circuit_actual_power": {
+        "name": "Vermogen"
+      },
+      "solar_circuit_consumer_temperature": {
+        "name": "Temperatuur verbruiker{counter}"
+      },
+      "solar_circuit_daily_energy": {
+        "name": "Warmte-energie (vandaag)"
+      },
+      "solar_circuit_energy": {
+        "name": "Warmte-energie"
+      },
+      "solar_circuit_operating_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "off": "Uit",
+          "on": "Aan"
+        }
+      },
+      "solar_circuit_pump_1": {
+        "name": "Toerental pomp 1"
+      },
+      "solar_circuit_pump_2": {
+        "name": "Toerental pomp 2"
+      },
+      "solar_circuit_source_temperature": {
+        "name": "Collectortemperatuur"
+      },
+      "solar_circuit_target_temperature": {
+        "name": "Doeltemperatuur{counter}"
+      },
+      "switch_valve_position": {
+        "name": "Positie",
+        "state": {
+          "closed": "Positie 2",
+          "neutral": "Neutraal",
+          "open": "Positie 1"
+        }
+      },
+      "system_control_cpu_usage": {
+        "name": "CPU-gebruik besturing"
+      },
+      "system_cpu_usage": {
+        "name": "CPU-gebruik"
+      },
+      "system_flash_erase_counter": {
+        "name": "Wisteller flashgeheugen"
+      },
+      "system_free_ram": {
+        "name": "Vrij RAM"
+      },
+      "system_operating_mode": {
+        "name": "Bedrijfsmodus",
+        "state": {
+          "auto": "Automatisch",
+          "auto_cool": "Koelen",
+          "auto_heat": "Verwarmen",
+          "setup": "Instellen",
+          "standby": "Stand-by",
+          "summer": "Alleen warm water"
+        }
+      },
+      "system_outdoor_temperature": {
+        "name": "Buitentemperatuur"
+      },
+      "system_ram_usage": {
+        "name": "Gebruikt tijdelijk geheugen"
+      },
+      "system_webserver_cpu_usage": {
+        "name": "CPU-gebruik WebServer"
+      },
+      "system_webview_cpu_usage": {
+        "name": "CPU-gebruik WebView"
+      },
+      "weekly_write_count": {
+        "name": "Schrijfbewerkingen deze week",
+        "state_attributes": {
+          "writes": {
+            "name": "Schrijfbewerkingen per waarde"
+          }
+        }
+      }
+    },
+    "switch": {
+      "buffer_tank_use_excess_energy": {
+        "name": "PV-overschot gebruiken"
+      },
+      "dhw_tank_use_excess_energy": {
+        "name": "PV-overschot gebruiken"
+      },
+      "external_heat_source_use_excess_energy": {
+        "name": "PV-overschot gebruiken"
+      },
+      "heat_pump_compressor_use_night_speed": {
+        "name": "Vermogensbegrenzing compressor (nacht) gebruiken"
+      },
+      "heating_circuit_use_cooling_curve": {
+        "name": "Koelcurvetabel gebruiken"
+      },
+      "heating_circuit_use_excess_energy": {
+        "name": "PV-overschot gebruiken"
+      },
+      "heating_circuit_use_heating_curve": {
+        "name": "Stooklijntabel gebruiken"
+      },
+      "solar_circuit_priority_1_before_2": {
+        "name": "Voorrang 1 voor 2"
+      },
+      "system_modbus_active": {
+        "name": "Modbus-server"
+      },
+      "system_remote_maintenance_active": {
+        "name": "Onderhoud op afstand"
+      }
+    },
+    "water_heater": {
+      "buffer_tank": {
+        "state": {
+          "heat_pump": "Aan",
+          "off": "Uit",
+          "performance": "Opwarmen"
+        }
+      },
+      "dhw_tank": {
+        "state": {
+          "eco": "Schema",
+          "heat_pump": "Aan",
+          "off": "Uit",
+          "performance": "Opwarmen"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "authentication_error": {
+      "message": "Authenticatie mislukt. Controleer je inloggegevens."
+    },
+    "cannot_find_curve": {
+      "message": "Curve \"{curve}\" niet gevonden."
+    },
+    "communication_error": {
+      "message": "Er is een fout opgetreden bij de communicatie met de API: {error}"
+    },
+    "duplicate_outdoor_temperature_values": {
+      "message": "Dubbele buitentemperatuurwaarden gevonden."
+    },
+    "end_date_smaller_than_start_date": {
+      "message": "De einddatum mag niet vóór de startdatum liggen."
+    },
+    "invalid_config_entry": {
+      "message": "Ongeldige integratie opgegeven. {config_entry_id} ontvangen."
+    },
+    "invalid_time_zone": {
+      "message": "De bedieningseenheid heeft een ongeldige tijdzone: {time_zone}."
+    },
+    "unloaded_config_entry": {
+      "message": "Ongeldige integratie opgegeven. {config_entry_id} is niet geladen."
+    }
+  },
+  "issues": {
+    "alarm": {
+      "description": "Alarm {number} staat sinds {time} open op {name}:\n\n> {long_text}\n\nDe tekst van het alarm komt van de bedieningseenheid. Deze melding verdwijnt zodra het alarm niet meer openstaat.",
+      "title": "{name}: {short_text}"
+    },
+    "alarm_acknowledgeable": {
+      "description": "Alarm {number} staat sinds {time} open op {name}:\n\n> {long_text}\n\nDe tekst van het alarm komt van de bedieningseenheid. Deze melding verdwijnt zodra het alarm niet meer openstaat.\n\nBevestig het alarm op de bedieningseenheid (display of Web HMI).",
+      "title": "{name}: {short_text}"
+    },
+    "frequent_flash_writes": {
+      "description": "Deze week zijn er meer dan {limit} schrijfbewerkingen op {name} uitgevoerd.\n\nZeer frequente schrijfbewerkingen (bijvoorbeeld door automatiseringen) kunnen de levensduur van het flashgeheugen van het apparaat verkorten. De sensor \"Schrijfbewerkingen deze week\" toont welke waarden hoe vaak zijn geschreven.",
+      "title": "Veel schrijfbewerkingen gedetecteerd"
+    }
+  },
+  "options": {
+    "abort": {
+      "options_not_ready": "Integratie niet volledig geladen"
+    },
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Scaninterval"
+        },
+        "data_description": {
+          "scan_interval": "Tijd tussen twee updates"
+        },
+        "sections": {
+          "display": {
+            "data": {
+              "mixer_position_percent": "Mengklepstand in procent"
+            },
+            "data_description": {
+              "mixer_position_percent": "Toont de mengklepstand in procent in plaats van open, uit of dicht"
+            },
+            "name": "Weergave"
+          },
+          "update_multipliers": {
+            "data": {
+              "scan_interval_tick_buffer_tank": "Buffervat",
+              "scan_interval_tick_external_heat_source": "Externe warmtebron",
+              "scan_interval_tick_heat_circuit": "Verwarmingscircuit",
+              "scan_interval_tick_heat_pump": "Warmtepomp",
+              "scan_interval_tick_hot_water_tank": "Warmwaterboiler",
+              "scan_interval_tick_photovoltaics": "Fotovoltaïek",
+              "scan_interval_tick_solar_circuit": "Zonnecircuit",
+              "scan_interval_tick_switch_valve": "Omschakelklep",
+              "scan_interval_tick_system": "Bedieningseenheid"
+            },
+            "data_description": {
+              "scan_interval_tick_buffer_tank": "Werkt de waarden van de buffervaten alleen bij elk n-de scaninterval bij",
+              "scan_interval_tick_external_heat_source": "Werkt de waarden van de externe warmtebronnen alleen bij elk n-de scaninterval bij",
+              "scan_interval_tick_heat_circuit": "Werkt de waarden van de verwarmingscircuits alleen bij elk n-de scaninterval bij",
+              "scan_interval_tick_heat_pump": "Werkt de waarden van de warmtepompen alleen bij elk n-de scaninterval bij",
+              "scan_interval_tick_hot_water_tank": "Werkt de waarden van de warmwaterboilers alleen bij elk n-de scaninterval bij",
+              "scan_interval_tick_photovoltaics": "Werkt de waarden van de fotovoltaïek alleen bij elk n-de scaninterval bij",
+              "scan_interval_tick_solar_circuit": "Werkt de waarden van de zonnecircuits alleen bij elk n-de scaninterval bij",
+              "scan_interval_tick_switch_valve": "Werkt de waarden van de omschakelkleppen alleen bij elk n-de scaninterval bij",
+              "scan_interval_tick_system": "Werkt de waarden van de bedieningseenheid alleen bij elk n-de scaninterval bij"
+            },
+            "description": "Werkt de waarden van een apparaattype alleen bij elk n-de scaninterval bij",
+            "name": "Updatevermenigvuldigers"
+          }
+        }
+      }
+    }
+  },
+  "services": {
+    "set_away_date_range": {
+      "description": "Stelt de start- en einddatum van de afwezigheid in.",
+      "fields": {
+        "config_entry": {
+          "description": "De integratie die voor deze actie wordt gebruikt.",
+          "name": "Integratie"
+        },
+        "end_date": {
+          "description": "Datum waarop de afwezigheid eindigt.",
+          "name": "Einddatum"
+        },
+        "start_date": {
+          "description": "Datum waarop de afwezigheid begint.",
+          "name": "Startdatum"
+        }
+      },
+      "name": "Datumbereik voor afwezigheid instellen"
+    },
+    "set_heating_curve_points": {
+      "description": "Stelt de punten van een stook- of koelcurve in.",
+      "fields": {
+        "config_entry": {
+          "description": "De integratie die voor deze actie wordt gebruikt.",
+          "name": "Integratie"
+        },
+        "heating_curve": {
+          "description": "bijv. HC 1, HC 2, HC FBH, HC HK",
+          "name": "Curve"
+        },
+        "points": {
+          "description": "Lijst met curvepunten, elk met een buitentemperatuur en de bijbehorende aanvoertemperatuur.",
+          "name": "Punten"
+        }
+      },
+      "name": "Curvepunten instellen"
+    }
+  }
+}

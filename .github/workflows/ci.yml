@@ -37,6 +37,8 @@ jobs:
         run: uv run yamllint $(git ls-files '*.yml' '*.yaml')
       - name: Lint Markdown files
         run: uv run rumdl check $(git ls-files '*.md')
+      - name: Check files against .editorconfig
+        run: uv run prek run editorconfig-checker --all-files
 
   documentation:
     name: Documentation
@@ -58,8 +60,8 @@ jobs:
       - name: Build website
         run: ./scripts/docs.sh
 
-  validation:
-    name: Validation
+  hassfest-validation:
+    name: Hassfest validation
     runs-on: ubuntu-latest
     if: github.event_name != 'schedule'
     steps:
@@ -68,15 +70,13 @@ jobs:
         with:
           persist-credentials: False
       - name: Run hassfest validation
-        uses: home-assistant/actions/hassfest@86d4564712fa02543c808e3a693dd04f9d3f8361  # master
-      - name: Run HACS validation
-        uses: hacs/action@d556e736723344f83838d08488c983a15381059a  # 22.5.0
-        with:
-          category: integration
+        uses: home-assistant/actions/hassfest@9e9565e68f5a70d874202871f4c4064d23814235  # master
 
   security:
     name: Audit packages
     runs-on: ubuntu-latest
+    # New findings come without a change of the code, so only the nightly run fails because of them. Pushes,
+    # pull requests and releases show them in the log of the step.
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -85,10 +85,24 @@ jobs:
       - name: Set up project
         uses: ./.github/actions/setup-project
       - name: Audit python packages
+        continue-on-error: ${{ github.event_name != 'schedule' }}
         run: uv audit
       - name: Audit npm packages
+        continue-on-error: ${{ github.event_name != 'schedule' }}
         working-directory: website
         run: npm audit --omit=dev --audit-level=high
+
+  hacs-validation:
+    name: HACS validation
+    runs-on: ubuntu-latest
+    # HACS checks the repository on GitHub and the asset of the latest release, not a build of this run.
+    # It runs nightly, a new release is checked in the next night.
+    if: github.event_name == 'schedule'
+    steps:
+      - name: Run HACS validation
+        uses: hacs/action@d556e736723344f83838d08488c983a15381059a  # 22.5.0
+        with:
+          category: integration
 
   tests:
     name: Tests
@@ -149,7 +163,7 @@ jobs:
     if: github.ref_type == 'tag'
     needs:
       - code-analysis
-      - validation
+      - hassfest-validation
       - tests
     permissions:
       contents: write
@@ -201,9 +215,14 @@ jobs:
       - name: Release on GitHub
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3  # v3.0.4
         with:
+          draft: True
           prerelease: ${{ steps.check_prerelease.outputs.prerelease }}
           body_path: release-notes.md
           files: ${{ github.workspace }}/keba_keenergy.zip
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "${GITHUB_REF#refs/tags/}" --draft=false --repo "${GITHUB_REPOSITORY}"
       - name: Delete old pre-releases and their tags
         env:
           GH_TOKEN: ${{ github.token }}

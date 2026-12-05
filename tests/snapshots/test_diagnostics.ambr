@@ -2872,7 +2872,11 @@
       'hmi_sw_version': '2.2.0.0',
       'model': 'AP 440/H-A',
       'name': 'KeEnergy.MTec',
+      'order_number': 0,
+      'revision_number': 2,
       'serial_number': '**REDACTED**',
+      'sw_version': '2.2.2',
+      'variant_number': 0,
     }),
     'device_counts': dict({
       'buffer_tank': 2,
@@ -2906,10 +2910,38 @@
       'title': '**REDACTED**',
       'unique_id': '**REDACTED**',
     }),
+    'last_update': dict({
+      'cause': None,
+      'exception': None,
+      'success': True,
+    }),
+    'pending_alarms': list([
+    ]),
     'remote_access': dict({
     }),
     'weekly_write_count': 0,
     'weekly_writes': dict({
     }),
   })
+# ---
+# name: test_diagnostics_failed_update
+  dict({
+    'cause': 'APIError',
+    'exception': 'UpdateFailed',
+    'success': False,
+  })
+# ---
+# name: test_diagnostics_pending_alarms
+  list([
+    dict({
+      'acknowledgeable': False,
+      'component': 100,
+      'instance': 1,
+      'long_text': 'Differential control 1 Diff. Regler 1: Sensor source temperature broken (53 - Sensor break)',
+      'number': 700,
+      'priority': 'ERROR',
+      'short_text': 'Sensor source temperature',
+      'timestamp': '2026-10-28T16:53:51+01:00',
+    }),
+  ])
 # ---
