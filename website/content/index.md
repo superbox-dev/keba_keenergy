@@ -9,13 +9,11 @@ description: >-
 ---
 
 The **KEBA KeEnergy** integration connects Home Assistant to heat pumps with a KEBA KeEnergy control unit. It reads
-the values of the control unit, the heat pumps, heating circuits, hot water tanks, buffer tanks, solar circuits,
-external heat sources and photovoltaics from the local Web HMI and lets you change operating modes, target
-temperatures, heating curves and more.
+the values from the local Web HMI and changes operating modes, target temperatures and heating curves.
 
 :::note[Unofficial integration]
 
-This is an unofficial community integration. It is not affiliated with or supported by KEBA or the manufacturer of
+This is an unofficial integration. It is not affiliated with or supported by KEBA or the manufacturer of
 your heat pump. For support, open an [issue](https://github.com/superbox-dev/keba_keenergy/issues/new/choose).
 
 :::
@@ -45,9 +43,8 @@ devices. Windhager biomass boilers with an InfoWIN control unit are not supporte
 If your device works and is not in the list, or if it does not work, please open an
 [issue](https://github.com/superbox-dev/keba_keenergy/issues/new/choose).
 
-The integration creates a device for the control unit and one for each heat pump, heating circuit, solar circuit,
-hot water tank, buffer tank, external heat source, switch valve, passive cooling and photovoltaics system of your
-setup. All devices are linked to the control unit.
+The integration creates a device for the control unit and one for every component of your setup, e.g. heat pump,
+heating circuit or hot water tank. All devices are linked to the control unit.
 
 ## Prerequisites
 
@@ -104,10 +101,10 @@ hot water tank. A device type with the multiplier n is only updated every n-th s
 | Mixer position as percentage      | Off     | Show the mixers of the heating circuits and passive cooling as percentage.          |
 
 The mixer sensors show `Open`, `Off` or `Closed` by default, and the position in percent as attribute
-`position_percent`. With the option **Mixer position as percentage**, the same sensors show the position from
-`-100` to `100` % as state, so that Home Assistant draws a graph and keeps long-term statistics. After a change of
-the option, adapt your automations to the new states. When you turn it off again, Home Assistant reports the
-missing state class under **Developer tools** → **Statistics**, where you can delete or keep the old statistics.
+`position_percent`. With the option **Mixer position as percentage**, the sensors show the position from `-100` to
+`100` %. Home Assistant then draws a graph and keeps long-term statistics. After a change of the option, adapt your
+automations. When you turn it off again, **Developer tools** → **Statistics** reports the missing state class, there
+you can delete or keep the old statistics.
 
 ## Supported functionality
 
@@ -364,8 +361,8 @@ The devices and entities are detected when the integration is set up. After you 
 reload the integration. Devices that the control unit no longer provides, e.g. a removed buffer tank, are removed
 with their entities.
 
-Like the Web HMI, the integration does not create sensors that are not configured on the control unit, and shows
-sensors with an invalid value (e.g. not connected) as unknown.
+Like the Web HMI, the integration only creates sensors that are configured on the control unit. Sensors with an
+invalid value, e.g. not connected, are unknown.
 
 A value the integration doesn't know yet, e.g. a new state of a newer firmware, is shown as unknown as well. All other
 entities keep working, a warning in the log names the value, please report it.
