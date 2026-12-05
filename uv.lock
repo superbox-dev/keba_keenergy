@@ -1397,7 +1397,7 @@ wheels = [
 
 [[package]]
 name = "keba-keenergy"
-version = "1.13.0b2"
+version = "1.13.0"
 source = { editable = "." }
 dependencies = [
     { name = "homeassistant" },
