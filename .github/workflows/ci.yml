@@ -127,6 +127,33 @@ jobs:
           if-no-files-found: error
           overwrite: True
 
+  dependabot:
+    name: Merge Dependabot pull request
+    runs-on: ubuntu-latest
+    # Only patch and minor updates are merged, major updates are reviewed by hand.
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    needs:
+      - code-analysis
+      - documentation
+      - hassfest-validation
+      - tests
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # This job has write access to the repository, so it checks out no code and installs no dependencies.
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98  # v3.1.0
+      - name: Merge pull request
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch'
+          || steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --merge "${PR_URL}"
+
   coverage:
     name: Generate coverage badge
     runs-on: ubuntu-latest
