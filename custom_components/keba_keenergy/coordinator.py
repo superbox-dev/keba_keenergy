@@ -217,6 +217,11 @@ class KebaKeEnergyDataUpdateCoordinator(DataUpdateCoordinator[CoordinatorData]):
             if isinstance(reading.value, HeatPumpState)
         }
 
+    @property
+    def has_heat_pump_state(self) -> bool:
+        """Return whether the state of a heat pump is read, a setup without a heat pump has none."""
+        return bool(self.data.get(SectionPrefix.HEAT_PUMP, {}).get("state"))
+
     async def _async_setup(self) -> None:
         """Set up the coordinator."""
         await self.write_counter.async_setup()

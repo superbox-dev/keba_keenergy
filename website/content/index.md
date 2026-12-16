@@ -188,6 +188,8 @@ while alarms are pending.
 - The target room temperature is the one of the operating mode, a change of the preset shows it right away. Auto uses
   the day or night temperature of the week timer of the heating or cooling circuit. A heating circuit that heats and
   cools shows the new temperature after the next update.
+- The HVAC action heating follows the state of the heat pumps, without a heat pump the heat request of the heating
+  circuit.
 
 ### Hot water tank and buffer tank
 

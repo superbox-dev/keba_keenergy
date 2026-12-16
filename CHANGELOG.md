@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Fixed the climate entity with no heat pump device. ([Issue #137][issue-137])
+- Fixed the unavailable climate entities of setups without a heat pump. ([Issue #137][issue-137])
 
 [issue-137]: https://github.com/superbox-dev/keba_keenergy/issues/137
 

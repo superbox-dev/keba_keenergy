@@ -231,6 +231,10 @@ class KebaKeEnergyClimateEntity(KebaKeEnergyDebouncedEntity, ClimateEntity):
         # Newer software versions keep the heat request on during the whole heating period, also in standby.
         # The API has no mapping of the heating circuits to the heat pumps, so the state of any heat pump counts.
         # A heating circuit that is supplied by a buffer tank while the heat pumps are in standby is idle.
+        # Without a heat pump state, the heat request is the only indicator that the heating circuit is heated.
+        if not self.coordinator.has_heat_pump_state:
+            return HVACAction.HEATING
+
         heat_pump_states: set[HeatPumpState] = self.coordinator.heat_pump_states
 
         return next(
