@@ -4,6 +4,7 @@ set -e
 
 cd "$(dirname "$0")/.."
 
+env -u UV_FROZEN uv lock --check
 uv run ruff format --check
 uv run ruff check
 uv run ty check

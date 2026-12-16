@@ -50,6 +50,14 @@ pass_filenames = false
 require_serial = true
 
 [[repos.hooks]]
+id = "uv-lock"
+name = "uv lock"
+entry = "env -u UV_FROZEN uv lock --check"
+language = "system"
+files = '^(pyproject\.toml|uv\.lock)$'
+pass_filenames = false
+
+[[repos.hooks]]
 id = "rumdl"
 name = "rumdl"
 entry = "uv run rumdl check"
