@@ -193,7 +193,7 @@ class KebaKeEnergyDataUpdateCoordinator(DataUpdateCoordinator[CoordinatorData]):
     @property
     def heat_pump_names(self) -> list[str]:
         """Return the names of all heat pumps."""
-        return [str(reading.value) for reading in self.data[SectionPrefix.HEAT_PUMP].get("name", [])]
+        return [str(reading.value) for reading in self.data.get(SectionPrefix.HEAT_PUMP, {}).get("name", [])]
 
     @property
     def sw_version(self) -> str:
@@ -213,7 +213,7 @@ class KebaKeEnergyDataUpdateCoordinator(DataUpdateCoordinator[CoordinatorData]):
         """Return the states of all heat pumps."""
         return {
             reading.value
-            for reading in self.data[SectionPrefix.HEAT_PUMP].get("state", [])
+            for reading in self.data.get(SectionPrefix.HEAT_PUMP, {}).get("state", [])
             if isinstance(reading.value, HeatPumpState)
         }
 
