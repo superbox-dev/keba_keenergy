@@ -25,6 +25,8 @@ TARGET_TEMPERATURE_WITH_OFFSET: Final[float] = 21.5
 # The values of the first heating circuit.
 HEAT_CIRCUIT_MODE: Final[str] = "APPL.CtrlAppl.sParam.options.heatCircuit[0].type"
 HEAT_CIRCUIT_OPERATION_MODE: Final[str] = "APPL.CtrlAppl.sParam.heatCircuit[0].param.operatingMode"
+# A setup without a heat pump, the control unit has no heat pump values.
+NO_HEAT_PUMP_VALUES: Final[dict[str, str]] = {"APPL.CtrlAppl.sParam.options.systemNumberOfHeatPumps": "0"}
 # The first heating circuit only cools.
 COOLING_VALUES: Final[dict[str, str]] = {HEAT_CIRCUIT_MODE: str(HeatingCircuitType.COOLING.value)}
 # The night temperature 19.5 of both heating circuits.
