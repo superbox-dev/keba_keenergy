@@ -879,3 +879,23 @@ async def test_hvac_action(
 
     state: State = get_state(hass, HEAT_CIRCUIT_ENTITY_ID)
     assert state.attributes[ATTR_HVAC_ACTION] == expected_hvac_action
+
+
+async def test_hvac_action_without_heat_pump(
+    hass: HomeAssistant,
+    fake_api: FakeKebaKeEnergyAPI,
+) -> None:
+    """Test the action of a heating circuit when the control unit reports no heat pump device."""
+    fake_api.load_device("single_device")
+    fake_api.device_numbers = replace_values(
+        fake_api.device_numbers,
+        {"APPL.CtrlAppl.sParam.options.systemNumberOfHeatPumps": "0"},
+    )
+    fake_api.data = replace_values(
+        fake_api.data,
+        get_hvac_action_values(heat_pump_state=HeatPumpState.STANDBY),
+    )
+    await fake_api.setup_integration()
+
+    state: State = get_state(hass, HEAT_CIRCUIT_ENTITY_ID)
+    assert state.attributes[ATTR_HVAC_ACTION] == HVACAction.IDLE
