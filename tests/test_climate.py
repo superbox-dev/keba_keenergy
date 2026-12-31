@@ -62,6 +62,7 @@ from tests.test_climate_data import HEAT_CIRCUIT_ENTITY_ID
 from tests.test_climate_data import HEAT_CIRCUIT_MODE
 from tests.test_climate_data import NIGHT
 from tests.test_climate_data import NIGHT_TEMPERATURE_VALUES
+from tests.test_climate_data import NO_HEAT_PUMP_VALUES
 from tests.test_climate_data import OFF_VALUES
 from tests.test_climate_data import PARTY_VALUES
 from tests.test_climate_data import REDUCED_VALUES
@@ -875,6 +876,32 @@ async def test_hvac_action(
     """Test the action of a heating circuit with the requests of the heating circuit and the heat pump state."""
     fake_api.load_device("single_device")
     fake_api.data = replace_values(fake_api.data, values)
+    await fake_api.setup_integration()
+
+    state: State = get_state(hass, HEAT_CIRCUIT_ENTITY_ID)
+    assert state.attributes[ATTR_HVAC_ACTION] == expected_hvac_action
+
+
+@pytest.mark.parametrize(
+    ("heat_request", "expected_hvac_action"),
+    [
+        (HeatingCircuitRequest.ACTIVE, HVACAction.HEATING),
+        (HeatingCircuitRequest.OFF, HVACAction.IDLE),
+    ],
+    ids=["heat_request", "no_heat_request"],
+)
+async def test_hvac_action_without_heat_pump(
+    hass: HomeAssistant,
+    fake_api: FakeKebaKeEnergyAPI,
+    heat_request: HeatingCircuitRequest,
+    expected_hvac_action: HVACAction,
+) -> None:
+    """Test the action of a heating circuit with the heat request alone in a setup without a heat pump."""
+    fake_api.load_device("single_device")
+    fake_api.device_numbers = replace_values(fake_api.device_numbers, NO_HEAT_PUMP_VALUES)
+    fake_api.data = replace_values(
+        fake_api.data, get_hvac_action_values(heat_pump_state=HeatPumpState.STANDBY, heat_request=heat_request)
+    )
     await fake_api.setup_integration()
 
     state: State = get_state(hass, HEAT_CIRCUIT_ENTITY_ID)
