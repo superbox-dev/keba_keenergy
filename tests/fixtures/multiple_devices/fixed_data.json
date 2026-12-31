@@ -4,6 +4,26 @@
     "value": "true"
   },
   {
+    "name": "APPL.CtrlAppl.sParam.hmiRetainData.nrOfOneE",
+    "value": "0"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.hmiRetainData.nrOfPowerWorld",
+    "value": "0"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.hmiRetainData.nrOfPSD2",
+    "value": "0"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.hmiRetainData.nrOfRego5200",
+    "value": "0"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.hmiRetainData.nrOfSunrain",
+    "value": "1"
+  },
+  {
     "name": "APPL.CtrlAppl.sParam.options.heatCircuit[0].type",
     "value": "0",
     "attributes": {
@@ -62,5 +82,30 @@
   {
     "name": "APPL.CtrlAppl.sParam.extHeatSource[1].param.hasEmmission",
     "value": "false"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.options.extHeatPump[0].hasActiveCooling",
+    "value": "false",
+    "attributes": {
+      "longText": "With active cooling"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.options.extHeatPump[0].hasPassiveCooling",
+    "value": "false",
+    "attributes": {
+      "longText": "With passive cooling"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.options.extHeatPump[0].HeatMeter.type",
+    "value": "0",
+    "attributes": {
+      "formatId": "fmtHeatMeterType",
+      "longText": "Heat meter",
+      "unitId": "Enum",
+      "upperLimit": "4",
+      "lowerLimit": "0"
+    }
   }
 ]

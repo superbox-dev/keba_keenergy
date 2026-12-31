@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added the values of external heat pumps to the diagnostics. ([Issue #160][issue-160])
+
+[issue-160]: https://github.com/superbox-dev/keba_keenergy/issues/160
+
 <!--start-->
 
 ## [1.13.0] - 2026-12-05

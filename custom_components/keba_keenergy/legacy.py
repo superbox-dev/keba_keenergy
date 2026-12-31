@@ -14,6 +14,7 @@ from typing import Protocol
 
 from keba_keenergy_api.endpoints import BufferTank
 from keba_keenergy_api.endpoints import DHWTank
+from keba_keenergy_api.endpoints import ExternalHeatPump
 from keba_keenergy_api.endpoints import ExternalHeatSource
 from keba_keenergy_api.endpoints import HeatingCircuit
 from keba_keenergy_api.endpoints import HeatPump
@@ -84,6 +85,41 @@ ENDPOINTS: Final[Mapping[SectionPrefix, Mapping[str, Endpoint]]] = {
         "excess_energy_operating_time": ExternalHeatSource.EXCESS_ENERGY_OPERATING_TIME,
         "excess_energy_max_runtime": ExternalHeatSource.EXCESS_ENERGY_MAX_RUNTIME,
         "excess_energy_activation_counter": ExternalHeatSource.EXCESS_ENERGY_ACTIVATION_COUNTER,
+    },
+    # New in `keba_keenergy_api` 3.2, the keys are the names of the endpoints.
+    # TODO: Add the entities of the external heat pumps.
+    SectionPrefix.EXTERNAL_HEAT_PUMP: {
+        "name": ExternalHeatPump.NAME,
+        "operating_mode": ExternalHeatPump.OPERATING_MODE,
+        "min_flow_temperature": ExternalHeatPump.MIN_FLOW_TEMPERATURE,
+        "max_flow_temperature": ExternalHeatPump.MAX_FLOW_TEMPERATURE,
+        "nominal_thermal_power": ExternalHeatPump.NOMINAL_THERMAL_POWER,
+        "nominal_electrical_power": ExternalHeatPump.NOMINAL_ELECTRICAL_POWER,
+        "heating_request": ExternalHeatPump.HEATING_REQUEST,
+        "cooling_request": ExternalHeatPump.COOLING_REQUEST,
+        "target_temperature": ExternalHeatPump.TARGET_TEMPERATURE,
+        "target_flow_temperature_signal": ExternalHeatPump.TARGET_FLOW_TEMPERATURE_SIGNAL,
+        "flow_temperature": ExternalHeatPump.FLOW_TEMPERATURE,
+        "source_outlet_temperature": ExternalHeatPump.SOURCE_OUTLET_TEMPERATURE,
+        "use_excess_energy": ExternalHeatPump.USE_EXCESS_ENERGY,
+        "excess_energy_min_runtime": ExternalHeatPump.EXCESS_ENERGY_MIN_RUNTIME,
+        "excess_energy_active": ExternalHeatPump.EXCESS_ENERGY_ACTIVE,
+        "operating_time": ExternalHeatPump.OPERATING_TIME,
+        "max_runtime": ExternalHeatPump.MAX_RUNTIME,
+        "activation_counter": ExternalHeatPump.ACTIVATION_COUNTER,
+        "failure": ExternalHeatPump.FAILURE,
+        "cascade_state": ExternalHeatPump.CASCADE_STATE,
+        "cascade_power_level": ExternalHeatPump.CASCADE_POWER_LEVEL,
+        "cascade_priority": ExternalHeatPump.CASCADE_PRIORITY,
+        "use_cascade_mode_priorities": ExternalHeatPump.USE_CASCADE_MODE_PRIORITIES,
+        "cascade_cooling_priority": ExternalHeatPump.CASCADE_COOLING_PRIORITY,
+        "cascade_dhw_priority": ExternalHeatPump.CASCADE_DHW_PRIORITY,
+        "use_cascade_dhw_heating": ExternalHeatPump.USE_CASCADE_DHW_HEATING,
+        "cascade_locked": ExternalHeatPump.CASCADE_LOCKED,
+        "cascade_forced_activation": ExternalHeatPump.CASCADE_FORCED_ACTIVATION,
+        "cascade_startup_time": ExternalHeatPump.CASCADE_STARTUP_TIME,
+        "cascade_post_run_time": ExternalHeatPump.CASCADE_POST_RUN_TIME,
+        "cascade_source_flush_time": ExternalHeatPump.CASCADE_SOURCE_FLUSH_TIME,
     },
     SectionPrefix.HEATING_CIRCUIT: {
         "room_temperature": HeatingCircuit.ROOM_TEMPERATURE,

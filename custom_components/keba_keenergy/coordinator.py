@@ -44,7 +44,6 @@ from .const import DOMAIN
 from .const import ISSUE_TRACKER_URL
 from .const import REMOTE_ACCESS_SCAN_INTERVAL
 from .const import REQUEST_REFRESH_COOLDOWN
-from .const import SCAN_INTERVAL_DEVICE_TYPES
 from .const import SCAN_INTERVAL_TICK_OPTIONS
 from .const import RemoteAccessValue
 from .const import SectionPrefix
@@ -315,8 +314,7 @@ class KebaKeEnergyDataUpdateCoordinator(DataUpdateCoordinator[CoordinatorData]):
         request: ReadRequest = {}
 
         for device_type, endpoints in self._polled_endpoints.items():
-            tick_device_type: SectionPrefix = SCAN_INTERVAL_DEVICE_TYPES.get(device_type, device_type)
-            multiplier: int = self.config_entry.options.get(SCAN_INTERVAL_TICK_OPTIONS[tick_device_type], 1)
+            multiplier: int = self.config_entry.options.get(SCAN_INTERVAL_TICK_OPTIONS[device_type], 1)
 
             if first_run or self._tick_counter % multiplier == 0:
                 request.update({endpoint: (device_type, key) for key, endpoint in endpoints.items()})

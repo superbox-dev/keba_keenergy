@@ -70,6 +70,16 @@
     }
   },
   {
+    "name": "APPL.CtrlAppl.sParam.options.systemNumberOfExtHeatPumps",
+    "value": "1",
+    "attributes": {
+      "formatId": "fmt2p0",
+      "longText": "Number of heat pumps",
+      "upperLimit": "4",
+      "lowerLimit": "0"
+    }
+  },
+  {
     "name": "APPL.CtrlAppl.sParam.options.systemNumberOfSwitchValves",
     "value": "2",
     "attributes": {

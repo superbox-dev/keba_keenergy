@@ -727,6 +727,40 @@ async def test_options_flow_without_photovoltaics(
     ]
 
 
+@pytest.mark.parametrize(
+    ("external_heat_pumps", "expected_keys"),
+    [
+        ("1", UPDATE_MULTIPLIER_KEYS),
+        ("0", [key for key in UPDATE_MULTIPLIER_KEYS if key != "scan_interval_tick_heat_pump"]),
+    ],
+    ids=["with_external_heat_pump", "without_heat_pumps"],
+)
+async def test_options_flow_without_heat_pumps(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    fake_api: FakeKebaKeEnergyAPI,
+    external_heat_pumps: str,
+    expected_keys: list[str],
+) -> None:
+    """Test that the options flow shows the heat pump multiplier only with a heat pump, also an external one."""
+    fake_api.load_device("multiple_devices")
+    fake_api.platforms = []
+    fake_api.device_numbers = replace_values(
+        fake_api.device_numbers,
+        {
+            "APPL.CtrlAppl.sParam.options.systemNumberOfHeatPumps": "0",
+            "APPL.CtrlAppl.sParam.options.systemNumberOfExtHeatPumps": external_heat_pumps,
+        },
+    )
+    await fake_api.setup_integration()
+
+    result: ConfigFlowResult = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["data_schema"]
+    assert list(result["data_schema"].schema["update_multipliers"].schema.schema.keys()) == expected_keys
+
+
 async def test_options_flow_when_integration_unloaded(
     hass: HomeAssistant,
     init_integration: MockConfigEntry,

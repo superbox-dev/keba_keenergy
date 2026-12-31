@@ -42,7 +42,7 @@ classifiers = [
 ]
 requires-python = ">= 3.14.2"
 dependencies = [
-  "keba_keenergy_api~=3.1.2",
+  "keba_keenergy_api==3.2.0b1",
   "homeassistant>=2026.11.0"
 ]
 version = "1.13.0"
@@ -75,6 +75,8 @@ test = [
 
 [tool.uv]
 exclude-newer = "7 days"
+# The API is our own package, its new releases are used right away.
+exclude-newer-package = { keba-keenergy-api = false }
 
 [tool.setuptools]
 packages = []

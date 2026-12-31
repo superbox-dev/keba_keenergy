@@ -2,6 +2,41 @@
 # name: test_diagnostics[with_credentials]
   dict({
     'configuration': dict({
+      'external_heat_pump': dict({
+        'has_active_cooling': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': 'false',
+            'upper_limit': None,
+            'value': False,
+          }),
+        ]),
+        'has_passive_cooling': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': 'false',
+            'upper_limit': None,
+            'value': False,
+          }),
+        ]),
+        'heat_meter_type': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': '0',
+            'upper_limit': None,
+            'value': 'NONE',
+          }),
+        ]),
+      }),
       'external_heat_source': dict({
         'has_emissions': list([
           dict({
@@ -102,6 +137,61 @@
             'raw_value': 'true',
             'upper_limit': None,
             'value': True,
+          }),
+        ]),
+        'number_of_one_e_modules': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': '0',
+            'upper_limit': None,
+            'value': 0,
+          }),
+        ]),
+        'number_of_power_world_modules': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': '0',
+            'upper_limit': None,
+            'value': 0,
+          }),
+        ]),
+        'number_of_psd2_modules': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': '0',
+            'upper_limit': None,
+            'value': 0,
+          }),
+        ]),
+        'number_of_rego_5200_modules': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': '0',
+            'upper_limit': None,
+            'value': 0,
+          }),
+        ]),
+        'number_of_sunrain_modules': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': '1',
+            'upper_limit': None,
+            'value': 1,
           }),
         ]),
       }),
@@ -353,6 +443,349 @@
           dict({
             'consumer_number': None,
             'device_number': 2,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': 'false',
+            'upper_limit': None,
+            'value': False,
+          }),
+        ]),
+      }),
+      'external_heat_pump': dict({
+        'activation_counter': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': 0,
+            'raw_value': '1234',
+            'upper_limit': None,
+            'value': 1234,
+          }),
+        ]),
+        'cascade_cooling_priority': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': 0.0,
+            'message_id': None,
+            'raw_value': '15',
+            'upper_limit': 15.0,
+            'value': 15,
+          }),
+        ]),
+        'cascade_dhw_priority': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': 0.0,
+            'message_id': None,
+            'raw_value': '15',
+            'upper_limit': 15.0,
+            'value': 15,
+          }),
+        ]),
+        'cascade_forced_activation': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': 'false',
+            'upper_limit': None,
+            'value': False,
+          }),
+        ]),
+        'cascade_locked': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': 'false',
+            'upper_limit': None,
+            'value': False,
+          }),
+        ]),
+        'cascade_post_run_time': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': 0.0,
+            'message_id': None,
+            'raw_value': '0',
+            'upper_limit': 86400.0,
+            'value': 0,
+          }),
+        ]),
+        'cascade_power_level': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': '0.5',
+            'upper_limit': None,
+            'value': 0.5,
+          }),
+        ]),
+        'cascade_priority': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': 0.0,
+            'message_id': None,
+            'raw_value': '0',
+            'upper_limit': 15.0,
+            'value': 0,
+          }),
+        ]),
+        'cascade_source_flush_time': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': 0.0,
+            'message_id': None,
+            'raw_value': '0',
+            'upper_limit': 86400.0,
+            'value': 0,
+          }),
+        ]),
+        'cascade_startup_time': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': 0.0,
+            'message_id': None,
+            'raw_value': '0',
+            'upper_limit': 86400.0,
+            'value': 0,
+          }),
+        ]),
+        'cascade_state': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': '1',
+            'upper_limit': None,
+            'value': 'ACTIVE',
+          }),
+        ]),
+        'cooling_request': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': 0,
+            'raw_value': 'false',
+            'upper_limit': None,
+            'value': False,
+          }),
+        ]),
+        'excess_energy_active': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': 'false',
+            'upper_limit': None,
+            'value': False,
+          }),
+        ]),
+        'excess_energy_min_runtime': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': 0.0,
+            'message_id': None,
+            'raw_value': '600',
+            'upper_limit': 10800.0,
+            'value': 600,
+          }),
+        ]),
+        'failure': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': 0,
+            'raw_value': 'false',
+            'upper_limit': None,
+            'value': False,
+          }),
+        ]),
+        'flow_temperature': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': 0,
+            'raw_value': '41.799999',
+            'upper_limit': None,
+            'value': 41.799999,
+          }),
+        ]),
+        'heating_request': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': 0,
+            'raw_value': 'true',
+            'upper_limit': None,
+            'value': True,
+          }),
+        ]),
+        'max_flow_temperature': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': 0.0,
+            'message_id': None,
+            'raw_value': '60',
+            'upper_limit': 100.0,
+            'value': 60.0,
+          }),
+        ]),
+        'max_runtime': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': 0,
+            'raw_value': '18000',
+            'upper_limit': None,
+            'value': 18000,
+          }),
+        ]),
+        'min_flow_temperature': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': 0.0,
+            'message_id': None,
+            'raw_value': '20',
+            'upper_limit': 100.0,
+            'value': 20.0,
+          }),
+        ]),
+        'name': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': 'ECO',
+            'upper_limit': None,
+            'value': 'ECO',
+          }),
+        ]),
+        'nominal_electrical_power': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': 0.0,
+            'message_id': None,
+            'raw_value': '1800',
+            'upper_limit': 1000000.0,
+            'value': 1800.0,
+          }),
+        ]),
+        'nominal_thermal_power': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': 0.0,
+            'message_id': None,
+            'raw_value': '8000',
+            'upper_limit': 1000000.0,
+            'value': 8000.0,
+          }),
+        ]),
+        'operating_mode': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': 0.0,
+            'message_id': 0,
+            'raw_value': '1',
+            'upper_limit': 1.0,
+            'value': 'ON',
+          }),
+        ]),
+        'operating_time': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': 0,
+            'raw_value': '7200000',
+            'upper_limit': None,
+            'value': 7200000,
+          }),
+        ]),
+        'source_outlet_temperature': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': 0,
+            'raw_value': '3.4000001',
+            'upper_limit': None,
+            'value': 3.4000001,
+          }),
+        ]),
+        'target_flow_temperature_signal': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': 0,
+            'raw_value': '0.425',
+            'upper_limit': None,
+            'value': 0.425,
+          }),
+        ]),
+        'target_temperature': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': 0,
+            'raw_value': '42.5',
+            'upper_limit': None,
+            'value': 42.5,
+          }),
+        ]),
+        'use_cascade_dhw_heating': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': 'false',
+            'upper_limit': None,
+            'value': False,
+          }),
+        ]),
+        'use_cascade_mode_priorities': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
+            'lower_limit': None,
+            'message_id': None,
+            'raw_value': 'false',
+            'upper_limit': None,
+            'value': False,
+          }),
+        ]),
+        'use_excess_energy': list([
+          dict({
+            'consumer_number': None,
+            'device_number': 1,
             'lower_limit': None,
             'message_id': None,
             'raw_value': 'false',
@@ -2881,6 +3314,7 @@
     'device_counts': dict({
       'buffer_tank': 2,
       'dhw_tank': 2,
+      'external_heat_pump': 1,
       'external_heat_source': 2,
       'heat_pump': 1,
       'heating_circuit': 2,

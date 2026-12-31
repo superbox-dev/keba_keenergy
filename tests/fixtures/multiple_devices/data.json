@@ -2100,5 +2100,262 @@
   {
     "name": "APPL.CtrlAppl.sParam.values.UBIMaxEraseCounter",
     "value": "341"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].param.name",
+    "value": "ECO",
+    "attributes": {
+      "longText": "Name"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].param.operatingMode",
+    "value": "1",
+    "attributes": {
+      "formatId": "fmtExtHPOpMode",
+      "longText": "Operating mode",
+      "unitId": "Enum",
+      "upperLimit": "1",
+      "lowerLimit": "0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].param.flowTempMin.value",
+    "value": "20",
+    "attributes": {
+      "formatId": "fmtTemp",
+      "longText": "Min flow temp.",
+      "unitId": "Temp",
+      "upperLimit": "100.0",
+      "lowerLimit": "0.0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].param.flowTempMax.value",
+    "value": "60",
+    "attributes": {
+      "formatId": "fmtTemp",
+      "longText": "Max flow temp.",
+      "unitId": "Temp",
+      "upperLimit": "100.0",
+      "lowerLimit": "0.0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].param.nominalPower",
+    "value": "8000",
+    "attributes": {
+      "formatId": "fmt3p1",
+      "longText": "Nominal power",
+      "unitId": "Pwr",
+      "upperLimit": "1000000",
+      "lowerLimit": "0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].param.nominalConsumption",
+    "value": "1800",
+    "attributes": {
+      "formatId": "fmt3p1",
+      "longText": "Power input",
+      "unitId": "Pwr",
+      "upperLimit": "1000000",
+      "lowerLimit": "0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].values.heatRequest",
+    "value": "true"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].values.coolRequest",
+    "value": "false"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].values.setTemp",
+    "value": "42.5"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].SetFlowTemp.values.setValueScaled",
+    "value": "0.425",
+    "attributes": {
+      "formatId": "fmt3p0",
+      "unitId": "Pct100",
+      "upperLimit": "1",
+      "lowerLimit": "0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].TempFlow.values.actValue",
+    "value": "41.799999"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].TempSourceOut.values.actValue",
+    "value": "3.4000001"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].param.supportExcessEnergy",
+    "value": "false"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].param.minRunTimeExcessEnergy",
+    "value": "600",
+    "attributes": {
+      "formatId": "fmt3p0",
+      "longText": "Min runtime excess e.",
+      "unitId": "TimeMin",
+      "upperLimit": "10800",
+      "lowerLimit": "0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].values.consumingExcessEnergy",
+    "value": "false",
+    "attributes": {
+      "longText": "Ext. HS with excess en."
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].SetFlowTemp.operationalData.operationalTimeS",
+    "value": "7200000",
+    "attributes": {
+      "formatId": "fmt6p0",
+      "longText": "Operational hrs.",
+      "unitId": "TimeHour"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].SetFlowTemp.operationalData.maxRunTimeS",
+    "value": "18000",
+    "attributes": {
+      "formatId": "fmt6p1",
+      "longText": "Max run-time",
+      "unitId": "TimeHour"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].SetFlowTemp.operationalData.activationCounter",
+    "value": "1234",
+    "attributes": {
+      "formatId": "fmt6p0",
+      "longText": "Turn-on cycles"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.extHeatPump[0].values.failure",
+    "value": "false"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.cascade.extHeatPump[0].values.state",
+    "value": "1",
+    "attributes": {
+      "formatId": "fmtCascadeState",
+      "longText": "Status",
+      "unitId": "Enum",
+      "upperLimit": "7",
+      "lowerLimit": "0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.cascade.extHeatPump[0].values.actPowerScaled",
+    "value": "0.5",
+    "attributes": {
+      "formatId": "fmtPct",
+      "longText": "Output",
+      "unitId": "Pct100",
+      "upperLimit": "1.0",
+      "lowerLimit": "0.0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.cascade.extHeatPump[0].param.priority",
+    "value": "0",
+    "attributes": {
+      "formatId": "fmt2p0",
+      "longText": "Priority",
+      "upperLimit": "15",
+      "lowerLimit": "0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.cascade.extHeatPump[0].param.useModePriorities",
+    "value": "false",
+    "attributes": {
+      "longText": "Use mode priorities"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.cascade.extHeatPump[0].param.priorityCool",
+    "value": "15",
+    "attributes": {
+      "formatId": "fmt2p0",
+      "longText": "Priority cool",
+      "upperLimit": "15",
+      "lowerLimit": "0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.cascade.extHeatPump[0].param.priorityDHW",
+    "value": "15",
+    "attributes": {
+      "formatId": "fmt2p0",
+      "longText": "Priority DHW",
+      "upperLimit": "15",
+      "lowerLimit": "0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.cascade.extHeatPump[0].param.domesticHWheatup",
+    "value": "false",
+    "attributes": {
+      "longText": "Dom.HW heatup"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.cascade.extHeatPump[0].param.isLocked",
+    "value": "false",
+    "attributes": {
+      "longText": "Blocking"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.cascade.extHeatPump[0].param.isForced",
+    "value": "false",
+    "attributes": {
+      "longText": "Forced activation"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.cascade.extHeatPump[0].param.startupTimeS",
+    "value": "0",
+    "attributes": {
+      "formatId": "fmt5p0",
+      "longText": "Startup time",
+      "unitId": "TimeSec",
+      "upperLimit": "86400",
+      "lowerLimit": "0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.cascade.extHeatPump[0].param.cooldownTimeS",
+    "value": "0",
+    "attributes": {
+      "formatId": "fmt5p0",
+      "longText": "Stop. time",
+      "unitId": "TimeSec",
+      "upperLimit": "86400",
+      "lowerLimit": "0"
+    }
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.cascade.extHeatPump[0].param.sourceFlushTimeS",
+    "value": "0",
+    "attributes": {
+      "formatId": "fmt5p0",
+      "longText": "Source flush time",
+      "unitId": "TimeSec",
+      "upperLimit": "86400",
+      "lowerLimit": "0"
+    }
   }
 ]

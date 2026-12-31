@@ -4,6 +4,26 @@
     "value": "true"
   },
   {
+    "name": "APPL.CtrlAppl.sParam.hmiRetainData.nrOfOneE",
+    "value": "0"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.hmiRetainData.nrOfPowerWorld",
+    "value": "0"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.hmiRetainData.nrOfPSD2",
+    "value": "0"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.hmiRetainData.nrOfRego5200",
+    "value": "0"
+  },
+  {
+    "name": "APPL.CtrlAppl.sParam.hmiRetainData.nrOfSunrain",
+    "value": "0"
+  },
+  {
     "name": "APPL.CtrlAppl.sParam.options.heatCircuit[0].type",
     "value": "0",
     "attributes": {

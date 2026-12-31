@@ -28,6 +28,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers import selector
 from keba_keenergy_api.constants import MAX_CURVE_TABLE_POINTS
+from keba_keenergy_api.endpoints import ExternalHeatPump
 from keba_keenergy_api.endpoints import ExternalHeatSource
 from keba_keenergy_api.endpoints import HeatingCircuit
 from keba_keenergy_api.endpoints import HeatPump
@@ -57,6 +58,7 @@ class SectionPrefix(StrEnum):
     HEATING_CIRCUIT = "heat_circuit"
     SOLAR_CIRCUIT = "solar_circuit"
     EXTERNAL_HEAT_SOURCE = "external_heat_source"
+    EXTERNAL_HEAT_PUMP = "external_heat_pump"
     SWITCH_VALVE = "switch_valve"
     PASSIVE_COOLING = "passive_cooling"
     PHOTOVOLTAICS = "photovoltaics"
@@ -210,6 +212,12 @@ STEP_AUTH_DATA_SCHEMA: Final[probatio.Schema] = probatio.Schema(
 CONFIGURATION_ENDPOINTS: Final[Mapping[SectionPrefix, Mapping[str, Endpoint]]] = {
     SectionPrefix.SYSTEM: {
         "has_photovoltaics": System.HAS_PHOTOVOLTAICS,
+        # The Modbus modules that can connect an external heat pump.
+        "number_of_one_e_modules": System.NUMBER_OF_ONE_E_MODULES,
+        "number_of_power_world_modules": System.NUMBER_OF_POWER_WORLD_MODULES,
+        "number_of_psd2_modules": System.NUMBER_OF_PSD2_MODULES,
+        "number_of_rego_5200_modules": System.NUMBER_OF_REGO_5200_MODULES,
+        "number_of_sunrain_modules": System.NUMBER_OF_SUNRAIN_MODULES,
     },
     SectionPrefix.HEATING_CIRCUIT: {
         "mode": HeatingCircuit.TYPE,
@@ -223,12 +231,20 @@ CONFIGURATION_ENDPOINTS: Final[Mapping[SectionPrefix, Mapping[str, Endpoint]]] =
     SectionPrefix.EXTERNAL_HEAT_SOURCE: {
         "has_emissions": ExternalHeatSource.HAS_EMISSIONS,
     },
+    SectionPrefix.EXTERNAL_HEAT_PUMP: {
+        "has_active_cooling": ExternalHeatPump.HAS_ACTIVE_COOLING,
+        "has_passive_cooling": ExternalHeatPump.HAS_PASSIVE_COOLING,
+        "heat_meter_type": ExternalHeatPump.HEAT_METER_TYPE,
+    },
 }
 
-# The option of the scan interval multiplier per device type, in the order of the options flow.
+# The option of the scan interval multiplier per device type, in the order of the options flow. Passive cooling (a part
+# of the heat pumps) and the external heat pumps share the option of the heat pumps, the options flow shows it once.
 SCAN_INTERVAL_TICK_OPTIONS: Final[Mapping[SectionPrefix, str]] = {
     SectionPrefix.SYSTEM: CONF_SYSTEM_TICK,
     SectionPrefix.HEAT_PUMP: CONF_HEAT_PUMP_TICK,
+    SectionPrefix.PASSIVE_COOLING: CONF_HEAT_PUMP_TICK,
+    SectionPrefix.EXTERNAL_HEAT_PUMP: CONF_HEAT_PUMP_TICK,
     SectionPrefix.HEATING_CIRCUIT: CONF_HEATING_CIRCUIT_TICK,
     SectionPrefix.SOLAR_CIRCUIT: CONF_SOLAR_CIRCUIT_TICK,
     SectionPrefix.DHW_TANK: CONF_DHW_TANK_TICK,
@@ -236,11 +252,6 @@ SCAN_INTERVAL_TICK_OPTIONS: Final[Mapping[SectionPrefix, str]] = {
     SectionPrefix.SWITCH_VALVE: CONF_SWITCH_VALVE_TICK,
     SectionPrefix.EXTERNAL_HEAT_SOURCE: CONF_EXTERNAL_HEAT_SOURCE_TICK,
     SectionPrefix.PHOTOVOLTAICS: CONF_PHOTOVOLTAICS_TICK,
-}
-
-# Passive cooling is a part of the heat pumps and uses their scan interval.
-SCAN_INTERVAL_DEVICE_TYPES: Final[Mapping[SectionPrefix, SectionPrefix]] = {
-    SectionPrefix.PASSIVE_COOLING: SectionPrefix.HEAT_PUMP,
 }
 
 # Device types of the API whose number of devices `get_device_counts()` returns, the others have no device number.
@@ -251,6 +262,7 @@ DEVICE_TYPES: Final[Mapping[SectionPrefix, DeviceType]] = {
     SectionPrefix.HEATING_CIRCUIT: DeviceType.HEATING_CIRCUIT,
     SectionPrefix.SOLAR_CIRCUIT: DeviceType.SOLAR_CIRCUIT,
     SectionPrefix.EXTERNAL_HEAT_SOURCE: DeviceType.EXTERNAL_HEAT_SOURCE,
+    SectionPrefix.EXTERNAL_HEAT_PUMP: DeviceType.EXTERNAL_HEAT_PUMP,
     SectionPrefix.SWITCH_VALVE: DeviceType.SWITCH_VALVE,
     SectionPrefix.PASSIVE_COOLING: DeviceType.PASSIVE_COOLING,
 }

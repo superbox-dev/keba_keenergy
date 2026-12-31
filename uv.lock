@@ -6,6 +6,9 @@ requires-python = ">=3.14.2"
 exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
 
+[options.exclude-newer-package]
+keba-keenergy-api = false
+
 [[package]]
 name = "acme"
 version = "5.7.0"
@@ -1443,7 +1446,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "homeassistant", specifier = ">=2026.11.0" },
-    { name = "keba-keenergy-api", specifier = "~=3.1.2" },
+    { name = "keba-keenergy-api", specifier = "==3.2.0b1" },
 ]
 
 [package.metadata.requires-dev]
@@ -1478,14 +1481,14 @@ test = [
 
 [[package]]
 name = "keba-keenergy-api"
-version = "3.1.2"
+version = "3.2.0b1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2a/ac/232abaa5a5a43438dc7da3b71b94478cb799f867035cad805fd1e411216f/keba_keenergy_api-3.1.2.tar.gz", hash = "sha256:5739b5ec1ede92df4c48a1dd973e7800744cbac53ae73682a686f2ebed900325", size = 436596, upload-time = "2026-11-14T10:50:25.692Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c8/55/631cd2885959f8ad3d7814c2c92242f0db29311f7664a1f1540f9f1b2876/keba_keenergy_api-3.2.0b1.tar.gz", hash = "sha256:90e1823b0b84e8edcf76d702a082e3bbe93aa8565ccc8fb4e8c072ce06b0ba43", size = 440621, upload-time = "2026-12-31T17:42:51.649Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1a/ef/52701cc07db634da04af8998b00e59f7062b4c2ef243590411e62fe17c8c/keba_keenergy_api-3.1.2-py3-none-any.whl", hash = "sha256:7b4b01537df5d4db88c1fa62ccbeeb7d414a05479b01e44f50182bc130987d02", size = 36975, upload-time = "2026-11-14T10:50:24.055Z" },
+    { url = "https://files.pythonhosted.org/packages/89/09/d03f192be26420e20efc6cc048499625a9740f91cfa898b8ecc94f4b3552/keba_keenergy_api-3.2.0b1-py3-none-any.whl", hash = "sha256:17cc310ac73f07f644b5aa8924715150deb09074cf3394c5a4a3a46d91258b92", size = 37472, upload-time = "2026-12-31T17:42:50.052Z" },
 ]
 
 [[package]]
