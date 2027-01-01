@@ -1446,7 +1446,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "homeassistant", specifier = ">=2026.11.0" },
-    { name = "keba-keenergy-api", specifier = "==3.2.0b1" },
+    { name = "keba-keenergy-api", specifier = "==3.2.0b2" },
 ]
 
 [package.metadata.requires-dev]
@@ -1481,14 +1481,14 @@ test = [
 
 [[package]]
 name = "keba-keenergy-api"
-version = "3.2.0b1"
+version = "3.2.0b2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c8/55/631cd2885959f8ad3d7814c2c92242f0db29311f7664a1f1540f9f1b2876/keba_keenergy_api-3.2.0b1.tar.gz", hash = "sha256:90e1823b0b84e8edcf76d702a082e3bbe93aa8565ccc8fb4e8c072ce06b0ba43", size = 440621, upload-time = "2026-12-31T17:42:51.649Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ee/ba/cec9f42ae24b584d8a6335d55d40a1cd0ef55dfa0e7e0f9b1452205c86bf/keba_keenergy_api-3.2.0b2.tar.gz", hash = "sha256:575ea12131047500cbc48c6b8c19d7b69d3ac9e5d742ef8ca54ca0718c270370", size = 441061, upload-time = "2027-01-01T05:39:07.521Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/89/09/d03f192be26420e20efc6cc048499625a9740f91cfa898b8ecc94f4b3552/keba_keenergy_api-3.2.0b1-py3-none-any.whl", hash = "sha256:17cc310ac73f07f644b5aa8924715150deb09074cf3394c5a4a3a46d91258b92", size = 37472, upload-time = "2026-12-31T17:42:50.052Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/44/f564aa00dbac6750dfc4e502e88a8297a1192a28184cd0dd0c1d5fa7c44b/keba_keenergy_api-3.2.0b2-py3-none-any.whl", hash = "sha256:fc908f6081cfc5a8c0a6b26d5e820ff360bc28d7904294035f380f12b2d677a0", size = 37609, upload-time = "2027-01-01T05:39:06.469Z" },
 ]
 
 [[package]]
