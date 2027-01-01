@@ -1,0 +1,55 @@
+name: Sync develop
+
+permissions:
+  contents: read
+
+# Dependabot updates go to main, this workflow merges them into develop. Merges with the GITHUB_TOKEN start no push
+# workflow, so the Dependabot job of the CI/CD workflow starts this one by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: sync-develop
+  cancel-in-progress: False
+
+jobs:
+  sync:
+    name: Merge main into develop
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # This job has write access to the repository, so it runs no code of the repository and installs no
+      # dependencies. The credentials stay for the push to develop.
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: develop
+          fetch-depth: 0
+      - name: Merge main into develop
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          # After a release develop already has everything of main.
+          if git merge-base --is-ancestor origin/main HEAD || git diff --quiet HEAD origin/main; then
+            echo "develop already contains main"
+            exit 0
+          fi
+
+          if ! git merge --no-edit origin/main; then
+            git merge --abort
+            echo "::error::main cannot be merged into develop without conflicts, merge it by hand:" \
+              "git switch develop && git pull && git merge origin/main"
+            exit 1
+          fi
+
+          # The GITHUB_TOKEN cannot push changes to workflows.
+          if ! git push origin HEAD:develop; then
+            echo "::error::The merge cannot be pushed, merge it by hand:" \
+              "git switch develop && git pull && git merge origin/main"
+            exit 1
+          fi
