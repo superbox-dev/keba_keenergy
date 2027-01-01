@@ -4,8 +4,8 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-# New vulnerabilities come without a change of the code, so only those that an update of the lock file fixes fail,
-# the others are warnings.
+# New vulnerabilities come without a change of the code, so only those that an update of the lock file within the
+# cooldown fixes fail, the others are warnings.
 
 mode="${1:-}"
 directory="${2:-.}"
@@ -55,7 +55,8 @@ uv_audit() {
 audit_uv() {
   uv_audit "$temp_dir/current.json"
 
-  # The upgraded lock file shows which vulnerabilities an update fixes, the lock file itself stays unchanged.
+  # The upgraded lock file shows which vulnerabilities an update within the cooldown (exclude-newer) fixes, the lock
+  # file itself stays unchanged.
   cp uv.lock "$temp_dir/uv.lock"
   trap 'cp "$temp_dir/uv.lock" uv.lock; rm -rf "$temp_dir"' EXIT
   env -u UV_LOCKED -u UV_FROZEN uv lock --upgrade --quiet
@@ -64,9 +65,14 @@ audit_uv() {
 
   local report='"\(.dependency.name) \(.dependency.version): \(.display_id) \(.summary) (\(.link))"'
   local unfixed
+  local pending
   local fixed
 
-  unfixed="$(jq -r ".vulnerabilities[] | $report" "$temp_dir/upgraded.json")"
+  unfixed="$(jq -r ".vulnerabilities[] | select(.fix_versions == []) | $report" "$temp_dir/upgraded.json")"
+  pending="$(
+    jq -r ".vulnerabilities[] | select(.fix_versions != [])
+      | $report + \", fixed in \(.fix_versions | join(\", \"))\"" "$temp_dir/upgraded.json"
+  )"
   fixed="$(
     jq -r --slurpfile upgraded "$temp_dir/upgraded.json" \
       "[\$upgraded[0].vulnerabilities[].id] as \$ids | .vulnerabilities[] | select(.id | IN(\$ids[]) | not) | $report" \
@@ -74,6 +80,7 @@ audit_uv() {
   )"
 
   annotate_lines warning "No fix available" "$unfixed"
+  annotate_lines warning "Fix not within the cooldown or the version constraints" "$pending"
   annotate_lines error "Fixed by an update of uv.lock" "$fixed"
 
   if [[ -n "$fixed" ]]; then
@@ -81,37 +88,57 @@ audit_uv() {
   fi
 }
 
+# Writes the JSON report of npm audit of the directory $2 to $1.
+npm_audit() {
+  (cd "$2" && npm audit --omit=dev --audit-level=high --json > "$1") || true
+
+  if jq -e '.error' "$1" > /dev/null; then
+    echo "Error: $(jq -r '.error.summary' "$1")" >&2
+    exit 1
+  fi
+}
+
 audit_npm() {
   cd "$directory"
 
-  npm audit --omit=dev --audit-level=high --json > "$temp_dir/npm.json" || true
+  npm_audit "$temp_dir/current.json" .
 
-  if jq -e '.error' "$temp_dir/npm.json" > /dev/null; then
-    echo "Error: $(jq -r '.error.summary' "$temp_dir/npm.json")" >&2
-    exit 1
+  # A copy with the fixes of npm audit fix within package.json and the cooldown (min-release-age of .npmrc) shows
+  # which vulnerabilities an update fixes.
+  mkdir "$temp_dir/upgraded"
+  cp package.json package-lock.json "$temp_dir/upgraded"
+
+  if [[ -f .npmrc ]]; then
+    cp .npmrc "$temp_dir/upgraded"
   fi
 
-  # A fix outside of the version ranges of package.json is often a downgrade, so it is only a warning.
-  local filter
+  (cd "$temp_dir/upgraded" && npm audit fix --package-lock-only --ignore-scripts --no-fund > /dev/null 2>&1) || true
+  npm_audit "$temp_dir/upgraded.json" "$temp_dir/upgraded"
+
+  local high='.vulnerabilities[] | select(.severity == "high" or .severity == "critical")'
+  local urls='[.via[] | objects | .url] | unique | if length > 0 then " (\(join(", ")))" else "" end'
+  local report="\"\\(.name): \\(.severity)\" + ($urls)"
   local unfixed
   local major
+  local pending
   local fixed
 
-  filter="$(
-    cat << 'JQ'
-def urls: [.via[] | objects | .url] | unique | if length > 0 then " (\(join(", ")))" else "" end;
-def fix: .fixAvailable | if type == "object" then "major" elif . then "lock" else "none" end;
-.vulnerabilities[] | select((.severity == "high" or .severity == "critical") and fix == $kind)
-| "\(.name): \(.severity)\(urls)"
-  + if fix == "major" then ", only by \(.fixAvailable.name) \(.fixAvailable.version)" else "" end
-JQ
+  unfixed="$(jq -r "$high | select(.fixAvailable == false) | $report" "$temp_dir/upgraded.json")"
+  # A fix outside of the version ranges of package.json is often a downgrade, so it is only a warning.
+  major="$(
+    jq -r "$high | select(.fixAvailable | type == \"object\")
+      | $report + \", only fixed by \(.fixAvailable.name) \(.fixAvailable.version)\"" "$temp_dir/upgraded.json"
   )"
-  unfixed="$(jq -r --arg kind none "$filter" "$temp_dir/npm.json")"
-  major="$(jq -r --arg kind major "$filter" "$temp_dir/npm.json")"
-  fixed="$(jq -r --arg kind lock "$filter" "$temp_dir/npm.json")"
+  pending="$(jq -r "$high | select(.fixAvailable == true) | $report" "$temp_dir/upgraded.json")"
+  fixed="$(
+    jq -r --slurpfile upgraded "$temp_dir/upgraded.json" \
+      "[\$upgraded[0] | $high | .name] as \$names | $high | select(.name | IN(\$names[]) | not) | $report" \
+      "$temp_dir/current.json"
+  )"
 
   annotate_lines warning "No fix available" "$unfixed"
   annotate_lines warning "No fix within package.json" "$major"
+  annotate_lines warning "Fix not within the cooldown" "$pending"
   annotate_lines error "Fixed by an update of package-lock.json" "$fixed"
 
   if [[ -n "$fixed" ]]; then
