@@ -1,22 +1,22 @@
+# Updates go to main like the security updates, the Sync develop workflow merges them into develop.
 version: 2
 updates:
   - package-ecosystem: uv
     directory: /
-    target-branch: develop
+    # The requirements in pyproject.toml change only by hand, updates go to the lock file.
+    versioning-strategy: lockfile-only
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
   - package-ecosystem: github-actions
     directory: /
-    target-branch: develop
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
   - package-ecosystem: npm
     directory: /website
-    target-branch: develop
     schedule:
       interval: weekly
     cooldown:
